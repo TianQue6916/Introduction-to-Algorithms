@@ -488,6 +488,45 @@ x(i, t) = \text{OR} \begin{cases} x(i + 1, t - A[i]) & \text{if } t \ge A[i] \\ 
 >
 > 收束：把这张表当成四个问题清单——输入是什么形状、参数是不是整数、每格要猜几个、最后是选一个还是拼两个。四问答完，SRT BOT 的六步基本就填好了。
 
+### <span style="color:#2471a3;">**[sub]**</span> <span style="color:#c0392b">DP 设计坐标系（上注的可照抄形式：三张表）</span>
+
+**表 1 · 四个设计自由度**
+
+| # | design freedom（设计自由度） | 决定什么 | 取值与量纲 | 在 SRTBOT 的位置 | 本课实例 |
+|---|---|---|---|---|---|
+| 1 | carrier（子问题的载体） | 状态数 $\lvert X\rvert$ 的量纲 | prefix（前缀）/suffix（后缀）：$\Theta(n)$；substring（连续子串）：$n(n+1)/2=\Theta(n^2)$；双序列笛卡尔积：$\Theta(nm)$（等长才是 $\Theta(n^2)$）；vertices（顶点）：$\Theta(V)$，Bellman–Ford 再乘层数 $k$ 得 $\Theta(Vk)$ | 第 1 步 | Prefix/suffix：Bowling、LCS、LIS、Floyd–Warshall、Rod Cutting、Subset Sum；Substring：Alternating Coin Game、Arithmetic Parenthesization；Vertices：DAG shortest paths、Bellman–Ford |
+| 2 | 整数参数是否按 1 递减枚举 | 状态数按「数值」而非「个数」增长 ⇒ pseudopolynomial（伪多项式） | 判据不是「参数是不是整数」，而是「状态集合是否随数值逐 1 增长」。反例：Euclid `gcd`、整数二分是 $\Theta(\log n)$，属真多项式 | 第 1 步 | Pseudopolynomial：Fibonacci、Subset Sum；Rod Cutting 落 integer 却**不**落 pseudo——输入自带 $L$ 个价格，位数被抬到 $\Theta(L)$ |
+| 3 | branching（分支数） | 每状态的工作量 $\text{work}(x)$ | 常数分支 $O(1)$；度分支 $\sum_x \text{out-degree}(x)=\lvert E\rvert$；线性分支 $O(n)$ | 第 2 步 | 常数：Fibonacci、Bowling、LCS、Subset Sum；度：DAG shortest paths、Bellman–Ford；线性：LIS、Arithmetic Parenthesization、Rod Cutting |
+| 4 | pick vs combine（选一个还是拼两个） | 正确性论证的形态，**不进时间** | 选一个：右端是 $\max/\min$ over candidates = DAG 上的一条路径；拼两个：对两个已解值做 $\oplus$，需 cut-and-paste argument（剪切粘贴论证） | 第 2 步（Relation 的「组合多个解」）+ 第 5 步（Original problem 的「组合多个子问题」） | 选：DAG shortest paths；拼：Fibonacci、Floyd–Warshall、Arithmetic Parenthesization |
+
+**表 2 · 实例台账（填表时逐格对，数字都是可直接算的）**
+
+| 问题 | 载体 | 状态数 | 分支数 | 时间 | pseudo? |
+|---|---|---|---|---|---|
+| Fibonacci（斐波那契） | integers | $\Theta(n)$ | $\Theta(1)$ | $\Theta(n)$ | 是（$n$ 步 vs $\log_2 n$ 位） |
+| Rod Cutting（切杆） | integers（等价 prefix over values） | $\Theta(L)$（$L+1$ 个） | $\Theta(L)$，累计 $L(L+1)/2$ | $\Theta(L^2)$ | 否（输入含 $L$ 个价格） |
+| Subset Sum（子集和） | suffix ＋ integers | $\Theta(nT)$ | $\Theta(1)$ | $\Theta(nT)$ | 是 |
+| LIS（最长递增子序列） | suffix | $\Theta(n)$ | $\Theta(n)$ | $\Theta(n^2)$ | 否 |
+| LCS（最长公共子序列） | 双序列 | $\Theta(nm)$ | $\Theta(1)$ | $\Theta(nm)$ | 否 |
+| Floyd–Warshall | vertices（第 $k$ 个顶点做前缀）× 点对 | $\Theta(V^3)$（空间可滚动到 $\Theta(V^2)$） | $\Theta(1)$ | $\Theta(V^3)$ | 否 |
+| Bellman–Ford | vertices × 边数上界 | $\Theta(Vk)$，$k\le V-1$ | $\Theta(\deg v)$，累计 $\Theta(E)$ | $\Theta(VE)$ | 否 |
+| Arithmetic Parenthesization（算术括号化） | substring × {min, max} | $\Theta(n^2)$ | $\Theta(n)$ | $\Theta(n^3)$ | 否 |
+| Alternating Coin Game（交替取硬币） | substring × 先手 | $\Theta(n^2)$ | $\Theta(1)$ | $\Theta(n^2)$ | 否 |
+
+**表 3 · 这张表盖不住的（边界，别当分类学用）**
+
+| 情形 | 载体是什么 | 为什么不在五格里 |
+|---|---|---|
+| 树形 DP（tree knapsack） | subtree（子树），状态 $\Theta(nk)$ | 五格里没有「子树」；且子问题彼此嵌套重合 |
+| 状态压缩 DP（TSP） | 幂集 $\Theta(2^n n)$ | 五格里没有「幂集」 |
+| Euclid `gcd` / 整数二分 | 整数，但每步减半 $\Theta(\log n)$ | 整数参数但**不**逐 1 递减，故不落 pseudo |
+
+> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 上表与前面那条注有三处出入，**以表为准**：①双序列笛卡尔积是 $\Theta(nm)$，$\Theta(n^2)$ 只在两条序列等长时成立；②pseudopolynomial（伪多项式）的判据不是「参数是不是整数」，而是「状态集合是否随数值逐 1 增长」——Euclid `gcd` 的参数是整数，但每步减半、状态数 $\Theta(\log n)$，属真多项式；③Strang 的四个子空间是**两对互补**（$\dim C(A)+\dim N(A)=n$、$\dim C(A^{\mathsf T})+\dim N(A^{\mathsf T})=m$），不是四个维数相加守恒。另：前面那条注漏了「constraint / expansion」这一整行，其内容见上方 `[sub] Subproblem constraints/expansion`，它正是 LIS 的 nonexpansive constraint（不扩展的约束）那条线的落点。
+>
+> 表里没有「时间复杂度」这一行是刻意的：$\text{time}=\lvert X\rvert\cdot \text{branching}$ 可推，不必记。若分析新算法时说不清复杂度，八成是第四行（选一个还是拼两个）没想清楚——它不改变乘积，却决定你能不能给出最优子结构的证明。
+
+---
+
 ---
 
 > <span style="color:#7f8c8d;">MIT OpenCourseWare — 6.006 Introduction to Algorithms, Spring 2020. Lecture 18 讲义翻译版。原文：https://ocw.mit.edu（Terms of Use 见 https://ocw.mit.edu/terms）</span>
