@@ -4,6 +4,9 @@
 
 > <span style="color:#7f8c8d;">CLRS §5.2–5.3, p.123</span>
 
+<!-- page 144: 书页 123, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 123 ｜ §5.3 Randomized algorithms（随机化算法）</span>
+
 （接上页）……我们预期对任意 input（输入）都是如此，而不只是对取自某个特定 distribution（分布）的输入。
 
 ### Section 5.3 · Randomized algorithms（随机化算法） <span style="color:#2471a3;">**[section]**</span>
@@ -29,6 +32,9 @@
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.3, p.124</span>
+
+<!-- page 145: 书页 124, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 124 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
 ```text
 RANDOMIZED-HIRE-ASSISTANT(n)
@@ -60,6 +66,9 @@ RANDOMIZED-HIRE-ASSISTANT(n)
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.3, p.125</span>
+
+<!-- page 146: 书页 125, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 125 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
 ```text
 PERMUTE-BY-SORTING(A)
@@ -112,6 +121,9 @@ PERMUTE-BY-SORTING(A)
 
 > <span style="color:#7f8c8d;">CLRS §5.3, p.126</span>
 
+<!-- page 147: 书页 126, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 126 ｜ §5.3 Randomized algorithms（随机化算法）</span>
+
 > （接上页）……接下来我们观察到：$\Pr\{E_2 \mid E_1\} = 1/(n-1)$，因为在给定元素 $A[1]$ 已取得最小优先级的条件下，其余 $n-1$ 个元素中的每一个都有相同的机会取得第二小的优先级。一般地，对于 $i = 2, 3, \ldots, n$，我们有 $\Pr\{E_i \mid E_{i-1} \cap E_{i-2} \cap \cdots \cap E_1\} = 1/(n-i+1)$，因为：在给定元素 $A[1]$ 到 $A[i-1]$ 已（按序）取得最小的 $i-1$ 个优先级的条件下，其余 $n - (i-1)$ 个元素中的每一个都有相同的机会取得第 $i$ 小的优先级。于是，我们有
 
 ```math
@@ -155,6 +167,9 @@ RANDOMIZE-IN-PLACE(A)
 
 > <span style="color:#7f8c8d;">CLRS §5.3, p.127</span>
 
+<!-- page 148: 书页 127, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 127 ｜ §5.3 Randomized algorithms（随机化算法）</span>
+
 **Lemma 5.5（引理 5.5）** <span style="color:#2471a3;">**[lemma]**</span>
 
 过程 RANDOMIZE-IN-PLACE 计算出一个 uniform random permutation（均匀随机排列）。
@@ -180,6 +195,9 @@ RANDOMIZE-IN-PLACE(A)
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.3, p.128</span>
+
+<!-- page 149: 书页 128, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 128 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
 （接上页）
 
@@ -216,6 +234,9 @@ Does this code do what Professor Kelp intends?
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.3, p.129</span>
+
+<!-- page 150: 书页 129, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 129 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
 （接上页）
 
@@ -254,6 +275,9 @@ Show that each element $A[i]$ has a $1/n$ probability of winding up in any parti
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.3–5.4, p.130</span>
+
+<!-- page 151: 书页 130, §5.3 Randomized algorithms（随机化算法） -->
+> <span style="color:#7f8c8d;"> p 130 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
 （接上页）
 
@@ -301,6 +325,9 @@ RANDOM-SAMPLE(m, n)
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.131</span>
 
+<!-- page 152: 书页 131, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 131 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 （接上页）……$i$ 的生日与 $j$ 的生日都落在第 $r$ 天的概率为
 
 ```math
@@ -345,6 +372,9 @@ B_k = \bigcap_{i=1}^{k} A_i\,,
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.132</span>
+
+<!-- page 153: 书页 132, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 132 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
 （接上页）
 
@@ -417,6 +447,9 @@ X_{ij} &= I\{\text{person } i \text{ and person } j \text{ have the same birthda
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.133</span>
 
+<!-- page 154: 书页 133, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 133 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 （接上页）令 $X$ 为统计"生日相同的人对数"的 random variable（随机变量），我们有
 
 ```math
@@ -448,6 +481,9 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.134</span>
+
+<!-- page 155: 书页 134, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 134 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
 **一个给定的箱子里会落入多少个球？** 落入给定箱子的球的数目服从 binomial distribution（二项分布）$b(k; n, 1/b)$。如果我们投掷 $n$ 个球，equation (C.37)（式 (C.37)）告诉我们，落入给定箱子的球的期望数目是 $n/b$。
 
@@ -494,6 +530,9 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.135</span>
 
+<!-- page 156: 书页 135, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 135 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 #### Section 5.4.3 · Streaks（连续成功序列） <span style="color:#2471a3;">**[section]**</span>
 
 假设你抛掷一枚 fair coin（均匀硬币）$n$ 次。你期望看到的最长的连续 heads（正面）streak（序列）有多长？答案是 $\Theta(\lg n)$，正如下面的分析所表明的。
@@ -535,6 +574,9 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.136</span>
+
+<!-- page 157: 书页 136, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 136 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
 （接上页）我们可以尝试对每个 $\Pr\{L_j\}$ 使用与 inequality (5.9)（不等式 (5.9)）中计算类似的上界来求这个和的值。遗憾的是，这种方法会得到较弱的界。不过，我们可以利用上述分析获得的一些 intuition（直觉）来得到一个好的界。非正式地，我们观察到：在 equation (5.10)（式 (5.10)）的求和式中，没有任何单独一项的两个因子 $j$ 与 $\Pr\{L_j\}$ 同时很大。为什么？当 $j \ge 2\lceil\lg n\rceil$ 时，$\Pr\{L_j\}$ 非常小；而当 $j < 2\lceil\lg n\rceil$ 时，$j$ 又相当小。更形式化地，我们注意到事件 $L_j$（$j = 0, 1, \ldots, n$）是 disjoint（互不相交的），因此"长度至少为 $2\lceil\lg n\rceil$ 的正面连续序列在某处开始"的概率是 $\sum_{j=2\lceil\lg n\rceil}^{n} \Pr\{L_j\}$。由不等式 (5.9)，我们有 $\sum_{j=2\lceil\lg n\rceil}^{n} \Pr\{L_j\} < 1/n$。另外，注意到 $\sum_{j=0}^{n} \Pr\{L_j\} = 1$，我们有 $\sum_{j=0}^{2\lceil\lg n\rceil-1} \Pr\{L_j\} \le 1$。于是，我们得到
 
@@ -582,6 +624,9 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.137</span>
 
+<!-- page 158: 书页 137, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 137 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 （接上页）如果我们选取 $s = \lfloor(\lg n)/2\rfloor$，就可以证明：这些组中很可能至少有一组全为正面，从而最长连续序列的长度很可能至少为 $s = \Omega(\lg n)$。然后我们证明最长连续序列的期望长度是 $\Omega(\lg n)$。
 
 我们把 $n$ 次抛硬币划分为至少 $\lfloor n/\lfloor(\lg n)/2\rfloor\rfloor$ 个由 $\lfloor(\lg n)/2\rfloor$ 次连续抛掷组成的组，并界定"没有任何一组全为正面"的概率。由 equation (5.8)（式 (5.8)），从位置 $i$ 开始的组全为正面的概率为
@@ -617,6 +662,9 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.138</span>
+
+<!-- page 159: 书页 138, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 138 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
 （接上页）
 
@@ -657,6 +705,9 @@ X = \sum_{i=1}^{n-k+1} X_{ik}\,.
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.139</span>
 
+<!-- page 160: 书页 139, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 139 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 （接上页）如果这个数目很小（远小于 1），那么我们期望长度为 $k$ 的连续序列很少出现，并且出现其中之一的概率很低。如果 $k = c\lg n$，其中 $c$ 为某个 positive constant（正常数），我们得到
 
 ```math
@@ -695,6 +746,9 @@ X = \sum_{i=1}^{n-k+1} X_{ik}\,.
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.140</span>
 
+<!-- page 161: 书页 140, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 140 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 （接上页）
 
 ```text
@@ -721,6 +775,9 @@ ON-LINE-MAXIMUM(k, n)
 ---
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.141</span>
+
+<!-- page 162: 书页 141, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 141 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
 （接上页）
 
@@ -778,6 +835,9 @@ ON-LINE-MAXIMUM(k, n)
 
 > <span style="color:#7f8c8d;">CLRS §5.4, p.142</span>
 
+<!-- page 163: 书页 142, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
+> <span style="color:#7f8c8d;"> p 142 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
+
 ### Exercises <span style="color:#2471a3;">**[exercise]**</span>
 
 **5.4-1**
@@ -811,6 +871,9 @@ Sharpen the lower bound on streak length by showing that in $n$ flips of a fair 
 ---
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 5, p.143</span>
+
+<!-- page 164: 书页 143, §— Problems for Chapter 5（第 5 章的问题） -->
+> <span style="color:#7f8c8d;"> p 143 ｜ §— Problems for Chapter 5（第 5 章的问题）</span>
 
 ## Problems for Chapter 5（第 5 章的问题） <span style="color:#2471a3;">**[problem]**</span>
 
@@ -856,6 +919,9 @@ a. Write pseudocode for a procedure RANDOM-SEARCH to implement the strategy abov
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 5, p.144</span>
 
+<!-- page 165: 书页 144, §— Problems for Chapter 5（第 5 章的问题） -->
+> <span style="color:#7f8c8d;"> p 144 ｜ §— Problems for Chapter 5（第 5 章的问题）</span>
+
 （接上页 · Problem 5-2）
 
 b. Suppose that there is exactly one index $i$ such that $A[i] = x$. What is the expected number of indices into $A$ that we must pick before we find $x$ and RANDOM-SEARCH terminates?
@@ -882,6 +948,9 @@ i. Which of the three searching algorithms would you use? Explain your answer.
 
 > <span style="color:#7f8c8d;">CLRS Notes for Chapter 5, p.145</span>
 
+<!-- page 166: 书页 145, §— Notes for Chapter 5（第 5 章注记） -->
+> <span style="color:#7f8c8d;"> p 145 ｜ §— Notes for Chapter 5（第 5 章注记）</span>
+
 ## Notes for Chapter 5（第 5 章注记） <span style="color:#2471a3;">**[reference]**</span>
 
 Bollobás [53], Hofri [174], and Spencer [321] contain a wealth of advanced probabilistic techniques. The advantages of randomized algorithms are discussed and surveyed by Karp [200] and Rabin [288]. The textbook by Motwani and Raghavan [262] gives an extensive treatment of randomized algorithms.
@@ -906,6 +975,9 @@ Several variants of the hiring problem have been widely studied. These problems 
 
 > <span style="color:#7f8c8d;">CLRS Part II, p.146</span>
 
+<!-- page 167: 书页 146, §— Part II · Sorting and Order Statistics（排序与顺序统计） -->
+> <span style="color:#7f8c8d;"> p 146 ｜ §— Part II · Sorting and Order Statistics（排序与顺序统计）</span>
+
 > <span style="color:#7f8c8d;">[note] 本页为篇章分隔页（part-opening page），原文仅含篇章编号与篇章标题，无正文内容，故不作正文翻译。</span>
 
 ## Part II（第二部分）· Sorting and Order Statistics（排序与顺序统计） <span style="color:#2471a3;">**[section]**</span>
@@ -913,6 +985,9 @@ Several variants of the hiring problem have been widely studied. These problems 
 ---
 
 > <span style="color:#7f8c8d;">CLRS Part II Introduction, p.147</span>
+
+<!-- page 168: 书页 147, §— Part II Introduction（第二部分引言） -->
+> <span style="color:#7f8c8d;"> p 147 ｜ §— Part II Introduction（第二部分引言）</span>
 
 ## Part II · Sorting and Order Statistics（排序与顺序统计）
 
@@ -935,6 +1010,9 @@ input sequence 通常是一个包含 $n$ 个 elements（元素）的 array（数
 ---
 
 > <span style="color:#7f8c8d;">CLRS Part II, p.148</span>
+
+<!-- page 169: 书页 148, §— Part II · Sorting and Order Statistics（排序与顺序统计） -->
+> <span style="color:#7f8c8d;"> p 148 ｜ §— Part II · Sorting and Order Statistics（排序与顺序统计）</span>
 
 （接上页）在概念上是直截了当的，尽管在给定的 engineering situation（工程情境）中，其他一些微妙之处可能使实际的编程工作颇具挑战性。
 
@@ -959,6 +1037,9 @@ input sequence 通常是一个包含 $n$ 个 elements（元素）的 array（数
 ---
 
 > <span style="color:#7f8c8d;">CLRS Part II, p.149</span>
+
+<!-- page 170: 书页 149, §— Part II · Sorting and Order Statistics（排序与顺序统计） -->
+> <span style="color:#7f8c8d;"> p 149 ｜ §— Part II · Sorting and Order Statistics（排序与顺序统计）</span>
 
 （接上页）在本部分中，我们将再介绍两个对任意实数排序的算法。heapsort（堆排序）在 Chapter 6（第 6 章）中给出，它以 $O(n \lg n)$ 时间对 $n$ 个数进行原地排序。它使用一种重要的 data structure（数据结构）——heap（堆），借助这种结构，我们还可以实现 priority queue（优先队列）。
 
@@ -989,6 +1070,9 @@ Chapter 8 随后进一步说明：如果我们能够通过比较元素以外的�
 ---
 
 > <span style="color:#7f8c8d;">CLRS Part II, p.150</span>
+
+<!-- page 171: 书页 150, §— Part II · Sorting and Order Statistics（排序与顺序统计） -->
+> <span style="color:#7f8c8d;"> p 150 ｜ §— Part II · Sorting and Order Statistics（排序与顺序统计）</span>
 
 （接上页）
 
@@ -1028,6 +1112,9 @@ Chapter 8 随后进一步说明：如果我们能够通过比较元素以外的�
 
 > <span style="color:#7f8c8d;">CLRS Chapter 6, p.151</span>
 
+<!-- page 172: 书页 151, §6 Heapsort（堆排序） -->
+> <span style="color:#7f8c8d;"> p 151 ｜ §6 Heapsort（堆排序）</span>
+
 ## Chapter 6（第 6 章）· Heapsort（堆排序） <span style="color:#2471a3;">**[section]**</span>
 
 本章介绍另一种 sorting algorithm（排序算法）：heapsort（堆排序）。与 merge sort（归并排序）一样而与 insertion sort（插入排序）不同，heapsort 的 running time（运行时间）为 $O(n \lg n)$；与 insertion sort 一样而与 merge sort 不同，heapsort 是 in-place（原地）排序：在任何时刻，存储在 input array（输入数组）之外的 array elements（数组元素）只有常数个。因此，heapsort 兼具我们已讨论过的两种排序算法的更好的属性。
@@ -1043,6 +1130,9 @@ heapsort 还引入了另一种 algorithm design technique（算法设计技术�
 ---
 
 > <span style="color:#7f8c8d;">CLRS §6.1, p.152</span>
+
+<!-- page 173: 书页 152, §6 Heapsort（堆排序） -->
+> <span style="color:#7f8c8d;"> p 152 ｜ §6 Heapsort（堆排序）</span>
 
 （接上页）
 
@@ -1104,6 +1194,9 @@ A[\mathrm{PARENT}(i)] \ge A[i]\,,
 
 > <span style="color:#7f8c8d;">CLRS §6.1, p.153</span>
 
+<!-- page 174: 书页 153, §6.1 Heaps（堆） -->
+> <span style="color:#7f8c8d;"> p 153 ｜ §6.1 Heaps（堆）</span>
+
 （接上页）……所包含的值都不大于该结点自身所保存的值。min-heap（最小堆）的组织方式正好相反；min-heap property（最小堆性质）是指，除 root（根结点）以外的所有结点 $i$ 都满足
 
 ```math
@@ -1153,6 +1246,9 @@ Show that in any subtree of a max-heap, the root of the subtree contains the lar
 
 > <span style="color:#7f8c8d;">CLRS §6.1–6.2, p.154</span>
 
+<!-- page 175: 书页 154, §6.1 Heaps（堆） -->
+> <span style="color:#7f8c8d;"> p 154 ｜ §6.1 Heaps（堆）</span>
+
 （接上页）
 
 **6.1-4**
@@ -1194,6 +1290,9 @@ Figure 6.2（图 6.2）展示了 MAX-HEAPIFY 的动作。在每一步中，$A[i]
 ---
 
 > <span style="color:#7f8c8d;">CLRS §6.2, p.155</span>
+
+<!-- page 176: 书页 155, §6.2 Maintaining the heap property（维护堆的性质） -->
+> <span style="color:#7f8c8d;"> p 155 ｜ §6.2 Maintaining the heap property（维护堆的性质）</span>
 
 > <span style="color:#7f8c8d;">[note] 本页为整页插图：图 6.2 用三棵二叉树 (a)(b)(c) 展示 MAX-HEAPIFY(A, 2) 的执行过程（数组 $A = \langle 16, 4, 10, 14, 7, 9, 3, 2, 8, 1 \rangle$，$A.\text{heap-size} = 10$），结点旁标出的 $i$ 是当前调用处理的下标。</span>
 
@@ -1252,6 +1351,9 @@ T(n) \le T(2n/3) + \Theta(1)\,.
 
 > <span style="color:#7f8c8d;">CLRS §6.2–6.3, p.156</span>
 
+<!-- page 177: 书页 156, §6.2 Maintaining the heap property（维护堆的性质） -->
+> <span style="color:#7f8c8d;"> p 156 ｜ §6.2 Maintaining the heap property（维护堆的性质）</span>
+
 由 master theorem（主定理，见 Theorem 4.1，定理 4.1）的 case 2（情形 2），上述递归式的解为 $T(n) = O(\lg n)$。或者，我们也可以把 MAX-HEAPIFY 在一个高度为 $h$ 的结点上的运行时间刻画为 $O(h)$。
 
 #### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
@@ -1288,6 +1390,9 @@ Show that the worst-case running time of MAX-HEAPIFY on a heap of size $n$ is $\
 
 > <span style="color:#7f8c8d;">CLRS §6.3, p.157</span>
 
+<!-- page 178: 书页 157, §6.3 Building a heap（建堆） -->
+> <span style="color:#7f8c8d;"> p 157 ｜ §6.3 Building a heap（建堆）</span>
+
 （接上页）……本身就是一棵 1-element heap（单元素堆）。BUILD-MAX-HEAP 过程遍历树中其余的结点，并对每个结点运行一次 MAX-HEAPIFY。
 
 ```text
@@ -1320,6 +1425,9 @@ MAX-HEAPIFY 在高度为 $h$ 的结点上被调用时所需的时间为 $O(h)$�
 ---
 
 > <span style="color:#7f8c8d;">CLRS §6.3, p.158</span>
+
+<!-- page 179: 书页 158, §6.3 Building a heap（建堆） -->
+> <span style="color:#7f8c8d;"> p 158 ｜ §6.3 Building a heap（建堆）</span>
 
 > <span style="color:#7f8c8d;">[note] 本页为整页插图：图 6.3 用六棵二叉树 (a)–(f) 展示 BUILD-MAX-HEAP 在 10 元素输入数组 $A = \langle 4, 1, 3, 2, 16, 9, 10, 14, 8, 7 \rangle$ 上的操作，画出的都是 BUILD-MAX-HEAP 第 3 行调用 MAX-HEAPIFY 之前的数据结构，$i$ 为循环下标所指向的结点。</span>
 
@@ -1363,6 +1471,9 @@ MAX-HEAPIFY 在高度为 $h$ 的结点上被调用时所需的时间为 $O(h)$�
 ---
 
 > <span style="color:#7f8c8d;">CLRS §6.3–6.4, p.159</span>
+
+<!-- page 180: 书页 159, §6.4 The heapsort algorithm（堆排序算法） -->
+> <span style="color:#7f8c8d;"> p 159 ｜ §6.4 The heapsort algorithm（堆排序算法）</span>
 
 （接上页）
 
@@ -1434,6 +1545,9 @@ heapsort algorithm（堆排序算法）首先利用 BUILD-MAX-HEAP 在 input arr
 
 > <span style="color:#7f8c8d;">CLRS §6.4, p.160</span>
 
+<!-- page 181: 书页 160, §6.4 The heapsort algorithm（堆排序算法） -->
+> <span style="color:#7f8c8d;"> p 160 ｜ §6.4 The heapsort algorithm（堆排序算法）</span>
+
 （接上页）……最终位置：只需把它与 $A[n]$ 交换。如果我们现在从堆中 discard（丢弃）结点 $n$——只需把 `A.heap-size` 减 1 就能做到——我们观察到，根结点的 children（孩子）仍然是 max-heap（最大堆），但新的根元素可能违背 max-heap property（最大堆性质）。而为了恢复最大堆性质，我们要做的只是调用 MAX-HEAPIFY(A, 1)，这会在 $A[1..n-1]$ 中留下一个最大堆。随后，heapsort algorithm（堆排序算法）对规模从 $n-1$ 一直降到 2 的堆重复这一过程。（关于一个精确的 loop invariant（循环不变式），见 Exercise 6.4-2，习题 6.4-2。）
 
 ```text
@@ -1488,6 +1602,9 @@ Show that the worst-case running time of HEAPSORT is $\Omega(n \lg n)$.（接下
 ---
 
 > <span style="color:#7f8c8d;">CLRS §6.4, p.161</span>
+
+<!-- page 182: 书页 161, §6.4 The heapsort algorithm（堆排序算法） -->
+> <span style="color:#7f8c8d;"> p 161 ｜ §6.4 The heapsort algorithm（堆排序算法）</span>
 
 > <span style="color:#7f8c8d;">[note] 本页为整页插图：图 6.4 用十棵二叉树 (a)–(j) 展示 HEAPSORT 在初始数组 $A = \langle 16, 14, 10, 8, 7, 9, 3, 2, 4, 1 \rangle$ 上的操作。每个面板画的是第 5 行 MAX-HEAPIFY 调用之后的堆（(a) 为第 1 行 BUILD-MAX-HEAP 刚建成的堆），$i$ 为 for 循环当时的循环下标；每棵树右侧列出的数值是已经排好序、被逐出堆的部分，(k) 为最终排好序的数组。</span>
 
@@ -1583,6 +1700,9 @@ Show that the worst-case running time of HEAPSORT is $\Omega(n \lg n)$.（接下
 ---
 
 > <span style="color:#7f8c8d;">CLRS §6.4–6.5, p.162</span>
+
+<!-- page 183: 书页 162, §6.4 The heapsort algorithm（堆排序算法） -->
+> <span style="color:#7f8c8d;"> p 162 ｜ §6.4 The heapsort algorithm（堆排序算法）</span>
 
 （接上页）
 
