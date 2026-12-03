@@ -2,6 +2,9 @@
 
 > <span style="color:#7f8c8d;">CLRS 双语翻译 · chunk05 · 书页 163–202 · 由 clrs_translate 流水线生成</span>
 
+<!-- page 184: 书页 163, §6.5 Priority queues（优先队列） -->
+> <span style="color:#7f8c8d;"> p 163 ｜ §6.5 Priority queues（优先队列）</span>
+
 > <span style="color:#7f8c8d;">CLRS §6.5, p.163</span>
 
 （接上页）
@@ -49,6 +52,9 @@ HEAP-EXTRACT-MAX 的 running time（运行时间）为 $O(\lg n)$，因为它在
 过程 HEAP-INCREASE-KEY 实现 INCREASE-KEY 操作。指向数组的一个 index（下标）$i$ 标识了我们想要增大其关键字的那个优先队列元素。该过程首先把元素 $A[i]$ 的关键字更新为它的 new value（新值）。因为增大 $A[i]$ 的关键字可能会违背 max-heap property（最大堆性质），……（接下页）
 
 ---
+
+<!-- page 185: 书页 164, §6.5 Priority queues（优先队列） -->
+> <span style="color:#7f8c8d;"> p 164 ｜ §6.5 Priority queues（优先队列）</span>
 
 > <span style="color:#7f8c8d;">CLRS §6.5, p.164</span>
 
@@ -105,6 +111,9 @@ Illustrate the operation of HEAP-EXTRACT-MAX on the heap $A = \langle 15, 13, 9,
 
 ---
 
+<!-- page 186: 书页 165, §6.5 Priority queues（优先队列） -->
+> <span style="color:#7f8c8d;"> p 165 ｜ §6.5 Priority queues（优先队列）</span>
+
 > <span style="color:#7f8c8d;">CLRS §6.5 + Figure 6.5, p.165</span>
 
 > <span style="color:#7f8c8d;">[note] 本页为整页插图：图 6.5 用四棵二叉树 (a)–(d) 展示 HEAP-INCREASE-KEY 在图 6.4(a) 的最大堆 $A = \langle 16, 14, 10, 8, 7, 9, 3, 2, 4, 1 \rangle$ 上的操作，下标为 $i$ 的结点（关键值为 4 的叶子）以深色阴影标出；(b) 中该叶子的关键值被增大为 15；(c)、(d) 中 15 沿父结点路径逐级上浮，直到其父结点不小于它为止。箭头旁标注的是当前 $i$ 的位置。</span>
@@ -154,6 +163,9 @@ Why do we bother setting the key of the inserted node to $-\infty$ in line 2 of 
 
 ---
 
+<!-- page 187: 书页 166, §6.5 Priority queues（优先队列） -->
+> <span style="color:#7f8c8d;"> p 166 ｜ §6.5 Priority queues（优先队列）</span>
+
 > <span style="color:#7f8c8d;">CLRS §6.5 / Problems, p.166</span>
 
 **6.5-5**
@@ -201,6 +213,9 @@ Give an $O(n \lg k)$-time algorithm to merge $k$ sorted lists into one sorted li
 We can build a heap by repeatedly calling MAX-HEAP-INSERT to insert the elements into the heap. Consider the following variation on the BUILD-MAX-HEAP procedure:……（接下页）
 
 ---
+
+<!-- page 188: 书页 167, Problems for Chapter 6（第 6 章的问题） -->
+> <span style="color:#7f8c8d;"> p 167 ｜ Problems for Chapter 6（第 6 章的问题）</span>
 
 > <span style="color:#7f8c8d;">CLRS Problems 6-1 / 6-2 / 6-3, p.167</span>
 
@@ -299,6 +314,9 @@ b. Argue that an $m \times n$ Young tableau $Y$ is empty if $Y[1, 1] = \infty$. 
 
 ---
 
+<!-- page 189: 书页 168, Problems for Chapter 6（第 6 章的问题） -->
+> <span style="color:#7f8c8d;"> p 168 ｜ Problems for Chapter 6（第 6 章的问题）</span>
+
 > <span style="color:#7f8c8d;">CLRS Problem 6-3 / Notes for Chapter 6, p.168</span>
 
 （接上页）
@@ -363,11 +381,17 @@ An important special case of priority queues occurs when the sequence of EXTRACT
 
 ---
 
+<!-- page 190: 书页 169, Notes for Chapter 6（第 6 章注释） -->
+> <span style="color:#7f8c8d;"> p 169 ｜ Notes for Chapter 6（第 6 章注释）</span>
+
 > <span style="color:#7f8c8d;">CLRS Notes for Chapter 6, p.169</span>
 
 （接上页）how to implement EXTRACT-MIN and INSERT in $O(\lg C)$ amortized time (see Chapter 17 for more on amortized analysis) and DECREASE-KEY in $O(1)$ time, using a data structure called a radix heap. The $O(\lg C)$ bound can be improved to $O(\sqrt{\lg C})$ using Fibonacci heaps (see Chapter 19) in conjunction with radix heaps. Cherkassky, Goldberg, and Silverstein [65] further improved the bound to $O(\lg^{1/3+\varepsilon} C)$ expected time by combining the multilevel bucketing structure of Denardo and Fox [85] with the heap of Thorup mentioned earlier. Raman [291] further improved these results to obtain a bound of $O(\min(\lg^{1/4+\varepsilon} C,\ \lg^{1/3+\varepsilon} n))$, for any fixed $\varepsilon > 0$.
 
 ---
+
+<!-- page 191: 书页 170, Chapter 7 Quicksort（快速排序） -->
+> <span style="color:#7f8c8d;"> p 170 ｜ Chapter 7 Quicksort（快速排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS Chapter 7 / §7.1, p.170</span>
 
@@ -402,6 +426,9 @@ quicksort 与 merge sort（归并排序）一样，采用的也是 Section 2.3.1
 > 收束：快排赢的不是渐近，而是"把全部代价集中在一次顺序扫描上"这个结构选择。分治的代价放在分解还是合并，是设计这类算法时最核心的一问；本章后面的 7.2 与 7.4 全部在为"划分划得平均"这件事定价。
 
 ---
+
+<!-- page 192: 书页 171, §7.1 Description of quicksort（快速排序的描述） -->
+> <span style="color:#7f8c8d;"> p 171 ｜ §7.1 Description of quicksort（快速排序的描述）</span>
 
 > <span style="color:#7f8c8d;">CLRS §7.1, p.171</span>
 
@@ -469,6 +496,9 @@ Figure 7.1（图 7.1）展示了 PARTITION 在一个 8 元素数组上的工作�
 
 ---
 
+<!-- page 193: 书页 172, §7.1 Description of quicksort（快速排序的描述） -->
+> <span style="color:#7f8c8d;"> p 172 ｜ §7.1 Description of quicksort（快速排序的描述）</span>
+
 > <span style="color:#7f8c8d;">CLRS §7.1 + Figure 7.1, p.172</span>
 
 > <span style="color:#7f8c8d;">[note] 本页为整页插图：图 7.1 用九个面板 (a)–(i) 展示 PARTITION 在样本数组 $\langle 2, 8, 7, 1, 3, 5, 6, 4 \rangle$（$p = 1$，$r = 8$，主元 $x = A[8] = 4$）上的完整操作。下标 $i$ 标记"$\le x$"区域的右端，$j$ 标记当前检视位置；每行中用竖线示意两个划分的边界——竖线左侧（浅色）元素均 $\le 4$，其后（深色）元素均 $> 4$，无阴影元素尚未检视，末尾白色元素为主元 4。</span>
@@ -523,6 +553,9 @@ Figure 7.1（图 7.1）展示了 PARTITION 在一个 8 元素数组上的工作�
 我们需要证明：这个 loop invariant（循环不变式）在第一次迭代之前为真，循环的每一次迭代都维持该不变式，并且当循环终止时，该不变式能提供一个用于证明 correctness（正确性）的有用性质。……（接下页）
 
 ---
+
+<!-- page 194: 书页 173, §7.1 Description of quicksort（快速排序的描述） -->
+> <span style="color:#7f8c8d;"> p 173 ｜ §7.1 Description of quicksort（快速排序的描述）</span>
 
 > <span style="color:#7f8c8d;">CLRS §7.1 + Figure 7.2, p.173</span>
 
@@ -579,6 +612,9 @@ Using Figure 7.1 as a model, illustrate the operation of PARTITION on the array 
 
 ---
 
+<!-- page 195: 书页 174, §7.1 Description of quicksort（快速排序的描述） -->
+> <span style="color:#7f8c8d;"> p 174 ｜ §7.1 Description of quicksort（快速排序的描述）</span>
+
 > <span style="color:#7f8c8d;">CLRS Figure 7.3 / Exercises 7.1-2~4 / §7.2, p.174</span>
 
 > <span style="color:#7f8c8d;">[note] 本页顶部为图 7.3 的示意图：(a) 中 $A[j] > x$，$j$ 直接右移一格，四个区域形状不变；(b) 中 $A[j] \le x$，$i$ 先右移一格，然后交换 $A[i]$ 与 $A[j]$，再右移 $j$——"$\le x$"区域随之扩大一格。</span>
@@ -612,6 +648,9 @@ How would you modify QUICKSORT to sort into nonincreasing order?
 quicksort 的 running time（运行时间）取决于 partitioning（划分）是 balanced（平衡的）还是 unbalanced（不平衡的），而这又取决于划分时使用了哪些元素。如果划分是平衡的，该算法的运行速度就渐近地与 merge……（接下页）
 
 ---
+
+<!-- page 196: 书页 175, §7.2 Performance of quicksort（快速排序的性能） -->
+> <span style="color:#7f8c8d;"> p 175 ｜ §7.2 Performance of quicksort（快速排序的性能）</span>
 
 > <span style="color:#7f8c8d;">CLRS §7.2, p.175</span>
 
@@ -670,6 +709,9 @@ quicksort 的 average-case running time（平均情况运行时间）更加接�
 
 ---
 
+<!-- page 197: 书页 176, §7.2 Performance of quicksort（快速排序的性能） -->
+> <span style="color:#7f8c8d;"> p 176 ｜ §7.2 Performance of quicksort（快速排序的性能）</span>
+
 > <span style="color:#7f8c8d;">CLRS Figure 7.4 + §7.2, p.176</span>
 
 > <span style="color:#7f8c8d;">[note] 本页顶部为图 7.4 的示意图：PARTITION 每次都按 9 比 1 的比例分割，子问题规模沿树逐层缩小，右侧为每层总代价。为对照原书排版，下图以文本示意重绘。</span>
@@ -719,6 +761,9 @@ T(n) = T(9n/10) + T(n/10) + cn,
 
 ---
 
+<!-- page 198: 书页 177, §7.2 Performance of quicksort（快速排序的性能） -->
+> <span style="color:#7f8c8d;"> p 177 ｜ §7.2 Performance of quicksort（快速排序的性能）</span>
+
 > <span style="color:#7f8c8d;">CLRS Figure 7.5 + §7.2, p.177</span>
 
 > <span style="color:#7f8c8d;">[note] 本页顶部为图 7.5 的示意图：(a) 展示递归树中连续两层——根处一次"坏"分割（子数组规模 $0$ 与 $n-1$），下一层对规模 $n-1$ 的子数组做"好"分割（$(n-1)/2-1$ 与 $(n-1)/2$）；(b) 展示单层非常平衡的分割（两个 $(n-1)/2$）。(a) 中两次分割的总代价 $\Theta(n) + \Theta(n-1) = \Theta(n)$，与 (b) 中单层代价 $\Theta(n)$ 相当，但两层之后两侧余留的子问题规模反而更小。</span>
@@ -766,6 +811,9 @@ T(n) = T(9n/10) + T(n/10) + cn,
 在平均情况下，PARTITION 产生 "good" split（好分割）与 "bad" split（坏分割）的混合。在平均情况下一次 PARTITION 执行的递归树中，好分割与坏分割随机地分布在整个树中。为了获得直观认识，不妨假定好分割与坏分割在树中交替地出现在各层上，且好分割是最好情况的分割，坏分割是最坏情况的分割。图 7.5(a) 展示了递归树中连续两层上的分割。在树的根结点处，划分的代价为 $n$，产生的子数组规模为 $n-1$ 和 $0$：这是最坏情况。在下一层，规模为 $n-1$ 的子数组经历最好情况的划分，产生规模为 $(n-1)/2 - 1$ 和 $(n-1)/2$ 的子数组。让我们假定规模为 $0$ 的子数组的 boundary-condition cost（边界条件代价）为 $1$。……（接下页）
 
 ---
+
+<!-- page 199: 书页 178, §7.2 Performance of quicksort（快速排序的性能） -->
+> <span style="color:#7f8c8d;"> p 178 ｜ §7.2 Performance of quicksort（快速排序的性能）</span>
 
 > <span style="color:#7f8c8d;">CLRS §7.2 + Exercises 7.2-1~5, p.178</span>
 
@@ -847,6 +895,9 @@ Suppose that the splits at every level of quicksort are in the proportion $1 - \
 
 ---
 
+<!-- page 200: 书页 179, §7.3 A randomized version of quicksort（快速排序的随机化版本） -->
+> <span style="color:#7f8c8d;"> p 179 ｜ §7.3 A randomized version of quicksort（快速排序的随机化版本）</span>
+
 > <span style="color:#7f8c8d;">CLRS Exercise 7.2-6 + §7.3, p.179</span>
 
 （接上页）
@@ -905,6 +956,9 @@ RANDOMIZED-QUICKSORT(A, p, r)
 > 收束：随机化版本的算法本身仍然可能 $\Theta(n^{2})$，但它不再有"专为它准备的输入"；下一节要证的正是它的期望运行时间为 $\Theta(n \lg n)$。
 
 ---
+
+<!-- page 201: 书页 180, §7.3 A randomized version of quicksort（快速排序的随机化版本） -->
+> <span style="color:#7f8c8d;"> p 180 ｜ §7.3 A randomized version of quicksort（快速排序的随机化版本）</span>
 
 > <span style="color:#7f8c8d;">CLRS Exercises 7.3-1~2 + §7.4, p.180</span>
 
@@ -969,6 +1023,9 @@ T(n) &\le \max_{0 \le q \le n-1} \left( cq^2 + c(n-q-1)^2 \right) + \Theta(n) \\
 
 ---
 
+<!-- page 202: 书页 181, §7.4 Analysis of quicksort（快速排序的分析） -->
+> <span style="color:#7f8c8d;"> p 181 ｜ §7.4 Analysis of quicksort（快速排序的分析）</span>
+
 > <span style="color:#7f8c8d;">CLRS §7.4, p.181</span>
 
 （接上页）观察给了我们不等式 $\max_{0 \le q \le n-1} \left( q^2 + (n-q-1)^2 \right) \le (n-1)^2 = n^2 - 2n + 1$。继续对 $T(n)$ 进行放缩，我们得到
@@ -1015,6 +1072,9 @@ QUICKSORT 与 RANDOMIZED-QUICKSORT 这两个过程只在如何选取 pivot eleme
 QUICKSORT 的运行时间由花费在 PARTITION 过程中的时间所支配。每次调用 PARTITION，它都会选取一个主元元素，而这个元素不会再被包含在任何后续对 QUICKSORT 和 PARTITION 的 recursive call（递归调用）中。因此，在 quicksort 算法的整个执行过程中，对 PARTITION 的调用至多有 $n$ 次。对 PARTITION 的一次调用需要 $O(1)$ 时间，再加上一段与第 3–6 行 for 循环的 iteration（迭代）次数成正比的时间。该 for 循环的每次迭代都在第 4 行执行一次 comparison（比较），把主元元素与数组 $A$ 的另一个元素相比较。因此，……（接下页）
 
 ---
+
+<!-- page 203: 书页 182, §7.4 Analysis of quicksort（快速排序的分析） -->
+> <span style="color:#7f8c8d;"> p 182 ｜ §7.4 Analysis of quicksort（快速排序的分析）</span>
 
 > <span style="color:#7f8c8d;">CLRS Lemma 7.1, p.182</span>
 
@@ -1071,6 +1131,9 @@ X = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} X_{ij}.
 > 收束：$X = \sum X_{ij}$ 是把"什么时候比较"这个动态问题，变成"哪一对会被比较"这个静态问题的开关；打开它之后，剩下的全部工作就是算一个概率。
 
 ---
+
+<!-- page 204: 书页 183, §7.4 Analysis of quicksort（快速排序的分析） -->
+> <span style="color:#7f8c8d;"> p 183 ｜ §7.4 Analysis of quicksort（快速排序的分析）</span>
 
 > <span style="color:#7f8c8d;">CLRS §7.4.2, p.183</span>
 
@@ -1129,6 +1192,9 @@ X = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} X_{ij}.
 > 收束：下一页把这个概率代回式 (7.2)，只需一步变量替换 $k = j-i$，再用调和级数的界，就能收出 $O(n \lg n)$。整章的技术含量几乎全部压在这一步归约上。
 
 ---
+
+<!-- page 205: 书页 184, §7.4 Analysis of quicksort（快速排序的分析） -->
+> <span style="color:#7f8c8d;"> p 184 ｜ §7.4 Analysis of quicksort（快速排序的分析）</span>
 
 > <span style="color:#7f8c8d;">CLRS §7.4.2 + Exercises 7.4-1~4, p.184</span>
 
@@ -1206,6 +1272,9 @@ Show that RANDOMIZED-QUICKSORT's expected running time is $\Omega(n \lg n)$.
 
 ---
 
+<!-- page 206: 书页 185, Problems for Chapter 7（第 7 章的问题） -->
+> <span style="color:#7f8c8d;"> p 185 ｜ Problems for Chapter 7（第 7 章的问题）</span>
+
 > <span style="color:#7f8c8d;">CLRS Exercises 7.4-5~6 + Problems 7-1, p.185</span>
 
 （接上页）
@@ -1263,6 +1332,9 @@ a. Demonstrate the operation of HOARE-PARTITION on the array $A = \langle 13, 19
 
 ---
 
+<!-- page 207: 书页 186, Problems for Chapter 7（第 7 章的问题） -->
+> <span style="color:#7f8c8d;"> p 186 ｜ Problems for Chapter 7（第 7 章的问题）</span>
+
 > <span style="color:#7f8c8d;">CLRS Problems 7-1 / 7-2, p.186</span>
 
 （接上页）
@@ -1312,6 +1384,9 @@ c. Modify the RANDOMIZED-PARTITION procedure to call PARTITION′, and name the 
 > 工程上这条思想落到了 Java 的 DualPivotQuicksort 与多数标准库的 introsort：检测到大量重复就切到三路划分或直接转计数排序。收束一句：7.4.2 的假设不是数学洁癖，去掉它要付 Θ(n²) 的代价，而恢复它只需多维护一条边界。
 
 ---
+
+<!-- page 208: 书页 187, Problems for Chapter 7（第 7 章的问题） -->
+> <span style="color:#7f8c8d;"> p 187 ｜ Problems for Chapter 7（第 7 章的问题）</span>
 
 > <span style="color:#7f8c8d;">CLRS Problems 7-2 / 7-3, p.187</span>
 
@@ -1371,6 +1446,9 @@ e. Using the bound from equation (7.7), show that the recurrence in equation (7.
 
 ---
 
+<!-- page 209: 书页 188, Problems for Chapter 7（第 7 章的问题） -->
+> <span style="color:#7f8c8d;"> p 188 ｜ Problems for Chapter 7（第 7 章的问题）</span>
+
 > <span style="color:#7f8c8d;">CLRS Problems 7-4 / 7-5, p.188</span>
 
 （接上页）
@@ -1416,6 +1494,9 @@ One way to improve the RANDOMIZED-QUICKSORT procedure is to partition around a p
 
 ---
 
+<!-- page 210: 书页 189, Problems for Chapter 7（第 7 章的问题） -->
+> <span style="color:#7f8c8d;"> p 189 ｜ Problems for Chapter 7（第 7 章的问题）</span>
+
 > <span style="color:#7f8c8d;">CLRS Problems 7-5 / 7-6, p.189</span>
 
 （接上页）sorted output array by $A'[1..n]$. Using the median-of-3 method to choose the pivot element $x$, define $p_i = \Pr\,\{ x = A'[i] \}$.
@@ -1459,6 +1540,9 @@ b. Argue that your algorithm runs in expected time $\Theta(n \lg n)$ in general,
 > 跨课程连接 6.042J 的组合计数：p_i 的推导只用从两组元素各选一个的乘法原理，与证二项式系数恒等式是同一套工具；区别在于分母是 C(n,3) 而不是 2^n，因为三元组不关心顺序。收束：median-of-3 改的是选谁，fuzzy sort 改的是什么叫相等，后者对问题结构的利用更深一层。
 
 ---
+
+<!-- page 211: 书页 190, Chapter notes（第 7 章注释） -->
+> <span style="color:#7f8c8d;"> p 190 ｜ Chapter notes（第 7 章注释）</span>
 
 > <span style="color:#7f8c8d;">CLRS Notes for Chapter 7, p.190</span>
 
@@ -1505,6 +1589,9 @@ McIlroy [248] showed how to engineer a "killer adversary" that produces an array
 > 还可以连接 6.042J 的偏序：排序算法做的事是用比较逐步确定输入的线性次序，输入本身是一个全序，算法要输出这个全序；n! 就是 n 个元素上全序的个数，决策树的叶子与之对应。收束：第 7 章讲怎么做，第 8 章讲最多能好到什么程度，两章合起来才是排序问题的完整答案。
 
 ---
+
+<!-- page 212: 书页 191, Chapter 8 Sorting in Linear Time（线性时间排序） -->
+> <span style="color:#7f8c8d;"> p 191 ｜ Chapter 8 Sorting in Linear Time（线性时间排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS Chapter 8 + §8.1, p.191</span>
 
@@ -1554,6 +1641,9 @@ a_i < a_j, \quad a_i \le a_j, \quad a_i = a_j, \quad a_i \ge a_j, \quad a_i > a_
 
 ---
 
+<!-- page 213: 书页 192, Chapter 8 Sorting in Linear Time（线性时间排序） -->
+> <span style="color:#7f8c8d;"> p 192 ｜ Chapter 8 Sorting in Linear Time（线性时间排序）</span>
+
 > <span style="color:#7f8c8d;">CLRS §8.1 + Figure 8.1, p.192</span>
 
 > <span style="color:#7f8c8d;">[note] 本页顶部为图 8.1 的示意图：对三个元素做插入排序的 decision tree（决策树）。每个内部结点标注一次比较（如 $1{:}2$ 表示比较 $a_1$ 与 $a_2$），"≤"走左分支、">"走右分支；六个叶子恰为三种元素的全部 $3! = 6$ 种排列。深色阴影路径对应输入 $\langle a_1 = 6,\ a_2 = 8,\ a_3 = 5 \rangle$ 的排序过程：先比较 $1{:}2$（$6 \le 8$，走左），再比较 $2{:}3$（$8 > 5$，走右），最后比较 $1{:}3$（$6 > 5$，走右），到达叶子 $\langle 3, 1, 2 \rangle$，给出排序结果 $a_3 = 5 \le a_1 = 6 \le a_2 = 8$。为对照原书排版，下图以文本示意重绘。</span>
@@ -1602,6 +1692,9 @@ a_i < a_j, \quad a_i \le a_j, \quad a_i = a_j, \quad a_i \ge a_j, \quad a_i > a_
 > 收束：读懂图的形状之后，下一页那串不等式就只是在把这张图的两个计数事实写成数学。
 
 ---
+
+<!-- page 214: 书页 193, §8.1 Lower bounds for sorting（排序的下界） -->
+> <span style="color:#7f8c8d;"> p 193 ｜ §8.1 Lower bounds for sorting（排序的下界）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.1, p.193</span>
 
@@ -1666,6 +1759,9 @@ What is the smallest possible depth of a leaf in a decision tree for a compariso
 
 ---
 
+<!-- page 215: 书页 194, §8.1 Lower bounds for sorting（排序的下界） -->
+> <span style="color:#7f8c8d;"> p 194 ｜ §8.1 Lower bounds for sorting（排序的下界）</span>
+
 > <span style="color:#7f8c8d;">CLRS §8.1–8.2, p.194</span>
 
 **8.1-2**
@@ -1715,6 +1811,9 @@ Counting sort 对每个输入元素 $x$，确定小于 $x$ 的元素个数。它
 > 跨课程连接 6.042J 的计数与积分比较：三道题分别用到乘法原理、对数估计、以及把界套在指数上的手法，都是 6.042J 与 3.2 节已有的工具，没有新数学。收束：下一步进入第一个线性时间算法 counting sort，它的前提不再是只许比较，而是元素是 0 到 k 的整数。
 
 ---
+
+<!-- page 216: 书页 195, §8.2 Counting sort（计数排序） -->
+> <span style="color:#7f8c8d;"> p 195 ｜ §8.2 Counting sort（计数排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.2 + Figure 8.2, p.195</span>
 
@@ -1787,6 +1886,9 @@ COUNTING-SORT(A, B, k)
 
 ---
 
+<!-- page 217: 书页 196, §8.2 Counting sort（计数排序） -->
+> <span style="color:#7f8c8d;"> p 196 ｜ §8.2 Counting sort（计数排序）</span>
+
 > <span style="color:#7f8c8d;">CLRS §8.2, p.196</span>
 
 （接上页）最后，第 10–12 行的 for 循环把每个元素 $A[j]$ 放到输出数组 $B$ 中它应在的已排序位置上。如果所有 $n$ 个元素 distinct（互不相同），那么当我们第一次进入第 10 行时，对每个 $A[j]$ 而言，$C[A[j]]$ 的值正是 $A[j]$ 在输出数组中的最终正确位置，因为有 $C[A[j]]$ 个元素小于或等于 $A[j]$。由于元素可能并不互异，我们在每把一个值 $A[j]$ 放入 $B$ 数组时，就把 $C[A[j]]$ 减 1。将 $C[A[j]]$ 减 1，会使得下一个值等于 $A[j]$ 的输入元素（如果存在的话）被放到输出数组中紧挨在 $A[j]$ 之前的位置上。
@@ -1842,6 +1944,9 @@ Show that the algorithm still works properly. Is the modified algorithm stable?�
 > 收束：counting sort 的适用面很窄——整数、范围小、非负——但在这个窄面上它无可替代，因为它是 radix sort 每一趟的引擎。
 
 ---
+
+<!-- page 218: 书页 197, §8.3 Radix sort（基数排序） -->
+> <span style="color:#7f8c8d;"> p 197 ｜ §8.3 Radix sort（基数排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.2–8.3, p.197</span>
 
@@ -1902,6 +2007,9 @@ Radix sort 解决卡片排序问题的方法——counterintuitively（与直觉
 > 收束：LSD 的聪明之处在于把多关键字排序化归为多次单关键字稳定排序，代价是 d 趟扫描，收益是每趟都极其简单、可以交给最快的底层实现。
 
 ---
+
+<!-- page 219: 书页 198, §8.3 Radix sort（基数排序） -->
+> <span style="color:#7f8c8d;"> p 198 ｜ §8.3 Radix sort（基数排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.3 + Figure 8.3, p.198</span>
 
@@ -1965,6 +2073,9 @@ RADIX-SORT(A, d)
 
 ---
 
+<!-- page 220: 书页 199, §8.3 Radix sort（基数排序） -->
+> <span style="color:#7f8c8d;"> p 199 ｜ §8.3 Radix sort（基数排序）</span>
+
 > <span style="color:#7f8c8d;">CLRS §8.3, p.199</span>
 
 #### Lemma 8.4（引理 8.4） <span style="color:#2471a3;">**[lemma]**</span>
@@ -2012,6 +2123,9 @@ Using Figure 8.3 as a model, illustrate the operation of RADIX-SORT on the follo
 > 收束：引理 8.4 是把理论最优与工程最优分开看的绝好例子——公式给数量级，实测给常数，两者都不能省。
 
 ---
+
+<!-- page 221: 书页 200, §8.3 Radix sort（基数排序） -->
+> <span style="color:#7f8c8d;"> p 200 ｜ §8.3 Radix sort（基数排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.3–8.4, p.200</span>
 
@@ -2066,6 +2180,9 @@ Bucket sort 把区间 $[0, 1)$ 划分成 $n$ 个 equal-sized subintervals（相�
 > 收束：counting sort 与 bucket sort 都在用结构换时间，区别是前者用值的范围、后者用值的分布；范围的假设可以检验，分布的假设只能相信。
 
 ---
+
+<!-- page 222: 书页 201, §8.4 Bucket sort（桶排序） -->
+> <span style="color:#7f8c8d;"> p 201 ｜ §8.4 Bucket sort（桶排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.4 + Figure 8.4, p.201</span>
 
@@ -2126,6 +2243,9 @@ BUCKET-SORT(A)
 > 收束：bucket sort 的正确性只依赖映射的单调性，性能只依赖分布的均匀性；前者恒真，后者是赌注。
 
 ---
+
+<!-- page 223: 书页 202, §8.4 Bucket sort（桶排序） -->
+> <span style="color:#7f8c8d;"> p 202 ｜ §8.4 Bucket sort（桶排序）</span>
 
 > <span style="color:#7f8c8d;">CLRS §8.4, p.202</span>
 
