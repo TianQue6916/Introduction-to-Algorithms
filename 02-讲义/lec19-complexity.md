@@ -32,7 +32,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 **图 1-1**：七行里只有前两行（s-t Shortest Path、Negative Cycle）的决策版属于 P；第三行 Longest Simple Path 取负后变成 Shortest Simple Path，与第一行只差 `simple` 一词，判定就从多项式可解跳到 NP-complete；最后一行 Halting problem 连 decidability 都没有 —— 这张表的七行恰好横跨 P、NP-complete、EXP-complete、undecidable 四个层级。*Adding the word `simple` moves shortest path out of P, and the bottom row is not even decidable: seven rows span four complexity levels.*
 
-- **Algorithm/Program（算法/程序）**：一段 constant-length code（定长代码）——运行在 word 为 $\log n$ bits 的 word-RAM 上——用来求解某个问题；即它对**每一个**输入都产生正确输出，且代码的长度与实例大小无关
+- **Algorithm/Program（算法/程序）**：一段 constant-length code（定长代码）——运行在 word 为 $\log n$ bits 的 word-RAM 上——用来求解某个问题；即它对**每一个**输入都产生正确输出，且代码的长度与 instance size（实例大小）无关
 - 若存在某个 program（程序）能在 finite time（有限时间）内求解该问题，则称该问题是 **decidable（可判定的）**
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的设计问题是：整个 complexity theory（计算复杂性理论）为什么把舞台收缩到 **decision problem（决策问题）** 上，却不因此丢掉 optimization problem（优化问题）的难度？答案不是「图省事」，而是一条可证明的等价：在 polynomial time（多项式时间）归约下，一个优化问题与它的 decision version（判定版本）难度相同。这条等价一旦立住，后面关于 NP 与 NP-complete 的全部难度分层才有一个共同的坐标系。
@@ -107,7 +107,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 > 关键论断是**包含关系严格**：$P \subsetneq EXP \subsetneq R$。P ⊊ EXP 与 EXP ⊊ R 都是**已证明的定理**（time hierarchy theorems（时间谱系定理）：给你更多时间，就能严格判定更多问题——证明思路是"给足时间后对角线化"，与上页停机问题的对角线同源，但要用可构造时间函数避开停机陷阱，细节在 6.045）。**注意：P ⊊ EXP 已被证明，但 P ⊊ NP 未被证明**——NP 夹在两者之间，它是不是真的比 P 大、比 EXP 小，就是 $P \stackrel{?}{=} NP$ 这个 open problem（开放问题），下一节会正式展开。**Chess 属于 $EXP \setminus P$ 是确定的定理而非猜想**：Chess（推广到 $n \times n$ 棋盘）已证 EXP-complete，即 EXP 中每个问题都能归约到它；又 $P \subsetneq EXP$ 已被时间谱系定理证明，故 EXP-complete 问题不可能在 P 中（否则 $P = EXP$，矛盾）——这条推论不依赖 $P \ne NP$，与 NP-complete 问题"是否在 P 中悬而未决"的情形形成鲜明对比。复杂度谱系常被画成同心圆（见上配图），记忆口诀：**P 内是"能快解"，EXP 内是"能暴力解"，R 内是"能解"，之外是"永不可解"**。你从 L18 带来的 Subset Sum 此刻有了精确坐标：它在 EXP 内（暴力枚举 $2^n$ 个子集）、确实在 NP 内（证书就是那个凑出目标和的子集 $A'$，验证器 $O(n)$ 求和即可）、若 $P \ne NP$ 则不在 P 内——下两页把 NP 的定义补齐。
 >
-> 这张谱系图里每个类都能在你已学的问题中找到"代表"：P 的代表满课都是——排序、Dijkstra、Bellman-Ford、Floyd-Warshall、LCS、所有 DP（L15-L18）；EXP 的代表是"暴力搜索版"——枚举所有子集的 Subset Sum、枚举所有顶点排列的 TSP；R 的代表是"任何有限时间算法"——包括那些要跑 $2^{2^n}$ 年的理论算法；R 之外的代表是停机问题。把类想成**资源预算**：P 的预算是最抠门的（多项式步数），EXP 的预算是"指数步数也认了"（$2^{n^{O(1)}}$ 里那个 $O(1)$ 常数可以是 2、3、任意大——所以 EXP 内部还分 $2^n, 2^{n^2}, 2^{n^3}, \ldots$ 无穷层级，时间谱系定理保证它们严格递增），R 的预算是"不限时间但必须停机"（连 $2^{2^n}$ 这样的双重指数也在 R 内，但已不属于 EXP）。**资源越多，能解的问题越多**——这就是时间谱系定理的直观内容，也解释了为什么包含关系是"一层套一层"而不是"互不重叠"：多给资源只会让你解更多，不会让你解更少。
+> 这张谱系图里每个类都能在你已学的问题中找到"代表"：P 的代表满课都是——排序、Dijkstra、Bellman-Ford、Floyd-Warshall、LCS（最长公共子序列）、所有 DP（L15-L18）；EXP 的代表是"暴力搜索版"——枚举所有子集的 Subset Sum、枚举所有顶点排列的 TSP；R 的代表是"任何有限时间算法"——包括那些要跑 $2^{2^n}$ 年的理论算法；R 之外的代表是停机问题。把类想成**资源预算**：P 的预算是最抠门的（多项式步数），EXP 的预算是"指数步数也认了"（$2^{n^{O(1)}}$ 里那个 $O(1)$ 常数可以是 2、3、任意大——所以 EXP 内部还分 $2^n, 2^{n^2}, 2^{n^3}, \ldots$ 无穷层级，时间谱系定理保证它们严格递增），R 的预算是"不限时间但必须停机"（连 $2^{2^n}$ 这样的双重指数也在 R 内，但已不属于 EXP）。**资源越多，能解的问题越多**——这就是时间谱系定理的直观内容，也解释了为什么包含关系是"一层套一层"而不是"互不重叠"：多给资源只会让你解更多，不会让你解更少。
 >
 > "Chess 是 EXP-complete"，这里有个值得拆开的词：**complete（完全）** 意味着它在 EXP 内部"最难"——EXP 里每个问题都能归约到它。类比 NP-complete：complete 类问题是一类中的"扛把子"，搞定一个就搞定整类。注意讲义对 Chess 的表述（$EXP \setminus P$）与对 Longest Simple Path/Tetris 的表述（"若 NP 中存在问题不属于 P，那么它们也不在 P 中"）语气不同——前者是**确定的**（EXP-complete + $P \subsetneq EXP$ 已证 ⇒ Chess $\notin P$ 无条件成立），后者是**条件性的**（依赖 $P \ne NP$）。这个细微差别值得记住：**凡是依赖 $P \ne NP$ 的结论都要加"若"字**，而依赖时间谱系定理的结论可以理直气壮。
 
@@ -131,7 +131,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 |---------|----------------------|--------------------|
 | **s-t Shortest Path** | 一条从 $s$ 到 $t$ 的 path（路径）$P$ | 把 $P$ 上的 weights（权重）加起来，检查是否 $\le d$ |
 | **Negative Cycle** | 一个 cycle（环）$C$ | 把 $C$ 上的 weights（权重）加起来，检查是否 $< 0$ |
-| **Longest Simple Path** | 一条 path $P$ | 检查 $P$ 是否为 weight $\ge d$ 的 simple path |
+| **Longest Simple Path** | 一条 path（路径）$P$ | 检查 $P$ 是否为 weight $\ge d$ 的 simple path（简单路径） |
 | **Subset Sum** | 一个 items 集合 $A'$ | 检查 $A'$ 是否 $\subseteq A$，且其元素和是否为 $S$ |
 | **Tetris** | 一串 moves（走法） | 检查这些 moves（走法）是否允许 survival（存活） |
 
@@ -142,7 +142,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 - **$P \subseteq NP$**：verifier（验证器）$V$ 可以忽略 certificate（证书）直接求解该实例
 - **$NP \subseteq EXP$**：把所有可能的 certificates（证书）都试一遍！至多 $2^{n^{O(1)}}$ 个，对每个都运行 verifier（验证器）$V$
 - **Open（未解）**：$P \stackrel{?}{=} NP$？$NP \stackrel{?}{=} EXP$？
-- 大多数人认为 $P \subsetneq NP$（$\subsetneq EXP$）（讲义原文如此；严格说 $P \subsetneq NP$ 是主流猜想，$NP$ 与 $EXP$ 的严格关系同样未证），即 **generating（生成）解比 checking（检查）解更难**
+- 大多数人认为 $P \subsetneq NP \subsetneq EXP$（讲义原文如此；严格说 $P \subsetneq NP$ 是主流猜想，$NP$ 与 $EXP$ 的严格关系同样未证），即 **generating（生成）解比 checking（检查）解更难**
 
 🎥 *Demaine 说明这只是猜想而非定理*："People conjecture that P does not equal NP. It's sort of a standard conjecture in theoretical computer science. But we don't know how to prove whether P equals NP or does not equal NP."（翻译：人们猜想 $P \ne NP$。这是理论计算机科学里的一个标准猜想，但我们并不知道如何证明 $P = NP$ 还是 $P \ne NP$。）
 - 你若能证明其中任何一个方向，人们会给你很多钱（100 万美元的 Millennium Prize（千禧年大奖））
@@ -227,7 +227,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 - **Subset Sum**（来自 L18）："weakly NP-complete（弱 NP 完全）"——正是这一点允许伪多项式时间算法存在，但除非 $P = NP$，否则不存在多项式算法
 - **3-Partition（3-划分）**：给定 $n=3m$ 个整数与界 $B$，满足 $B/4 < a_i < B/2$ 且 $\sum_i a_i = mB$，能否把它们分成 $m$ 个和恰为 $B$ 的三元组？（讲义原文只写“分成和相等的三元组”，省去了 $B/4<a_i<B/2$ 与 $\sum_i a_i=mB$ 两个条件——它们保证每组恰三个：四个必超过 $B$，两个必不足 $B$）（"strongly NP-complete（强 NP 完全）"：除非 $P = NP$，否则不存在伪多项式时间算法）
 - **Rectangle Packing（矩形装箱）**：给定 $n$ 个矩形和一个 target rectangle（目标矩形），其中 target 的面积等于 $n$ 个矩形面积之和，问能否无重叠地装入
-  - 从 **3-Partition 到 Rectangle Packing 的归约**：把整数 $a_i$ 转化为 $1 \times a_i$ 的矩形；把 target 矩形设为 $\frac{n}{3} \times \frac{\sum_i a_i}{3}$
+  - 从 **3-Partition 到 Rectangle Packing 的归约**：把整数 $a_i$ 转化为 $1 \times a_i$ 的矩形；把 target 矩形设为 $\frac{n}{3} \times \frac{\sum_i a_i}{3}$（讲义原文如此；这个尺寸面积不守恒，正确构造见下方译者注）
 - **Jigsaw puzzles（拼图）**：给定 $n$ 块可能有 ambiguous tabs/pockets（可互换的同形凸榫/凹槽）的拼图块，问能否拼合
   - 从 Rectangle Packing 归约：用唯一匹配的凸榫/凹槽强制拼出矩形与矩形边界；其余边界用同一个 ambiguous 凸榫/凹槽
 - **n 个字符串的 Longest Common Subsequence（最长公共子序列）**
@@ -258,9 +258,9 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 > <span style="color:#1e8449;">**[note] Note（译者注，Circuit SAT 与第一个 NP-complete 问题）:**</span> "第一个 NP-complete 问题"为什么是 Circuit SAT 而不是别的？这需要一点历史与机制。1971 年 Stephen Cook 发表 "The Complexity of Theorem-Proving Procedures"，证明了 **SAT（命题公式可满足性）是 NP-complete**（Circuit SAT 是后来的教学重述：CLRS §34.3 Lemma 34.6 证 CIRCUIT-SAT 是 NP-hard，Lemma 34.7 才补上 $\in NP$ 得到 complete）；次年 Richard Karp 发表 "Reducibility Among Combinatorial Problems"，把 Cook 的结果推广到 21 个问题（包括 clique、vertex cover、Hamiltonian cycle、TSP 等），从此 NP-completeness 成为一门"归约工业"。为什么 Circuit SAT 是自然的"第一个"？因为**任何 NP 问题的验证过程本身就是一个逻辑电路**：验证器 $V$ 在输入 $(I, c)$ 上运行多项式时间，而"多项式时间计算"可以被展平成多项式大小的布尔电路（电路模拟图灵机/程序的基本结论，CLRS §34.3 Lemma 34.6（引理 34.6）给出构造）；于是"$I$ 是 YES 实例"等价于"存在证书 $c$ 使电路输出 1"，即该电路satisfiable（可满足）。**每个 NP 问题都归约到 Circuit SAT，不需要任何问题特异的技巧**——归约就是"把验证器编译成电路"。这正是"第一个"的本质：它不是靠逐个构造归约拼出来的，而是**一次性覆盖所有 NP 问题**的通用论证。从 Circuit SAT 到 SAT 再到 3-SAT 只需局部改写（把电路门展开成子句、再把长句切成每句恰含三个文字的析取子句（整个公式是这些子句的合取）），于是 3-SAT 成为后续所有归约的"起点"（6.046/6.045 会把 3-SAT 归约到独立集、clique、vertex cover、Hamiltonian cycle……形成一张互相可达的归约网）。Cook 1971 与 Karp 1972 的论文动机都来自 logic（逻辑）与 automated theorem proving（自动定理证明）——Cook 想回答"定理证明能否高效机械化"，意外把 SAT 置于 NP 的核心，奠定了整个 NP 理论。**记忆锚点**：Circuit SAT 是 NP-complete 的**种子**，SAT/3-SAT 是归约的**枢纽**，Subset Sum/TSP/clique 等是**终端消费者**——归约方向永远从枢纽指向终端。
 >
-> 把 Cook 的证明再往深挖一层，你会看到"多项式时间计算 = 电路"这个等式的威力。验证器 V 在输入 $(I, c)$ 上跑 $T = n^{O(1)}$ 步；每一步（读内存、算术、跳转）都可以用一个小电路模拟（在 bit 级模型上每步 $O(1)$ 个门；在 word-RAM 上每步操作 $w$ 位字需 $\mathrm{poly}(w)$ 个门），把 $T$ 步串起来就得到总大小多项式于 $T$ 的电路，其输入是证书 $c$ 的各位。于是"存在使 V 输出 YES 的 $c$" = "存在使电路输出 1 的输入赋值" = 电路可满足。**注意这个归约不需要知道 V 内部在算什么**——任何多项式时间的 V 都能被"编译"成电路，这就是universality（通用性）的由来：一次证明，覆盖所有 NP 问题。Circuit SAT → SAT → 3-SAT 的链条把电路门（与/或/非）翻译成布尔子句：每个门变成若干子句约束其输入输出关系，再把长子句用辅助变量切成三个一组的短子句——翻译保持可满足性，且规模只多项式增长。3-SAT 之所以成为归约枢纽，是因为"三个文字一组"的形态足够刚性，方便后续归约构造 gadget（6.046 会把 3-SAT 归约到 Independent Set：每个子句放三个顶点、同子句内两两连边、跨子句连"互为否定"的边，求大小为 $m$（子句数）的独立集——可满足赋值 ↔ 大小 $m$ 的独立集一一对应）。
+> 把 Cook 的证明再往深挖一层，你会看到"多项式时间计算 = 电路"这个等式的威力。验证器 V 在输入 $(I, c)$ 上跑 $T = n^{O(1)}$ 步；每一步（读内存、算术、跳转）都可以用一个小电路模拟（在 bit 级模型上每步 $O(1)$ 个门；在 word-RAM 上每步操作 $w$ 位字需 $\mathrm{poly}(w)$ 个门），把 $T$ 步串起来就得到总大小多项式于 $T$ 的电路，其输入是证书 $c$ 的各位。于是"存在使 V 输出 YES 的 $c$" = "存在使电路输出 1 的输入赋值" = 电路可满足。**注意这个归约不需要知道 V 内部在算什么**——任何多项式时间的 V 都能被"编译"成电路，这就是 universality（通用性）的由来：一次证明，覆盖所有 NP 问题。Circuit SAT → SAT → 3-SAT 的链条把电路门（与/或/非）翻译成布尔子句：每个门变成若干子句约束其输入输出关系，再把长子句用辅助变量切成三个一组的短子句——翻译保持可满足性，且规模只多项式增长。3-SAT 之所以成为归约枢纽，是因为"三个文字一组"的形态足够刚性，方便后续归约构造 gadget（6.046 会把 3-SAT 归约到 Independent Set：每个子句放三个顶点、同子句内两两连边、跨子句连"互为否定"的边，求大小为 $m$（子句数）的独立集——可满足赋值 ↔ 大小 $m$ 的独立集一一对应）。
 >
-> 对你有实际价值的一点：**SAT 不只是理论玩具**。现代 SAT solver（CDCL 算法：冲突驱动子句学习 + 回溯，见 6.046 尾段或专门课程）能在秒到分钟级求解含数百万变量的工业实例——硬件验证（芯片等价性检查）、软件测试（符号执行）、调度、密码分析都把它当引擎用。理论说 SAT 是 NP-complete（最坏情况指数），实践却说"大多数实例其实好解"——两者不矛盾：NP-complete 保证的是**最坏情形**，真实世界的实例常有结构（稀疏、层次化）可被 CDCL 利用。这也是学习本讲最重要的心态校正：**"NP-complete"不是"别做了"的墓碑，而是"别找多项式最坏情况算法了，换武器"的路标**——Subset Sum（子集和）的伪多项式算法、参数化（固定参数 $k$、把指数限制在 $k$ 上）、近似、SAT 或 ILP（整数线性规划）solver、启发式，都是武器库里的备选项。CLRS 第 34 章 NP-Completeness（NP 完全性）对归约证明的书写规范有系统示范，适合作为本讲的延伸阅读。
+> 对你有实际价值的一点：**SAT 不只是理论玩具**。现代 SAT solver（CDCL 算法：冲突驱动子句学习 + 回溯，见 6.046 尾段或专门课程）能在秒到分钟级求解含数百万变量的工业实例——硬件验证（芯片等价性检查）、软件测试（符号执行）、调度、密码分析都把它当引擎用。理论说 SAT 是 NP-complete（最坏情况指数），实践却说"大多数实例其实好解"——两者不矛盾：NP-complete 保证的是**最坏情形**，真实世界的实例常有结构（稀疏、层次化）可被 CDCL 利用。这也是学习本讲最重要的心态校正：**"NP-complete"不是"别做了"的墓碑，而是"别找多项式最坏情况算法了，换武器"的路标**——Subset Sum（子集和）的伪多项式算法、参数化（固定参数 $k$、把指数限制在 $k$ 上）、近似、SAT 或 ILP（整数线性规划）solver（求解器）、启发式，都是武器库里的备选项。CLRS 第 34 章 NP-Completeness（NP 完全性）对归约证明的书写规范有系统示范，适合作为本讲的延伸阅读。
 >
 > 一个具体的"证书 + 验证器"例子帮你看清 Circuit SAT 的机制：给定电路 $C$（由与/或/非门组成），YES 实例的证书就是一组让 $C$ 输出 1 的输入赋值；验证器只需按门逐层求值、时间复杂度 $O(C)$（$C$ 为电路大小）即可核对——证书"短且好查"，完美符合 NP 的画像。3-SAT 到 Independent Set 的归约也可配微型实例走一遍：子句 $(x \lor y) \land (\bar x \lor \bar y)$ 对应两个"三角形"（每条边两端分别来自两个子句、标互为否定的文字），$m = 2$；可满足赋值 $x=1, y=0$ 给出独立集 $\{x, \bar y\}$，大小恰为 2——每个子句恰贡献一个顶点。最坏情况指数 vs 工业可解，与快排最坏 $O(n^2)$ 却实际常用是同一类现象：**复杂度分析给最坏保证，工程实践吃平均/结构红利**。
 
