@@ -175,7 +175,7 @@ INORDER-TREE-WALK(x)
 
 若 $x$ 是一棵含 $n$ 个 node（结点）的 subtree（子树）的 root（根），则调用 `INORDER-TREE-WALK(x)` 需要 $\Theta(n)$ 时间。
 
-**[proof]** *Proof（证明）.* 设 $T(n)$ 表示 `INORDER-TREE-WALK` 在一棵含 $n$ 个 node（结点）的 subtree（子树）的 root（根）上被调用时所花费的时间。由于 `INORDER-TREE-WALK` 访问该 subtree（子树）的全部 $n$ 个 node（结点），我们有 $T(n) = \Omega(n)$。剩下要证的是 $T(n) = O(n)$。
+<span style="color:#2471a3;font-weight:bold;">[proof]</span> *Proof（证明）.* 设 $T(n)$ 表示 `INORDER-TREE-WALK` 在一棵含 $n$ 个 node（结点）的 subtree（子树）的 root（根）上被调用时所花费的时间。由于 `INORDER-TREE-WALK` 访问该 subtree（子树）的全部 $n$ 个 node（结点），我们有 $T(n) = \Omega(n)$。剩下要证的是 $T(n) = O(n)$。
 
 由于 `INORDER-TREE-WALK` 在 empty subtree（空子树）上只花很小的一段常数时间（用于判断 $x \ne \mathrm{NIL}$），故存在常数 $c > 0$ 使 $T(0) = c$。
 
@@ -667,7 +667,7 @@ When node $z$ in TREE-DELETE has two children, we could choose node $y$ as its p
 
 $n$ 个互异 key（键）上的一棵 randomly built binary search tree（随机建成的二叉搜索树）的 expected height（期望高度）是 $O(\lg n)$。
 
-**[proof]** *Proof（证明）.* 我们首先定义三个 random variable（随机变量），它们有助于度量一棵 randomly built binary search tree（随机建成的二叉搜索树）的 height（高度）。我们把 $n$ 个 key（键）上的一棵 randomly built binary search tree（随机建成的二叉搜索树）的 height（高度）记为 $X_n$，并定义 exponential height（指数高度）$Y_n = 2^{X_n}$。当我们在一组 $n$ 个 key（键）上构造一棵 binary search tree（二叉搜索树）时，我们选取其中一个 key（键）作为 root（根）的 key（键），并令 $R_n$ 表示保存这个 key（键）在这 $n$ 个 key（键）中的 rank（秩）的 random variable（随机变量）；也就是说，$R_n$ 保存的是：如果把这一组 key（键）排序，这个 key（键）将会占据的位置。$R_n$ 的取值 equally likely（等可能）地是集合 $\{1, 2, \ldots, n\}$ 中的任一元素。若 $R_n = i$，则 root（根）的 left subtree（左子树）是一棵在 $i-1$ 个 key（键）上的 randomly built binary search tree（随机建成的二叉搜索树），而 right subtree（右子树）是一棵在 $n-i$ 个 key（键）上的 randomly built binary search tree（随机建成的二叉搜索树）。由于一棵 binary tree（二叉树）的 height（高度）等于其 root（根）的两棵 subtree（子树）的 height（高度）中较大者再加 $1$，一棵 binary tree（二叉树）的 exponential height（指数高度）就是其 root（根）的两棵 subtree（子树）的 exponential height（指数高度）中较大者的两倍。若已知 $R_n = i$，则可推出
+<span style="color:#2471a3;font-weight:bold;">[proof]</span> *Proof（证明）.* 我们首先定义三个 random variable（随机变量），它们有助于度量一棵 randomly built binary search tree（随机建成的二叉搜索树）的 height（高度）。我们把 $n$ 个 key（键）上的一棵 randomly built binary search tree（随机建成的二叉搜索树）的 height（高度）记为 $X_n$，并定义 exponential height（指数高度）$Y_n = 2^{X_n}$。当我们在一组 $n$ 个 key（键）上构造一棵 binary search tree（二叉搜索树）时，我们选取其中一个 key（键）作为 root（根）的 key（键），并令 $R_n$ 表示保存这个 key（键）在这 $n$ 个 key（键）中的 rank（秩）的 random variable（随机变量）；也就是说，$R_n$ 保存的是：如果把这一组 key（键）排序，这个 key（键）将会占据的位置。$R_n$ 的取值 equally likely（等可能）地是集合 $\{1, 2, \ldots, n\}$ 中的任一元素。若 $R_n = i$，则 root（根）的 left subtree（左子树）是一棵在 $i-1$ 个 key（键）上的 randomly built binary search tree（随机建成的二叉搜索树），而 right subtree（右子树）是一棵在 $n-i$ 个 key（键）上的 randomly built binary search tree（随机建成的二叉搜索树）。由于一棵 binary tree（二叉树）的 height（高度）等于其 root（根）的两棵 subtree（子树）的 height（高度）中较大者再加 $1$，一棵 binary tree（二叉树）的 exponential height（指数高度）就是其 root（根）的两棵 subtree（子树）的 exponential height（指数高度）中较大者的两倍。若已知 $R_n = i$，则可推出
 
 ```math
 Y_n = 2\cdot\max\left(Y_{i-1},\,Y_{n-i}\right).
@@ -1120,7 +1120,7 @@ Knuth [211] 对 simple binary search tree（简单二叉搜索树）以及它的
 
 一棵有 $n$ 个 internal node（内部结点）的 red-black tree（红黑树），其 height（高度）至多为 $2\lg(n+1)$。
 
-**[proof]** *Proof（证明）.* 我们先证明：以任意 node（结点）$x$ 为根的 subtree（子树）至少含有 $2^{\mathrm{bh}(x)}-1$ 个 internal node（内部结点）。我们对 $x$ 的 height（高度）作归纳来证明这个断言。若 $x$ 的 height（高度）为 0，则 $x$ 必定是一个 leaf（叶结点）（$T.nil$），而以 $x$ 为根的 subtree（子树）确实至少含有 $2^{\mathrm{bh}(x)}-1=2^0-1=0$ 个 internal node（内部结点）。对归纳步骤，考虑一个 height（高度）为正的 node（结点）$x$，它是一个有两个 child（孩子）的 internal node（内部结点）。每个 child（孩子）的 black-height（黑高）或为 $\mathrm{bh}(x)$、或为 $\mathrm{bh}(x)-1$，取决于它的 color（颜色）分别是 red（红）还是 black（黑）。由于 $x$ 的 child（孩子）的 height（高度）小于 $x$ 自身的 height（高度），我们可以对每个 child（孩子）施用归纳假设，断定每个 child（孩子）至少含有 $2^{\mathrm{bh}(x)-1}-1$ 个 internal node（内部结点）。于是以 $x$ 为根的 subtree（子树）至少含有
+<span style="color:#2471a3;font-weight:bold;">[proof]</span> *Proof（证明）.* 我们先证明：以任意 node（结点）$x$ 为根的 subtree（子树）至少含有 $2^{\mathrm{bh}(x)}-1$ 个 internal node（内部结点）。我们对 $x$ 的 height（高度）作归纳来证明这个断言。若 $x$ 的 height（高度）为 0，则 $x$ 必定是一个 leaf（叶结点）（$T.nil$），而以 $x$ 为根的 subtree（子树）确实至少含有 $2^{\mathrm{bh}(x)}-1=2^0-1=0$ 个 internal node（内部结点）。对归纳步骤，考虑一个 height（高度）为正的 node（结点）$x$，它是一个有两个 child（孩子）的 internal node（内部结点）。每个 child（孩子）的 black-height（黑高）或为 $\mathrm{bh}(x)$、或为 $\mathrm{bh}(x)-1$，取决于它的 color（颜色）分别是 red（红）还是 black（黑）。由于 $x$ 的 child（孩子）的 height（高度）小于 $x$ 自身的 height（高度），我们可以对每个 child（孩子）施用归纳假设，断定每个 child（孩子）至少含有 $2^{\mathrm{bh}(x)-1}-1$ 个 internal node（内部结点）。于是以 $x$ 为根的 subtree（子树）至少含有
 
 ```math
 (2^{\mathrm{bh}(x)-1}-1)+(2^{\mathrm{bh}(x)-1}-1)+1=2^{\mathrm{bh}(x)}-1
