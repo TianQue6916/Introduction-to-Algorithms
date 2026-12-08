@@ -11,11 +11,11 @@
 
 什么是 algorithm（算法）？为什么研究算法是有价值的？相对于计算机所使用的其他技术，算法又扮演着什么角色？在本章中，我们将回答这些问题。
 
-### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 非正式地说，算法是任何定义良好的 computational procedure（计算过程），它以某个值或一组值作为 input（输入），并产生某个值或一组值作为 output（输出）。因此，算法就是一系列 computational steps（计算步骤），把输入转换为输出。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 别放过 well-defined（定义良好）这个限定词——它是整个学科的第一性原理：只有它，才能让“计算”变成一个可以被证明的对象。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 别放过 well-defined（定义良好）这个限定词——它是整个学科的第一性原理：只有它，才能让“计算”变成一个可以被证明的对象。
 >
 > 先把对象说清。一个 computational problem（计算问题）的本质，是输入集合与输出集合之间的一条 relation（关系）；algorithm（算法）则是这条关系的有限、无歧义、可执行的描述。所谓 well-defined（定义良好），含义很窄也很硬：给定同样的输入、同样的中间状态，下一步做什么只有唯一的答案。这一条要求就是 determinism（确定性）的全部来源。没有它，同一个输入可以走出多条执行路径、给出不同输出，输出就不再是输入的函数；“该 algorithm（算法）对所有输入都给出满足 spec（规约）的答案”这句话连主语都立不住。
 >
@@ -49,7 +49,7 @@
 > <span style="color:#7f8c8d;"> p 6 ｜ §1.1 Algorithms（算法）</span>
 
 
-### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 因为许多程序把它用作中间步骤，所以 sorting（排序）是 computer science（计算机科学）中的一种 fundamental operation（基本操作）。因此，我们有大量优秀的排序算法可供使用。对给定的应用而言，哪个算法最好取决于——除其他因素外——item（待排序项）的数目、各项已部分有序的程度、对项值的可能限制、计算机的体系结构，以及所使用的存储设备类型：main memory（主存）、disk（磁盘）甚至 tape（磁带）。
 
@@ -63,7 +63,7 @@
 
 - **人类基因组计划（Human Genome Project）**已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 历史与算法的分工在这里最清楚：Human Genome Project（人类基因组计划）提供了问题规模，algorithm（算法）决定了这个问题在给定算力下是否可解。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 历史与算法的分工在这里最清楚：Human Genome Project（人类基因组计划）提供了问题规模，algorithm（算法）决定了这个问题在给定算力下是否可解。
 >
 > 先把史实钉住。该计划 1990 年正式启动，由美国 NIH 与 DOE 主导、多国实验室参与；2003 年 4 月宣布完成，比原定时间表提前两年，公开口径是覆盖了基因区约 99%。书中“100,000 个基因”是 1990 年代的流行估计；2004 年 10 月 International Human Genome Sequencing Consortium（国际人类基因组测序联盟）在 Nature 上把基因数下修到 20,000–25,000。这不是书错了，而是“输入规模”这个量本身在十年里被实验技术与 algorithm（算法）一起改写了两三倍。
 >
@@ -93,7 +93,7 @@
 > <span style="color:#7f8c8d;"> p 7 ｜ §1.1 Algorithms（算法）</span>
 
 
-### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 - **electronic commerce（电子商务）**使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
 
@@ -103,7 +103,7 @@
 
 - 给定一张道路图，图上标出了每对相邻交叉路口之间的距离，我们希望确定从一个交叉路口到另一个交叉路口的最短路线。即使不允许路线自我交叉，可能的路线的数目也可能极其庞大。我们怎样才能在所有可能的路线中选出最短的那条？这里，我们把道路图（它本身就是对实际道路的一种建模）抽象为一个 graph（图）（我们将在第六部分和附录 B 中遇到图），并希望在图中找到从一个顶点到另一个顶点的 shortest path（最短路径）。我们将在第 24 章看到如何高效地解决这个问题。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 跨课程连接：把道路网抽象成 graph（图）$G=(V,E)$，这一步的信息损失正是建模的本质——留下“顶点 + 连接”，丢掉城市名与路面宽度。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 跨课程连接：把道路网抽象成 graph（图）$G=(V,E)$，这一步的信息损失正是建模的本质——留下“顶点 + 连接”，丢掉城市名与路面宽度。
 >
 > 6.042J 的图论部分已经给足了原材料：path（路径）、simple path（简单路径），以及 $n$ 个顶点的 graph（图）中 simple path（简单路径）长度至多 $n-1$。后者值得追问一句为什么：simple path（简单路径）不允许重复顶点，最多用尽 $n$ 个顶点，所以边数上界是 $n-1$。这条结构性质把“路径集合”从潜在的无限压成了有限——注意是有限，不是小。
 >
@@ -131,13 +131,13 @@
 > <span style="color:#7f8c8d;"> p 8 ｜ §1.1 Algorithms（算法）</span>
 
 
-### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
-> <span style="color:#7f8c8d;">**[note]** 本页开头的 longest common subsequence（最长公共子序列）示例收尾两句（"respectively. Selecting all possible subsequences…"）已并入第 7 页对应段落，此处直接接续下一示例。</span>
+> <span style="color:#7f8c8d;font-weight:bold;">[note]</span> 本页开头的 longest common subsequence（最长公共子序列）示例收尾两句（"respectively. Selecting all possible subsequences…"）已并入第 7 页对应段落，此处直接接续下一示例。
 
 - 给定一个用零件库表示的机械设计，其中每个零件可能包含其他零件的实例，我们需要按顺序列出这些零件，使得每个零件都出现在使用它的任何零件之前。如果设计包含 $n$ 个零件，那么可能有 $n!$ 种顺序，其中 $n!$ 表示 factorial function（阶乘函数）。由于阶乘函数的增长速度甚至比指数函数还快，我们不可能（除非零件很少）逐一生成每种可能的顺序，再验证在该顺序中每个零件是否出现在使用它的零件之前。这个问题是 topological sorting（拓扑排序）的一个实例，我们将在第 22 章看到如何高效地解决它。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 跨课程连接：这个“零件必须排在使用它的零件之前”的约束，就是 6.042J 里 partial order（偏序）的工程化身；topological sorting（拓扑排序）要做的，是给它一个 linear extension（线性扩张）。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 跨课程连接：这个“零件必须排在使用它的零件之前”的约束，就是 6.042J 里 partial order（偏序）的工程化身；topological sorting（拓扑排序）要做的，是给它一个 linear extension（线性扩张）。
 >
 > 先把结构说清。“零件 $A$ 必须先于零件 $B$”定义了零件集合上的一个二元关系。它满足 partial order（偏序）的几条要求：reflexive（自反）这一条在工程里通常弱化成严格序（自己不必先于自己）；antisymmetric（反对称）禁止“$A$ 先于 $B$”与“$B$ 先于 $A$”同时成立；transitive（传递）保证链条闭合——$A$ 先于 $B$、$B$ 先于 $C$，则 $A$ 必须先于 $C$，否则约束体系自相矛盾。
 >
@@ -171,23 +171,23 @@
 > <span style="color:#7f8c8d;"> p 9 ｜ §1.1 Algorithms（算法）</span>
 
 
-### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 并非每个由算法解决的问题都有一组容易识别的候选解。例如，假设给定一组表示 samples of a signal（信号采样）的数值，我们希望计算这些采样的 discrete Fourier transform（离散傅里叶变换）。离散傅里叶变换把 time domain（时域）转换到 frequency domain（频域），产生一组数值系数，从而我们可以确定被采样信号中各个频率的强度。离散傅里叶变换除了处于 signal processing（信号处理）的核心位置之外，还在数据压缩以及大多项式和大整数相乘方面有应用。第 30 章针对该问题给出了一个高效算法——fast Fourier transform（快速傅里叶变换，通常简称 FFT），该章还勾勒了一个用于计算 FFT 的硬件电路的设计。
 
-#### Data Structures（数据结构） <span style="color:#2471a3;">**[section]**</span>
+#### Data Structures（数据结构） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本书还包含若干 data structure（数据结构）。数据结构是一种存储和组织数据的方式，以便于对数据的访问和修改。没有任何单一的数据结构能对所有用途都表现良好，因此了解其中若干种数据结构的优点和局限是很重要的。
 
-#### Technique（技术） <span style="color:#2471a3;">**[section]**</span>
+#### Technique（技术） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 虽然你可以把这本书当作算法的"菜谱"（cookbook）来用，但说不定某天你会遇到一个无法轻易找到现成已发表算法的问题（例如本书中的许多习题和问题）。本书将教你算法设计与分析的技术，使你能自己开发算法、证明它们给出正确的答案，并理解它们的效率。不同的章节处理算法问题求解的不同方面。有些章节处理具体问题，例如第 9 章寻找中位数和 order statistics（顺序统计量）、第 23 章计算 minimum spanning tree（最小生成树）、第 26 章确定网络中的 maximum flow（最大流）。另一些章节处理技术，例如第 4 章的 divide-and-conquer（分治法）、第 15 章的 dynamic programming（动态规划）和第 17 章的 amortized analysis（摊还分析）。
 
-#### Hard Problems（难题） <span style="color:#2471a3;">**[section]**</span>
+#### Hard Problems（难题） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本书的大部分内容是关于高效算法的。我们衡量效率的通常标准是速度，即算法产生结果需要多长时间。然而，有些问题目前还不知道有高效的解法。第 34 章研究这些问题的有趣子集，它们被称为 NP-complete（NP 完全）问题。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 拓展注：要把“没人找到多项式算法、也没人证明它不存在”这句读准，需要 P（多项式时间可解）与 NP（多项式时间可验证）这个框架。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 拓展注：要把“没人找到多项式算法、也没人证明它不存在”这句读准，需要 P（多项式时间可解）与 NP（多项式时间可验证）这个框架。
 >
 > 两个类的差别只有一个词：解与验证。给一张填好的数独，验证合法性只要扫一遍棋盘，$9\times9$ 个格子每格常数检查，总共约 729 次比较；面对空盘找一个填法，合法终盘总数约 $6.7\times10^{21}$ 个，靠回溯搜索在最坏情况下要在这片空间里走很远。这就是“验证容易、求解未必容易”的最小可视化例子。
 >
@@ -219,7 +219,7 @@
 > <span style="color:#7f8c8d;"> p 10 ｜ §1.1 Algorithms（算法）</span>
 
 
-### Section 1.1（Algorithms，算法）<span style="color:#2471a3;">**[section]**</span>（续上页）
+### Section 1.1（Algorithms，算法）<span style="color:#2471a3;font-weight:bold;">[section]</span>（续上页）
 
 ……即某个问题的高效算法不可能存在。换言之，没有人知道 NP-complete（NP 完全）问题是否存在高效的算法。
 
@@ -231,7 +231,7 @@
 
 举一个具体的例子：考虑一家设有 central depot（中心仓库）的快递公司。每天，它都在仓库为每辆送货卡车装货，然后派车前往多个地址送货。一天结束时，每辆卡车都必须回到仓库，以便为第二天装货做好准备。为了降低成本，公司希望选择一种送货停靠点的顺序，使每辆卡车行驶的总距离最短。这个问题就是著名的 traveling-salesman problem（旅行商问题），它是 NP-complete 的，目前没有已知的高效算法。不过，在某些假设下，我们确实知道一些能给出总距离的高效算法，其总距离并不会比最小可能值高出太多。第 35 章将讨论这类 approximation algorithms（近似算法）。
 
-#### Parallelism（并行性） <span style="color:#2471a3;">**[section]**</span>
+#### Parallelism（并行性） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 多年来，我们可以指望处理器时钟速度以稳定的速率持续提升。然而，物理限制为不断攀升的时钟速度设置了一道根本性的路障：由于 power density（功率密度）随时钟速度 superlinearly（超线性）增长，一旦时钟速度足够高，芯片就有熔化的风险。因此，为了每秒执行更多的计算，芯片被设计为不只包含一个、而是包含多个处理 core（核）。我们可以把这些 multicore（多核）计算机比作单块芯片上的多台 sequential（串行）计算机；换句话说，它们是一种 parallel computer（并行计算机）。为了从多核计算机中获得最佳性能，我们需要在设计算法时就考虑并行性。第 27 章将介绍 multithreaded（多线程）算法的模型，这类算法充分利用多个核。该模型从理论角度看具有优势，并且构成了若干成功计算机程序的基础，其中包括一个国际象棋冠军程序。
 
@@ -243,7 +243,7 @@
 > <span style="color:#7f8c8d;"> p 11 ｜ §1.2 Algorithms as a technology（算法作为技术）</span>
 
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **1.1-1**
 Give a real-world example that requires sorting or a real-world example that requires computing a convex hull.
@@ -260,7 +260,7 @@ How are the shortest-path and traveling-salesman problems given above similar? H
 **1.1-5**
 Come up with a real-world problem in which only the best solution will do. Then come up with one in which a solution that is "approximately" the best is good enough.
 
-### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;">**[section]**</span>
+### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 假设计算机无限快，computer memory（计算机内存）完全免费，你还有理由学习算法吗？答案是肯定的，哪怕仅仅因为你仍然希望证明：你的求解方法能够 terminate（终止），并且能以正确的答案终止。
 
@@ -276,9 +276,9 @@ Come up with a real-world problem in which only the best solution will do. Then 
 > <span style="color:#7f8c8d;"> p 12 ｜ §1.2 Algorithms as a technology（算法作为技术）</span>
 
 
-### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;">**[section]**</span>
+### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
-#### Efficiency（效率） <span style="color:#2471a3;">**[section]**</span>
+#### Efficiency（效率） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为解决同一问题而设计的不同算法，其效率往往有天壤之别。这些差异可能比硬件和软件造成的差异重要得多。
 
@@ -286,7 +286,7 @@ Come up with a real-world problem in which only the best solution will do. Then 
 
 我们将会看到，常数因子对 running time（运行时间）的影响远小于对 input size（输入规模）$n$ 的依赖。我们把 insertion sort 的运行时间写成 $c_1 n \cdot n$，把 merge sort 的运行时间写成 $c_2 n \cdot \lg n$。于是可以看出，insertion sort 的运行时间中有一个因子 $n$，而 merge sort 相应位置是 $\lg n$，后者要小得多。（例如，当 $n = 1000$ 时，$\lg n$ 约为 10；当 $n$ 等于一百万时，$\lg n$ 大约也只有 20。）虽然对于较小的输入规模，insertion sort 通常比 merge sort 运行得更快，但一旦输入规模 $n$ 足够大，merge sort 用 $\lg n$ 对抗 $n$ 的优势将足以弥补常数因子上的差异。无论 $c_1$ 比 $c_2$ 小多少，总存在一个 crossover point（交叉点），超过该点之后 merge sort 会更快。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 第一性原理：为什么区区 constant factor（常数因子）会被 growth rate（增长率）吞没？答案藏在一个单调无界的函数里。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 第一性原理：为什么区区 constant factor（常数因子）会被 growth rate（增长率）吞没？答案藏在一个单调无界的函数里。
 >
 > 先把方程写开：令交叉点处 $c_1 n^{2}=c_2 n\lg n$，两边除以 $n$ 得 $c_1 n=c_2\lg n$，再除以 $c_1\lg n$ 得 $n/\lg n=c_2/c_1$。于是“交叉点存在”这件事，等价于“函数 $n/\lg n$ 无上界”。它确实单调递增且无界：$n=10^{3}$ 时约 100，$n=10^{6}$ 时约 $5.0\times10^{4}$，$n=10^{9}$ 时约 $3.3\times10^{7}$。
 >
@@ -326,7 +326,7 @@ Come up with a real-world problem in which only the best solution will do. Then 
 > <span style="color:#7f8c8d;"> p 13 ｜ §1.2 Algorithms as a technology（算法作为技术）</span>
 
 
-### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;">**[section]**</span>
+### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 （接上页）计算机 B 需要
 
@@ -336,7 +336,7 @@ Come up with a real-world problem in which only the best solution will do. Then 
 
 凭借一个 running time（运行时间）增长得更慢的算法，即使编译器很差，计算机 B 的运行速度也比计算机 A 快 17 倍以上！当我们对 1 亿个数字排序时，merge sort 的优势更加明显：insertion sort 需要 23 天以上，而 merge sort 不到 4 小时。一般来说，随着 problem size（问题规模）增大，merge sort 的相对优势也在增大。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 跨课程连接：计算机 A/B 这组数字的本质，是 asymptotic improvement（渐近改进）可以碾压硬件一千倍的劣势。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 跨课程连接：计算机 A/B 这组数字的本质，是 asymptotic improvement（渐近改进）可以碾压硬件一千倍的劣势。
 >
 > 先复算两个数。A 需要 $2\cdot(10^{7})^{2}/10^{10}=2\times10^{4}$ 秒，约 5.6 小时；B 需要 $50\cdot10^{7}\cdot\lg10^{7}/10^{7}=50\times23.253\approx1163$ 秒，约 19.4 分钟。运行时间之比是 $20000/1163\approx17.2$。
 >
@@ -362,7 +362,7 @@ Come up with a real-world problem in which only the best solution will do. Then 
 >
 > 顺手把书里那两个时间换算核一遍：$2\times10^{4}$ 秒除以 3600 是 5.56 小时，所以写“超过 5.5 小时”；1163 秒除以 60 是 19.4 分钟，所以写“不到 20 分钟”。$10^{8}$ 那一档同理：$2\times10^{16}/10^{10}=2\times10^{6}$ 秒约 23.1 天，$50\times10^{8}\times26.575/10^{7}\approx1.33\times10^{4}$ 秒约 3.7 小时。
 
-#### Algorithms and other technologies（算法与其他技术） <span style="color:#2471a3;">**[section]**</span>
+#### Algorithms and other technologies（算法与其他技术） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 上面的例子表明，我们应该像看待计算机硬件一样，把算法视为一种 technology（技术）。系统的整体性能既取决于选择高效的算法，也取决于选择快速的硬件。正如其他计算机技术正在飞速发展，算法领域也在飞速发展。
 
@@ -386,13 +386,13 @@ Come up with a real-world problem in which only the best solution will do. Then 
 > <span style="color:#7f8c8d;"> p 14 ｜ §1.2 Algorithms as a technology（算法作为技术）</span>
 
 
-### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;">**[section]**</span>
+### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 （接上页）算法是当代计算机所用大多数技术的核心。此外，随着计算机能力的不断提升，我们用它解决比以往任何时候都更大的问题。正如我们在上面 insertion sort 与 merge sort 的对比中看到的，正是面对较大的问题规模时，算法之间的效率差异才变得尤为突出。
 
 拥有扎实的算法知识与技术基础，是把真正熟练的程序员与新手区分开来的一个特征。借助现代计算技术，你可以在不太了解算法的情况下完成某些任务；但有了良好的算法背景，你能做的事情会多得多，多得多。
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **1.2-1**
 Give an example of an application that requires algorithmic content at the application level, and discuss the function of the algorithms involved.
@@ -403,7 +403,7 @@ Suppose we are comparing implementations of insertion sort and merge sort on the
 **1.2-3**
 What is the smallest value of $n$ such that an algorithm whose running time is $100n^2$ runs faster than an algorithm whose running time is $2^n$ on the same machine?
 
-### Problems <span style="color:#2471a3;">**[problem]**</span>
+### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 **1-1** Comparison of running times（运行时间的比较）
 
@@ -417,9 +417,9 @@ For each function $f(n)$ and time $t$ in the following table, determine the larg
 > <span style="color:#7f8c8d;"> p 15 ｜ §1.2 Algorithms as a technology（算法作为技术）</span>
 
 
-### Problems <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 以下为译者根据原文 Problem 1-1 补全的数值表（原文表格各格留空，要求读者自填），每格给出单位时间内可解的最大 n。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 以下为译者根据原文 Problem 1-1 补全的数值表（原文表格各格留空，要求读者自填），每格给出单位时间内可解的最大 n。
 >
 > 先把题目读准：给定运行时间函数 $f(n)$，且 $f(n)$ 以 microsecond（微秒）为单位，问在时间 $t$ 内能解出的最大问题规模 $n$。换算基准为：1 秒 $=10^{6}$ 微秒，1 分钟 $=6\times10^{7}$，1 小时 $=3.6\times10^{9}$，1 天 $=8.64\times10^{10}$，1 个月按 30 天取 $2.592\times10^{12}$，1 年按 365 天取 $3.1536\times10^{13}$，1 世纪取 $3.1536\times10^{15}$。
 >
@@ -463,13 +463,13 @@ For each function $f(n)$ and time $t$ in the following table, determine the larg
 | $2^n$ | | | | | | | |
 | $n!$ | | | | | | | |
 
-### Notes for Chapter 1 <span style="color:#2471a3;">**[reference]**</span>
+### Notes for Chapter 1 <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 **Chapter notes**
 
 There are many excellent texts on the general topic of algorithms, including those by Aho, Hopcroft, and Ullman [5, 6]; Baase and Van Gelder [28]; Brassard and Bratley [54]; Dasgupta, Papadimitriou, and Vazirani [82]; Goodrich and Tamassia [148]; Hofri [175]; Horowitz, Sahni, and Rajasekaran [181]; Johnsonbaugh and Schaefer [193]; Kingston [205]; Kleinberg and Tardos [208]; Knuth [209, 210, 211]; Kozen [220]; Levitin [235]; Manber [242]; Mehlhorn [249, 250, 251]; Purdom and Brown [287]; Reingold, Nievergelt, and Deo [293]; Sedgewick [306]; Sedgewick and Flajolet [307]; Skiena [318]; and Wilf [356]. Some of the more practical aspects of algorithm design are discussed by Bentley [42, 43] and Gonnet [145]. Surveys of the field of algorithms can also be found in the Handbook of Theoretical Computer Science, Volume A [342] and the CRC Algorithms and Theory of Computation Handbook [25]. Overviews of the algorithms used in computational biology can be found in textbooks by Gusfield [156], Pevzner [275], Setubal and Meidanis [310], and Waterman [350].
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 历史注：文献列表里的 Knuth 三卷即《The Art of Computer Programming》，而 algorithm（算法）这个词本身，来自一位 9 世纪学者的名字。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 历史注：文献列表里的 Knuth 三卷即《The Art of Computer Programming》，而 algorithm（算法）这个词本身，来自一位 9 世纪学者的名字。
 >
 > 先把书目事实钉住（已查一手线索）：Donald Knuth 生于 1938 年，1962 年动手写这套书，原计划一本十二章；第一卷 Fundamental Algorithms 于 1968 年由 Addison-Wesley 出版，第二卷 1969 年、第三卷 1973 年；此后长期停顿，2011 年出版第四卷 A 册，之后又出第四卷 B 册。他 1974 年获 ACM Turing Award（图灵奖），同年图灵奖演讲题为 Computer Programming as an Art。业界称他为 the father of the analysis of algorithms（算法分析之父）。
 >
@@ -504,7 +504,7 @@ There are many excellent texts on the general topic of algorithms, including tho
 
 在讨论完 insertion sort 之后，我们引入算法设计中的 divide-and-conquer（分治法），并用它来开发一个名为 merge sort（归并排序）的 algorithm。最后，我们对 merge sort 的 running time 进行分析。
 
-### Section 2.1 · Insertion Sort（插入排序） <span style="color:#2471a3;">**[section]**</span>
+### Section 2.1 · Insertion Sort（插入排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们的第一个 algorithm，insertion sort（插入排序），解决的是第 1 章引入的 sorting problem：
 
@@ -528,7 +528,7 @@ There are many excellent texts on the general topic of algorithms, including tho
 
 **Figure 2.1（图 2.1）：** 使用 insertion sort（插入排序）对一手 playing cards（扑克牌）进行排序。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 以下是对图面的文字描述（原文图注仅一句），并把它与 pseudocode（伪代码）的每一行动作对上，图才算是读完了。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 以下是对图面的文字描述（原文图注仅一句），并把它与 pseudocode（伪代码）的每一行动作对上，图才算是读完了。
 >
 > 图面内容：左侧桌上是一堆牌面朝下的 cards（牌），右侧是左手里已经理好的牌，牌面朝上、从左到右按 sorted order（已排序顺序）排列。取牌的动作是从牌堆顶部取一张，再从右到左与手中的每一张比较，一旦遇到第一张不大于它的牌就停下，插到那张牌的右边。
 >
@@ -566,7 +566,7 @@ There are many excellent texts on the general topic of algorithms, including tho
 
 **Figure 2.2（图 2.2）：** 对 array（数组）$A = \langle 5, 2, 4, 6, 1, 3 \rangle$ 执行 INSERTION-SORT 的操作过程。array indices（数组下标）显示在矩形上方，存储在 array 各位置中的 values（值）显示在矩形内部。(a)–(e) 为第 1–8 行 for loop（for 循环）的各次 iterations（迭代）。在每次 iteration 中，black rectangle（黑色矩形）存放取自 $A[j]$ 的 key（关键字），它会在第 5 行的 test（测试）中与它左侧 shaded rectangles（阴影矩形）中的 values 进行比较。shaded arrows（阴影箭头）表示第 6 行中 array values 向右移动一个位置，black arrows（黑色箭头）表示第 8 行中 key 所移动到的位置。(f) 为最终的 sorted array（已排序数组）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 以下为根据图 2.2 重构的逐次状态表（原文为插图，无此表格），并附上可复核的计数统计——这张表的用途是让你不必相信任何文字描述，只看表就能重算 $T(n)$ 的每一项。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 以下为根据图 2.2 重构的逐次状态表（原文为插图，无此表格），并附上可复核的计数统计——这张表的用途是让你不必相信任何文字描述，只看表就能重算 $T(n)$ 的每一项。
 >
 > 读法先说清：方括号里是当前的 key（关键字）$A[j]$，方括号左边是已排好序的 $A[1..j-1]$，右边是尚未处理的 $A[j+1..n]$。每一行对应 for 循环的一次迭代，因此这张表一共有 $n-1=5$ 行。
 >
@@ -622,7 +622,7 @@ INSERTION-SORT(A)
 8      A[i + 1] = key
 ```
 
-#### Loop Invariants and the Correctness of Insertion Sort（循环不变式与插入排序的正确性） <span style="color:#2471a3;">**[section]**</span>
+#### Loop Invariants and the Correctness of Insertion Sort（循环不变式与插入排序的正确性） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 这里，Figure 2.2（图 2.2）展示了该 algorithm 对 $A = \langle 5, 2, 4, 6, 1, 3 \rangle$ 的工作过程。index（下标）$j$ 指示当前正在插入手中的 “current card”（当前扑克牌）。在以 $j$ 为 index 的 for loop 的每次 iteration 开始时，由 elements（元素）$A[1..j-1]$ 构成的 subarray（子数组）构成了当前已排序的 hand（手中的牌），而剩下的 subarray（子数组）$A[j+1..n]$ 则对应仍放在桌上的 pile of cards（牌堆）。事实上，elements $A[1..j-1]$ 就是原先位于位置 $1$ 到 $j-1$ 的那些 elements，只不过现在处于 sorted order（已排序顺序）。我们把关于 $A[1..j-1]$ 的这些性质形式化地表述为一条 loop invariant（循环不变式）：
 
@@ -649,7 +649,7 @@ INSERTION-SORT(A)
 
 第三个 property 也许是最重要的一个，因为我们正是利用 loop invariant 来证明 correctness（正确性）。通常，我们把 loop invariant 与导致 loop 终止的 condition（条件）结合起来使用。termination property 不同于我们通常使用 mathematical induction 的方式——在 mathematical induction 中我们无限地应用 inductive step；而在这里，当 loop 终止时我们就停止这种 “induction”（归纳）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一论证结构值得命名为「循环不变式论证」模板，它可以与 6.042J 的 mathematical induction（数学归纳法）逐条对齐，而且对齐之后你会发现第三条性质是归纳法里根本没有的东西。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一论证结构值得命名为「循环不变式论证」模板，它可以与 6.042J 的 mathematical induction（数学归纳法）逐条对齐，而且对齐之后你会发现第三条性质是归纳法里根本没有的东西。
 >
 > 逐条对齐：Initialization（初始化）对应 base case（基例），在 INSERTION-SORT 里就是证明 $j=2$ 时的命题 $P(2)$；Maintenance（保持）对应 inductive step（归纳步），即证明“$P(j)$ 为真则 $P(j+1)$ 为真”；Termination（终止）不属于归纳，它是归纳结束之后的推论——把终止时的 $j$ 值代进 $P$。
 >
@@ -677,7 +677,7 @@ INSERTION-SORT(A)
 
 对第二个 property 进行更形式化的处理，需要我们为第 5–7 行的 while loop（while 循环）陈述并证明一条 loop invariant。然而，在目前这个阶段，
 
-> <span style="color:#7f8c8d;">**[1]** 当 loop 是 for loop 时，我们在第一次 iteration 之前检查 loop invariant 的时刻，恰好在 loop-counter variable（循环计数器变量）的 initial assignment（初始赋值）之后、loop header（循环头）中第一次 test 之前。就 INSERTION-SORT 而言，这个时刻是在把 2 赋给 variable（变量）$j$ 之后、第一次 test 是否 $j \le A.length$ 之前。</span>
+> <span style="color:#7f8c8d;font-weight:bold;">[1]</span> 当 loop 是 for loop 时，我们在第一次 iteration 之前检查 loop invariant 的时刻，恰好在 loop-counter variable（循环计数器变量）的 initial assignment（初始赋值）之后、loop header（循环头）中第一次 test 之前。就 INSERTION-SORT 而言，这个时刻是在把 2 赋给 variable（变量）$j$ 之后、第一次 test 是否 $j \le A.length$ 之前。
 
 ---
 
@@ -690,7 +690,7 @@ INSERTION-SORT(A)
 
 **Termination（终止）：** 最后，我们考察 loop 终止时会发生什么。导致 for loop 终止的 condition（条件）是 $j > A.length = n$。因为 loop 的每次 iteration（迭代）都会使 $j$ 增加 1，所以在那个时刻必定有 $j = n + 1$。把 $n + 1$ 代入 loop invariant（循环不变式）表述中的 $j$，我们得到：subarray（子数组）$A[1..n]$ 由原先位于 $A[1..n]$ 的 elements（元素）组成，但处于 sorted order（已排序顺序）。注意到 subarray $A[1..n]$ 就是整个 array（数组），我们得出结论：整个 array 是已排序的。因此，该 algorithm（算法）是正确的。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这份证明里藏着一个递进逻辑：为什么只需“初始化 + 保持 + 终止条件”三样东西，就足以推出 correctness（正确性）？答案是一次最小反例论证。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这份证明里藏着一个递进逻辑：为什么只需“初始化 + 保持 + 终止条件”三样东西，就足以推出 correctness（正确性）？答案是一次最小反例论证。
 >
 > 关键在于不变式是对一个有限索引集的全称命题，这里的索引集是 $\{2,3,\ldots,n+1\}$。有限集合上的全称命题可以用最小反例法证：假设存在某一轮开始时不变式为假，取其中最早的那一轮 $k$。$k$ 不能是 2，因为 Initialization（初始化）已经排除了它；$k$ 也不能大于 2，因为 Maintenance（保持）说“若第 $k-1$ 轮为真则第 $k$ 轮为真”，而 $k-1$ 轮为真，矛盾。于是不存在反例。
 >
@@ -720,11 +720,11 @@ INSERTION-SORT(A)
 
 - **while、for 和 repeat-until 等 looping constructs（循环结构），以及 if-else conditional construct（条件结构），其含义与 C、C++、Java、Python 和 Pascal 中的相应结构类似 [4]。** 在本书中，loop counter（循环计数器）在退出 loop 后仍保留其 value（值），这与 C++、Java 和 Pascal 中出现的某些情形不同。因此，在 for loop 刚结束后，loop counter 的 value 就是第一个超过 for loop bound（循环边界）的 value。我们在对 insertion sort（插入排序）的 correctness argument（正确性论证）中就用到了这个 property。第 1 行的 for loop header（循环头）是 `for j = 2 to A.length`，所以当该 loop 终止时，$j = A.length + 1$（等价地，$j = n + 1$，因为 $n = A.length$）。当 for loop 在每次 iteration 中递增其 loop counter 时，我们使用 keyword（关键字）`to`；
 
-> <span style="color:#7f8c8d;">**[2]** 在 if-else statement 中，我们把 `else` 缩进到与它所匹配的 `if` 相同的层级。尽管我们省略了 keyword（关键字）`then`，但偶尔会把当 `if` 之后的 test 为真时所执行的那部分称为 then clause（then 子句）。对于 multiway tests（多路测试），在第一个 test 之后我们用 `elseif` 来表示其余 test。</span>
+> <span style="color:#7f8c8d;font-weight:bold;">[2]</span> 在 if-else statement 中，我们把 `else` 缩进到与它所匹配的 `if` 相同的层级。尽管我们省略了 keyword（关键字）`then`，但偶尔会把当 `if` 之后的 test 为真时所执行的那部分称为 then clause（then 子句）。对于 multiway tests（多路测试），在第一个 test 之后我们用 `elseif` 来表示其余 test。
 
-> <span style="color:#7f8c8d;">**[3]** 本书中的每个 pseudocode procedure（过程）都出现在同一页上，这样你就不必去辨认那些跨页拆分的 code（代码）的 indentation（缩进）层级。</span>
+> <span style="color:#7f8c8d;font-weight:bold;">[3]</span> 本书中的每个 pseudocode procedure（过程）都出现在同一页上，这样你就不必去辨认那些跨页拆分的 code（代码）的 indentation（缩进）层级。
 
-> <span style="color:#7f8c8d;">**[4]** 大多数 block-structured（块结构）languages 都有等价的结构，不过具体 syntax（语法）可能有所差异。Python 缺少 repeat-until loops，而且它的 for loops 与本书中的 for loops 工作方式略有不同。</span>
+> <span style="color:#7f8c8d;font-weight:bold;">[4]</span> 大多数 block-structured（块结构）languages 都有等价的结构，不过具体 syntax（语法）可能有所差异。Python 缺少 repeat-until loops，而且它的 for loops 与本书中的 for loops 工作方式略有不同。
 
 ---
 
@@ -761,11 +761,11 @@ INSERTION-SORT(A)
 > <span style="color:#7f8c8d;"> p 22 ｜ §2.1 Insertion sort（插入排序）</span>
 
 
-### Section 2.1 Insertion sort（插入排序）· 续 <span style="color:#2471a3;">**[section]**</span>
+### Section 2.1 Insertion sort（插入排序）· 续 <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 当数组作为参数传递给过程时，传递的是 a pointer to the array（指向数组的指针）而非整个数组，因此对单个 array elements（数组元素）的修改在 calling procedure（调用过程）中是可见的。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这里“传递的是指向 array（数组）的 pointer（指针）”值得接回 CSAPP 第 3 章的机器级图景：所谓传参，复制的永远是一个机器字。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这里“传递的是指向 array（数组）的 pointer（指针）”值得接回 CSAPP 第 3 章的机器级图景：所谓传参，复制的永远是一个机器字。
 >
 > 机器级事实先摆清：调用一个 procedure（过程）时，实参被放进 register（寄存器）或调用者的 stack frame（栈帧），被调用者拿到的是那份 copy（副本）。若实参是 scalar（标量），copy（副本）就是值本身；若实参是 array（数组）或 object（对象），copy（副本）是一个地址。所以 CLRS 的“按值传递 + 对象按指针传递”不是两条规则，而是一条规则加两种被复制的对象。
 >
@@ -791,7 +791,7 @@ return statement（返回语句）会立即将控制权转移回调用过程中�
 
 boolean operators（布尔运算符）“and”和“or”是 short circuiting（短路求值的）。也就是说，当对表达式“$x$ and $y$”求值时，我们先求值 $x$；若 $x$ 的值为 FALSE，则整个表达式不可能为 TRUE，因此我们不再求值 $y$。反之，若 $x$ 的值为 TRUE，则必须求值 $y$ 才能确定整个表达式的值。类似地，在表达式“$x$ or $y$”中，只有当 $x$ 的值为 FALSE 时才求值 $y$。短路运算符使我们能够写出诸如“$x \ne \text{NIL}$ and $x.f = y$”这样的布尔表达式，而不必担心当 $x$ 为 NIL 时求值 $x.f$ 会发生什么。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> short-circuit evaluation（短路求值）不只是语法便利，它是把控制流编码进布尔表达式的一招——而它管的是 correctness（正确性），不只是效率。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> short-circuit evaluation（短路求值）不只是语法便利，它是把控制流编码进布尔表达式的一招——而它管的是 correctness（正确性），不只是效率。
 >
 > 机器级图景：$x$ and $y$ 编译出来是“求值 $x$，测试，若为假则直接跳到整体为假”，本质上是一条条件分支指令，而不是把两个布尔值都算出来再做按位与。CSAPP 第 3 章讲条件跳转与条件传送时给过同一套图景，区别只在于这里的分支由语言语义强制，编译器无权把它换成“两边都算”。
 >
@@ -815,7 +815,7 @@ boolean operators（布尔运算符）“and”和“or”是 short circuiting�
 
 关键字 error 表示发生了错误，原因是调用该过程时的条件不正确。调用过程负责处理这一错误，因此我们并不规定应采取何种行动。
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **2.1-1**
 Using Figure 2.2 as a model, illustrate the operation of INSERTION-SORT on the array $A = \langle 31, 41, 59, 26, 41, 58\rangle$.
@@ -841,7 +841,7 @@ Consider the problem of adding two $n$-bit binary integers, stored in two $n$-el
 <!-- page 044: 书页 23, §2.2 Analyzing algorithms（分析算法） -->
 > <span style="color:#7f8c8d;"> p 23 ｜ §2.2 Analyzing algorithms（分析算法）</span>
 
-### Section 2.2 Analyzing algorithms（分析算法）<span style="color:#2471a3;">**[section]**</span>
+### Section 2.2 Analyzing algorithms（分析算法）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 analyzing an algorithm（分析算法）如今意味着预测算法所需的 resources（资源）。偶尔，内存、communication bandwidth（通信带宽）或计算机硬件等资源是首要关注点，但大多数时候我们想要度量的是 computational time（计算时间）。一般而言，通过分析一个问题的若干个候选算法，我们能够找出其中最有效率的一个。这样的分析可能会指出不止一个可行的候选，但在此过程中我们常常能淘汰若干较差的算法。
 
@@ -849,7 +849,7 @@ analyzing an algorithm（分析算法）如今意味着预测算法所需的 res
 
 严格来说，我们应当精确定义 RAM 模型的指令及其代价。然而这样做既繁琐，又对算法设计与分析的洞察力帮助甚微。但我们仍需小心，不要滥用 RAM 模型。例如，如果一台 RAM 有一条能够排序的指令会怎样？那我们只需一条指令就能完成排序。这样的 RAM 是不现实的，因为真实计算机并没有这样的指令。因此，我们的准则是以真实计算机的设计方式为依据。RAM 模型包含真实计算机中常见的指令：arithmetic（算术运算，如加、减、乘、除、取余、floor（下取整）、ceiling（上取整））、data movement（数据移动，load（加载）、store（存储）、copy（复制）），以及 control（控制，条件与无条件转移、子程序调用与返回）。每一条这样的指令都花费一段 constant amount of time（常量时间）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 追问一层：为什么分析 algorithm（算法）之前，要先立“每条指令花费常数时间”这条假设？因为不立它，“运行时间”就不是一个 well-defined（定义良好）的量。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 追问一层：为什么分析 algorithm（算法）之前，要先立“每条指令花费常数时间”这条假设？因为不立它，“运行时间”就不是一个 well-defined（定义良好）的量。
 >
 > 同一段代码在解释器、带多级 cache（缓存）的 x86、GPU 上可以差几个数量级，没有公共标尺就无法比较 algorithm（算法）本身。RAM model（随机访问机模型）的做法是先抽掉全部实现差异，把“步数”当作与机器无关的代理变量——于是比较的对象从“某台机器上的某段代码”变成“两个计数函数”。
 >
@@ -888,7 +888,7 @@ RAM 模型中的 data types（数据类型）是 integer（整数）和 floating
 
 尽管我们通常只为给定算法选择一个机器模型进行分析，但在决定如何表达分析结果时仍面临许多选择。我们希望有一种既易于书写和操作、又能展现算法资源需求的重要特征、同时抑制繁琐细节的表达方式。
 
-#### Analysis of insertion sort（插入排序的分析）<span style="color:#2471a3;">**[section]**</span>
+#### Analysis of insertion sort（插入排序的分析）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 INSERTION-SORT 过程所花费的时间取决于输入：排序一千个数比排序三个数耗时更长。此外，对于两个规模相同但已排序程度不同的输入序列，INSERTION-SORT 所花费的时间也可能不同。一般而言，算法花费的时间随 input size（输入规模）的增长而增长，因此传统上把程序的 running time（运行时间）描述为输入规模的函数。要做到这一点，我们需要更仔细地定义“运行时间”和“输入规模”这两个术语。
 
@@ -975,7 +975,7 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 
 我们可以把这一最坏情况运行时间表示为 $an^2 + bn + c$，其中常量 $a$、$b$、$c$ 同样依赖于语句代价 $c_i$；因此它是 $n$ 的 quadratic function（二次函数）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这里把从 $t_j=j$ 到 $an^{2}+bn+c$ 的推演重演一遍，沉淀成可复用的三步模板：枚举形状、逐行乘积求和、合并同类项。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这里把从 $t_j=j$ 到 $an^{2}+bn+c$ 的推演重演一遍，沉淀成可复用的三步模板：枚举形状、逐行乘积求和、合并同类项。
 >
 > 第一步，分情形枚举输入的“形状”：已排序给 $t_j=1$，逆序给 $t_j=j$。这一步的实质是把“输入”这个无穷维对象压成一个参数化的族——这正是 best-case（最好情况）、worst-case（最坏情况）、average-case（平均情况）三分法的来源。没有这一步，$T(n)$ 只是一个说不出口的函数。
 >
@@ -1003,7 +1003,7 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 
 通常，如同插入排序一样，算法的运行时间对给定输入是固定的，尽管在后面的章节中我们会看到一些有趣的 randomized（“随机化”）算法，其行为即使对固定输入也可能变化。
 
-#### Worst-case and average-case analysis（最坏情况与平均情况分析）<span style="color:#2471a3;">**[section]**</span>
+#### Worst-case and average-case analysis（最坏情况与平均情况分析）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在我们对插入排序的分析中，我们既考察了最好情况——输入数组已排序，也考察了最坏情况——输入数组为逆序排序。不过，在本书其余部分，我们通常只专注于求出 worst-case running time（最坏情况运行时间），即规模为 $n$ 的任何输入中最长的运行时间。我们给出这样做的三个理由。
 
@@ -1021,7 +1021,7 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 
 在某些特定情形下，我们会关注算法的平均情况运行时间；在本书中我们将看到 probabilistic analysis（概率分析）技术应用于各种算法。平均情况分析的范围是有限的，因为对某个特定问题而言，“平均”输入究竟是什么可能并不明显。通常我们会假设给定规模的所有输入 equally likely（等可能）。在实践中，这一假设可能被违反，但有时我们可以使用 randomized algorithm（随机化算法），它做出随机选择，从而允许进行概率分析并给出 expected running time（期望运行时间）。我们将在第 5 章以及随后的若干章节中更深入地探讨随机化算法。
 
-#### Order of growth（增长阶数）<span style="color:#2471a3;">**[section]**</span>
+#### Order of growth（增长阶数）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们使用了一些 simplifying abstractions（简化抽象）来简化对 INSERTION-SORT 过程的分析。首先，我们忽略了每条语句的实际代价，用常量 $c_i$ 来表示这些代价。然后，我们观察到即便是这些常量，也给了我们超出实际需要的细节：我们把最坏情况运行时间表示为 $an^2 + bn + c$，其中常量 $a$、$b$、$c$ 依赖于语句代价 $c_i$。这样我们不仅忽略了实际的语句代价，也忽略了抽象的代价 $c_i$。
 
@@ -1029,7 +1029,7 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 
 我们通常认为，若一个算法的最坏情况运行时间具有更低的增长阶数，那么它比另一个算法更有效率。由于常量因子和低阶项的存在，一个运行时间具有较高增长阶数的算法，对小的输入可能比运行时间具有较低增长阶数的算法花费更少的时间。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> “只保留首项”不是偷懒，而是刻意的信息压缩。用数字感受一下量级，你才会知道它在什么时候成立、什么时候不成立。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> “只保留首项”不是偷懒，而是刻意的信息压缩。用数字感受一下量级，你才会知道它在什么时候成立、什么时候不成立。
 >
 > 代典型常数 $a=1/2$、$b=20$、$c=50$：$n=100$ 时首项 5000、低阶项 2050，低阶项占 29%；$n=10^{6}$ 时首项 $5\times10^{11}$、低阶项约 $2\times10^{7}$，占比降到十万分之四。低阶项并没有消失，它只是被首项按多项式比例碾压过去了。
 >
@@ -1064,7 +1064,7 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 
 ……order of growth（增长阶数）。不过，只要输入足够大，例如一个 $\Theta(n^2)$ 算法在最坏情况下就会比一个 $\Theta(n^3)$ 算法运行得更快。
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **2.2-1**
 Express the function $n^3/1000 - 100n^2 - 100n + 3$ in terms of $\Theta$-notation.
@@ -1078,7 +1078,7 @@ Consider linear search again (see Exercise 2.1-3). How many elements of the inpu
 **2.2-4**
 How can we modify almost any algorithm to have a good best-case running time?
 
-### Section 2.3 Designing algorithms（设计算法）<span style="color:#2471a3;">**[section]**</span>
+### Section 2.3 Designing algorithms（设计算法）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们可以从范围广泛的 algorithm design techniques（算法设计技术）中进行选择。对 insertion sort（插入排序）而言，我们采用的是 incremental approach（增量方法）：在将子数组 $A[1..j-1]$ 排好序之后，我们再把单个元素 $A[j]$ 插入到它的正确位置，从而得到已排序的子数组 $A[1..j]$。
 
@@ -1091,7 +1091,7 @@ How can we modify almost any algorithm to have a good best-case running time?
 <!-- page 051: 书页 30, §2.3 Designing algorithms（设计算法） -->
 > <span style="color:#7f8c8d;"> p 30 ｜ §2.3 Designing algorithms（设计算法）</span>
 
-#### 2.3.1 The divide-and-conquer approach（分治法）<span style="color:#2471a3;">**[section]**</span>
+#### 2.3.1 The divide-and-conquer approach（分治法）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 许多有用的算法在结构上是 recursive（递归的）：为了求解给定的问题，它们会递归地调用自身一次或多次，以处理密切相关但规模更小的 subproblems（子问题）。这些算法通常遵循 divide-and-conquer（分治法）方法：把问题分解为若干个与原问题相似但规模更小的子问题，递归地求解这些子问题，然后把得到的解 combine（合并）起来，形成原问题的解。
 
@@ -1101,7 +1101,7 @@ divide-and-conquer paradigm（分治法范式）在递归的每一层都包含�
 - **Conquer（解决）**：通过递归地求解来“解决”子问题。不过，如果子问题的规模足够小，就直接以直截了当的方式求解子问题。
 - **Combine（合并）**：把子问题的解合并成原问题的解。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 把 divide/conquer/combine 记成一个可复用的设计模板，而不只是 merge sort（归并排序）的描述——模板一旦可复用，你就能把它搬到别的问题上。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 把 divide/conquer/combine 记成一个可复用的设计模板，而不只是 merge sort（归并排序）的描述——模板一旦可复用，你就能把它搬到别的问题上。
 >
 > 模板的受力点有两处。其一，“子问题与原问题相似”保证递归良构——$T(n)$ 的定义里可以合法出现 $T(n/b)$，这是 recurrence（递归式）写得出来的前提。其二，成本核算被模板切成三笔账 $D(n)+aT(n/b)+C(n)$，其中 $D$ 与 $C$ 通常是多项式，递归项是唯一的难点。
 >
@@ -1150,7 +1150,7 @@ merge sort（归并排序）算法密切遵循分治法范式。直观上，它�
 
 下面的 pseudocode（伪代码）实现了上述想法，但附加了一个小技巧，从而避免了在每个基本步骤中都要检查某一摞牌是否为空。我们在每摞牌的底部放一张 sentinel（哨兵）牌，它包含一个特殊值，我们用这个值来简化代码。这里我们使用 $\infty$ 作为哨兵值，因此无论何时翻出一张值为 $\infty$ 的牌，它都不可能是较小的那张牌，除非两摞牌都翻露出了各自的哨兵牌。不过一旦发生这种情况，所有非哨兵牌就都已经放到了输出牌堆上。因为我们预先知道恰好会有 $r - p + 1$ 张牌被放到输出牌堆上，所以一旦执行了这么多次基本步骤，就可以停下来。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> sentinel（哨兵）是“用存储换分支”的典型交易，值得从第一性原理拆开：它把边界检查从控制流里搬进了数据里。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> sentinel（哨兵）是“用存储换分支”的典型交易，值得从第一性原理拆开：它把边界检查从控制流里搬进了数据里。
 >
 > 不加 sentinel（哨兵）时，合并循环每次迭代都必须回答两个问题：$L$ 空了吗？$R$ 空了吗？两次边界检查在真实处理器上并不免费——分支预测失败一次要十几个周期（见 CSAPP 第 3 章的条件跳转、第 5 章的 pipeline（流水线）），而且让循环体多出两条出口，代码路径翻倍。
 >
@@ -1211,7 +1211,7 @@ MERGE(A, p, q, r)
 
 **Figure 2.3（图 2.3）**：调用 MERGE(A, 9, 12, 16) 时第 10–17 行的运行过程，此时子数组 $A[9..16]$ 包含序列 $\langle 2, 4, 5, 7, 1, 2, 3, 6 \rangle$。在复制并插入哨兵之后，数组 $L$ 包含 $\langle 2, 4, 5, 7, \infty \rangle$，数组 $R$ 包含 $\langle 1, 2, 3, 6, \infty \rangle$。$A$ 中 lightly shaded（浅色阴影）的位置包含它们的最终值，而 $L$ 和 $R$ 中浅色阴影的位置包含尚未复制回 $A$ 的值。综合起来，浅色阴影的位置始终构成 $A[9..16]$ 中原来的那些值，连同两个哨兵。$A$ 中 heavily shaded（深色阴影）的位置包含将被复制覆盖的值，而 $L$ 和 $R$ 中深色阴影的位置包含已经复制回 $A$ 的值。(a)–(h) 为在第 12–17 行循环每次迭代之前，数组 $A$、$L$、$R$ 以及它们各自的下标 $k$、$i$、$j$ 的状态。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 下表为根据图 2.3 的八个分图重构的状态表（原文只有插图，无此表格），用于逐迭代跟踪第 12–17 行的动作。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 下表为根据图 2.3 的八个分图重构的状态表（原文只有插图，无此表格），用于逐迭代跟踪第 12–17 行的动作。
 >
 > 读法先说清：$k$ 是写入位置，$i$ 与 $j$ 是两个 array（数组）的游标，每一行给出的是 for 循环一次迭代“之前”的状态；动作一栏写的是该次迭代把谁写进 $A[k]$，以及哪个游标随后前进。
 >
@@ -1263,7 +1263,7 @@ MERGE(A, p, q, r)
 
 ……即第 10–17 行执行 $r - p + 1$ 个基本步骤，同时维持下面的 loop invariant（循环不变式）：
 
-> <span style="color:#00838f;">**loop invariant（循环不变式）**：在第 12–17 行 for 循环的每次迭代开始时，子数组 $A[p..k-1]$ 按已排序顺序包含 $L[1..n_1+1]$ 和 $R[1..n_2+1]$ 中最小的 $k - p$ 个元素。此外，$L[i]$ 和 $R[j]$ 分别是各自数组中尚未复制回 $A$ 的最小元素。</span>
+> <span style="color:#00838f;font-weight:bold;">loop invariant（循环不变式）</span>：在第 12–17 行 for 循环的每次迭代开始时，子数组 $A[p..k-1]$ 按已排序顺序包含 $L[1..n_1+1]$ 和 $R[1..n_2+1]$ 中最小的 $k - p$ 个元素。此外，$L[i]$ 和 $R[j]$ 分别是各自数组中尚未复制回 $A$ 的最小元素。
 
 我们必须证明：该循环不变式在第 12–17 行 for 循环的第一次迭代之前成立，循环的每次迭代都维持该不变式，并且当循环终止时，该不变式能提供一个有用的性质来证明 correctness（正确性）。
 
@@ -1282,7 +1282,7 @@ MERGE(A, p, q, r)
 
 > **Termination（终止）**：终止时 $k = r + 1$。根据循环不变式，子数组 $A[p..k-1]$（即 $A[p..r]$）按已排序顺序包含 $L[1..n_1+1]$ 和 $R[1..n_2+1]$ 中最小的 $k - p = r - p + 1$ 个元素。数组 $L$ 和 $R$ 合起来包含 $n_1 + n_2 + 2 = r - p + 3$ 个元素。除了两个最大的元素之外，其余都已被复制回 $A$，而这两个最大的元素正是哨兵。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这份证明复用了第 19 页的「循环不变式论证」模板。要看到的不只是“又证了一遍”，而是模板的可移植性——换掉命题，方法一字不改。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这份证明复用了第 19 页的「循环不变式论证」模板。要看到的不只是“又证了一遍”，而是模板的可移植性——换掉命题，方法一字不改。
 >
 > 起跳：Initialization（初始化）用“$k=p$ 时 $A[p..k-1]$ 为空、含最小的 0 个元素”作为 base case（基例）。注意“含 0 个元素”不算废话——它把“空”与“最小的 0 个”接上了，归纳才能从这里接出去；否则你只能说“什么都没做”，推不动下一步。
 >
@@ -1334,7 +1334,7 @@ MERGE-SORT(A, p, r)
 
 要对整个序列 $A = \langle A[1], A[2], \ldots, A[n] \rangle$ 排序，我们做出初始调用 MERGE-SORT(A, 1, A.length)，其中同样有 $A.length = n$。图 2.4 说明了当 $n$ 是 2 的幂时该过程 bottom-up（自底向上）的运行方式。算法包含：合并若干对长度为 1 的项序列，形成长度为 2 的已排序序列；合并若干对长度为 2 的序列，形成长度为 4 的已排序序列；如此继续下去，直到合并两个长度为 $n/2$ 的序列，形成长度为 $n$ 的最终已排序序列。
 
-#### 2.3.2 Analyzing divide-and-conquer algorithms（分析分治法算法）<span style="color:#2471a3;">**[section]**</span>
+#### 2.3.2 Analyzing divide-and-conquer algorithms（分析分治法算法）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 当一个算法包含对自身的递归调用时，我们常常可以用一个 recurrence equation（递归方程）或 recurrence（递归式）来描述其运行时间，该递归式用较小输入上的运行时间来描述规模为 $n$ 的问题上的总体运行时间。然后我们就可以利用数学工具来求解这个递归式，并为算法的性能提供界。
 
@@ -1350,7 +1350,7 @@ MERGE-SORT(A, p, r)
 
 **Figure 2.4（图 2.4）**：merge sort（归并排序）在数组 $A = \langle 5, 2, 4, 7, 1, 3, 2, 6 \rangle$ 上的运行过程。随着算法自底向上推进，被合并的 sorted sequences（已排序序列）的长度不断增大。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 图 2.4 的读法是自底向上：底部是初始序列，每向上一层就把相邻的两段有序序列合并一次，顶部得到完整的有序序列。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 图 2.4 的读法是自底向上：底部是初始序列，每向上一层就把相邻的两段有序序列合并一次，顶部得到完整的有序序列。
 >
 > 用 8 个元素走一遍，层次就清楚了：
 >
@@ -1397,11 +1397,11 @@ aT(n/b) + D(n) + C(n) & \text{otherwise}.
 
 在第 4 章中，我们将看到如何求解这种形式的常见递归式。
 
-#### Analysis of merge sort（归并排序的分析）<span style="color:#2471a3;">**[section]**</span>
+#### Analysis of merge sort（归并排序的分析）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 尽管当元素个数不是偶数时，MERGE-SORT 的伪代码也能正确运行，但如果我们假定原问题的规模是 2 的幂，我们基于递归式的分析就可以简化。那样的话，每个分解步骤都会产生两个规模恰好为 $n/2$ 的子序列。在第 4 章中我们将看到，这一假定并不影响递归式解的 order of growth（增长阶数）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> “假定 $n$ 是 2 的幂”是算法分析里的标准便利手法，值得记下它为什么合法——合法的理由是一条夹逼，而不是一条约定。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> “假定 $n$ 是 2 的幂”是算法分析里的标准便利手法，值得记下它为什么合法——合法的理由是一条夹逼，而不是一条约定。
 >
 > 直觉先说：非 2 次幂的输入只是让递归树最后一层“缺几块”，树高仍是约 $\lg n$，每层代价仍不超过 $cn$，于是界被夹在相邻两个 2 次幂的界之间，相差至多常数倍。而 $\Theta$ 记号恰好对常数倍不敏感——这就是它合法的全部原因。
 >
@@ -1470,7 +1470,7 @@ c & \text{if } n = 1, \\
 
 > <span style="color:#7f8c8d;">脚注 9：</span>同一个常量不太可能精确地既表示求解规模为 1 的问题所需的时间，又表示分解与合并步骤中每个数组元素所需的时间。我们可以通过令 $c$ 为这两者中较大的那个，并理解我们的递归式给出运行时间的一个 upper bound（上界）；或者令 $c$ 为两者中较小的那个，并理解我们的递归式给出运行时间的一个 lower bound（下界），来绕开这一问题。两个界都在 $n \lg n$ 这一量级上，合在一起就给出 $\Theta(n \lg n)$ 的运行时间。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 递归式 (2.2) 不是天上掉下来的，它是分治三步账本逐项过账的结果——每一笔都能说清来源。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 递归式 (2.2) 不是天上掉下来的，它是分治三步账本逐项过账的结果——每一笔都能说清来源。
 >
 > 逐项过账：$D(n)=\Theta(1)$ 来自“算中间点只需一次下标运算与一次下取整”；$2T(n/2)$ 来自“递归调用两次、每次规模减半”；$C(n)=\Theta(n)$ 来自 MERGE 的逐元素扫描。三项相加时，$D$ 被 $C$ 吞掉，于是只剩 $2T(n/2)+\Theta(n)$——这就是 (2.1) 的来源。
 >
@@ -1505,7 +1505,7 @@ c & \text{if } n = 1, \\
 <!-- page 058: 书页 37, §2.3 Designing algorithms（设计算法） -->
 > <span style="color:#7f8c8d;"> p 37 ｜ §2.3 Designing algorithms（设计算法）</span>
 
-### Section 2.3 Designing algorithms（设计算法）· 续 <span style="color:#2471a3;">**[section]**</span>
+### Section 2.3 Designing algorithms（设计算法）· 续 <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 图 2.5（Figure 2.5）展示了如何求解 recurrence（递归式）(2.2)。为方便起见，我们假设 $n$ 是 2 的 exact power of 2（精确幂次）。图的 (a) 部分给出 $T(n)$，我们在 (b) 部分将其 expand（展开）为一棵等价于该递归式的树。$cn$ 项是 root（根），即 top level of recursion（递归顶层）所付出的代价；根的两棵 subtree（子树）分别是两个更小的递归式 $T(n/2)$。(c) 部分通过展开 $T(n/2)$ 把这个过程又推进了一步。递归第二层的两个子节点各自付出的代价为 $cn/2$。我们继续展开树中的每个节点，按递归式的决定把它分解为相应的组成部分，直到问题规模缩小到 1，每个规模为 1 的问题代价为 $c$。(d) 部分给出了最终得到的 recursion tree（递归树）。
 
@@ -1515,7 +1515,7 @@ c & \text{if } n = 1, \\
 
 为了计算递归式 (2.2) 所表示的总代价，我们只需把各层的代价全部加起来。递归树有 $\lg n + 1$ 层，每层代价为 $cn$，总代价为 $cn(\lg n + 1) = cn\lg n + cn$。忽略 low-order term（低阶项）和常数 $c$，就得到想要的结果 $\Theta(n\lg n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 把上面的过程命名为「递归树求和」模板，它有固定的四步，四步的顺序不能颠倒。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 把上面的过程命名为「递归树求和」模板，它有固定的四步，四步的顺序不能颠倒。
 >
 > 四步是：① 把递归式逐层展开成树，节点值等于该处的非递归代价；② 求每层节点之和，寻找层和的模式；③ 求树高——规模按 $1/b$ 衰减、到常数截止，故高为 $\log_{b}n$；④ 总代价等于层和乘层数。
 >
@@ -1545,7 +1545,7 @@ c & \text{if } n = 1, \\
 >
 > 再补一个叶子主导的算例，把三种形态凑齐：若规模每层减半、子问题数变成四倍，那么第 i 层的总代价是 n 乘以二的 i 次方，层和逐层翻倍，最后叶子那一层有 n 的平方个节点，总代价由叶子决定，答案就是 n 的平方。层和不变、递减、递增这三种形态到这里就全了，遇到任何递归式先判断它属于哪一种，剩下的只是套用。
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **2.3-1**
 Using Figure 2.4 as a model, illustrate the operation of merge sort on the array $A = \langle 3, 41, 52, 26, 38, 57, 9, 49\rangle$.
@@ -1590,7 +1590,7 @@ Rewrite the MERGE procedure so that it does not use sentinels, instead stopping 
 <!-- page 060: 书页 39, §2.3 Designing algorithms（设计算法） -->
 > <span style="color:#7f8c8d;"> p 39 ｜ §2.3 Designing algorithms（设计算法）</span>
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>（续）
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>（续）
 
 **2.3-3**
 Use mathematical induction to show that when $n$ is an exact power of 2, the solution of the recurrence
@@ -1617,7 +1617,7 @@ Observe that the while loop of lines 5–7 of the INSERTION-SORT procedure in Se
 **2.3-7** ?
 Describe a $\Theta(n\lg n)$-time algorithm that, given a set $S$ of $n$ integers and another integer $x$, determines whether or not there exist two elements in $S$ whose sum is exactly $x$.
 
-### Problems <span style="color:#2471a3;">**[problem]**</span>
+### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 **2-1** Insertion sort on small arrays in merge sort
 
@@ -1630,7 +1630,7 @@ Although merge sort runs in $\Theta(n\lg n)$ worst-case time and insertion sort 
 <!-- page 061: 书页 40, §2.3 Designing algorithms（设计算法） -->
 > <span style="color:#7f8c8d;"> p 40 ｜ §2.3 Designing algorithms（设计算法）</span>
 
-### Problems <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 **2-1**（续）Insertion sort on small arrays in merge sort
 
@@ -1679,7 +1679,7 @@ c. Using the termination condition of the loop invariant proved in part (b), sta
 <!-- page 062: 书页 41, §2.3 Designing algorithms（设计算法） -->
 > <span style="color:#7f8c8d;"> p 41 ｜ §2.3 Designing algorithms（设计算法）</span>
 
-### Problems <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 **2-2**（续）Correctness of bubblesort
 
@@ -1701,7 +1701,7 @@ given the coefficients $a_0, a_1, \ldots, a_n$ and a value for $x$:
 3      y = a_i + x · y
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这段代码在中国数学史上有更早的出处：Qin Jiushao（秦九韶）在 1247 年成书的 Shushu Jiuzhang（《数书九章》）里，已系统使用同样的嵌套乘法求多项式的值。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段代码在中国数学史上有更早的出处：Qin Jiushao（秦九韶）在 1247 年成书的 Shushu Jiuzhang（《数书九章》）里，已系统使用同样的嵌套乘法求多项式的值。
 >
 > 史实部分（已查一手线索）：Qin Jiushao（约 1202–1261）是南宋数学家，1247 年成书 Shushu Jiuzhang（《数书九章》）。William George Horner 的同名方法发表于 1819 年 Philosophical Transactions 第 109 卷 308–335 页，标题为 A new method of solving numerical equations of all orders, by continuous approximation；Horner 本人把优先权归给 Lagrange，而更早的波斯与阿拉伯数学家在 11 至 12 世纪已有类似做法。
 >
@@ -1758,7 +1758,7 @@ a. List the five inversions of the array $\langle 2, 3, 8, 6, 1\rangle$.
 <!-- page 063: 书页 42, §2.3 Designing algorithms（设计算法） -->
 > <span style="color:#7f8c8d;"> p 42 ｜ §2.3 Designing algorithms（设计算法）</span>
 
-### Problems <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 **2-4**（续）Inversions
 
@@ -1766,7 +1766,7 @@ b. What array with elements from the set $\{1, 2, \ldots, n\}$ has the most inve
 
 c. What is the relationship between the running time of insertion sort and the number of inversions in the input array? Justify your answer.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> inversion（逆序对）是连接“排序”与“计数”的桥梁概念：它把一个 algorithm（算法）的运行时间，翻译成一个与输入形状有关的整数。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> inversion（逆序对）是连接“排序”与“计数”的桥梁概念：它把一个 algorithm（算法）的运行时间，翻译成一个与输入形状有关的整数。
 >
 > 为什么 insertion sort（插入排序）的运行时间由逆序数决定：while 循环体执行一次（第 6–7 行）等价于“交换相邻的一对逆序元素”；任何一次相邻交换恰好消去一个 inversion（逆序对），而有序序列的逆序对为零。所以元素移动总数恰好等于初始逆序数，运行时间即逆序数加 $\Theta(n)$ 的骨架代价。
 >
@@ -1796,7 +1796,7 @@ c. What is the relationship between the running time of insertion sort and the n
 
 d. Give an algorithm that determines the number of inversions in any permutation on $n$ elements in $\Theta(n\lg n)$ worst-case time. (Hint: Modify merge sort.)
 
-### Notes for Chapter 2 <span style="color:#2471a3;">**[reference]**</span>
+### Notes for Chapter 2 <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 In 1968, Knuth published the first of three volumes with the general title *The Art of Computer Programming* [209, 210, 211]. The first volume ushered in the modern study of computer algorithms with a focus on the analysis of running time, and the full series remains an engaging and worthwhile reference for many of the topics presented here. According to Knuth, the word "algorithm" is derived from the name "al-Khowârizmî," a ninth-century Persian mathematician.
 
@@ -1806,7 +1806,7 @@ Knuth [211] provides an encyclopedic treatment of many sorting algorithms. His c
 
 Merge sort is also described by Knuth. He mentions that a mechanical collator capable of merging two decks of punched cards in a single pass was invented in 1938. J. von Neumann, one of the pioneers of computer science, apparently wrote a program for merge sort on the EDVAC computer in 1945.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> John von Neumann（冯·诺伊曼）写归并排序程序这件事，是早期对 algorithm（算法）运行时间做认真分析的罕见范例——它把“机器能做什么”和“要花多久”第一次写在一起。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> John von Neumann（冯·诺伊曼）写归并排序程序这件事，是早期对 algorithm（算法）运行时间做认真分析的罕见范例——它把“机器能做什么”和“要花多久”第一次写在一起。
 >
 > 人物与时间：von Neumann（1903–1957，生于布达佩斯）横跨纯数学、量子力学、博弈论与计算科学。1945 年他为 EDVAC 写程序时给出了归并排序；1945 年 6 月 30 日的 First Draft of a Report on the EDVAC 确立了存储程序结构。
 >
