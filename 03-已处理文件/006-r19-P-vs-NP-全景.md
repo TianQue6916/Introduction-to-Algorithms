@@ -19,21 +19,27 @@
 | $P$ | 存在多项式时间算法**从头算出**答案 | 排序、最短路、最大流 |
 | $NP$ | 存在多项式时间算法**检查**一个给定的候选答案 | SAT、TSP 判定版、图着色 |
 
-$P \subseteq NP$ 是平凡的（能算就能验）。整个猜想的不对称在于：**没有人能证明这个包含是严格的的最低一层**。五十多年，一分钱没花出去。
+$P \subseteq NP$ 是平凡的（能算就能验）。整个猜想的不对称在于：**没有人能证明这个包含是严格的**。五十多年，一分钱没花出去。
 
 ---
 
-## 1 形式陈述：三个量词，一个不一致
+### 1 形式陈述：两个定义，量词结构不同
 
 ### 1.1 两个类的定义
 
 **定义 1（$P$）** $L \in P$ 当且仅当存在确定性图灵机 $M$ 与多项式 $p$，使得对每个 $x$，$M$ 在 $p(|x|)$ 步内停机且 $M(x) = \mathbf{1}[x \in L]$。
+
+把它按量词拆开是 $\exists M\ \exists p\ \forall x$：机器和界是**一次选定**的，然后对所有输入都得对。
 
 **定义 2（$NP$，verifier 版）** $L \in NP$ 当且仅当存在多项式时间谓词 $V$ 与多项式 $p$，使得
 
 ```math
 x \in L \iff \exists c,\ |c| \le p(|x|),\ V(x, c) = 1
 ```
+
+把它按量词拆开是 $\exists V\ \exists p\ \forall x\ \exists c$：**证书 $c$ 是在输入 $x$ 之后才选的**，可以为每个 $x$ 单独挑一条。
+
+两个定义差的就是这个 $\exists c$ 的位置：定义 1 里没有它（机器得自己算出答案），定义 2 里它跟在 $\forall x$ 之后（证书可以依赖输入）。**这个差别就是「找」与「验」的全部内容。**
 
 **注意这个 $\exists$ 与 $\forall$ 的交错**——它是 $NP$ 全部难点的来源：
 
@@ -90,7 +96,7 @@ RSA 的安全性依赖：分解大整数在计算上不可行。而「分解」�
 \text{若 } P = NP \text{，则分解有多项式算法} \Rightarrow \text{RSA 被攻破}
 ```
 
-同理 Diffie–Hellman（离散对数）、ECC、格密码（大部分）全部倒下。**这不是「算法更快了」，是「不存在数学困难了」**——一个多项式时间的分解算法意味着任何足够大的密钥都能在可行时间内解开。
+同理 Diffie–Hellman（离散对数）、ECC 全部倒下。**格密码要分开说**：LWE 是 promise problem、不在 $NP$ 里，$P = NP$ 不直接推出它可解——它的困难性基于 average-case 假设。这一条我不打保票，标为**未经检验**。**这不是「算法更快了」，是「不存在数学困难了」**——一个多项式时间的分解算法意味着任何足够大的密钥都能在可行时间内解开。
 
 **边界（必须说清）**：$P = NP$ 不必然让**所有**密码学消失。一次性密码本（one-time pad）在信息论意义上安全，与计算假设无关。但所有**实用**的、依赖计算困难性的方案都会失效。
 
@@ -103,7 +109,7 @@ TSP、装箱、排班、电路布线、蛋白质折叠——工业界遇到的�
 - 接受启发式（模拟退火、遗传算法）
 - 接受有界情形（SMT 的有界模型检验）
 
-**每一个选择的正当性都建立在「$P \ne NP$ 大概成立」这个信念上**。如果 $P = NP$ 且那个算法是 $O(n^{100})$，工程上仍然没用——这是常见的正确反驳，见 §6.4。
+**每一个选择的正当性都建立在「$P \ne NP$ 大概成立」这个信念上**。如果 $P = NP$ 且那个算法是 $O(n^{100})$，工程上仍然没用——这是常见的正确反驳，见 §6.1。
 
 ### 3.3 什么样的困难是「本质的」
 
@@ -145,7 +151,7 @@ TSP、装箱、排班、电路布线、蛋白质折叠——工业界遇到的�
 
 ### 4.2 自然证明障碍（natural proofs）
 
-**定理（Razborov–Rudich）** 设存在 $P/poly$ 内、对 $2^{O(n)}$ 时间敌手安全的 pseudorandom function family（伪随机函数族）。则不存在「natural」的证明能推出超多项式电路下界。
+**定理（Razborov–Rudich）** 设存在 $P/poly$ 内、**subexponentially hard**（对 $2^{n^{\epsilon}}$ 时间敌手安全）的 pseudorandom function family（伪随机函数族）。则不存在「natural」的证明能推出超多项式电路下界。
 
 （会议版 STOC 1994, pp. 204–213；期刊版 JCSS 55(1):24–35, 1997。2007 Gödel Prize。）
 
@@ -170,13 +176,13 @@ TSP、装箱、排班、电路布线、蛋白质折叠——工业界遇到的�
 
 ### 4.4 三条障碍之后还剩什么
 
-**必须纠正一个常见误读**：三层障碍之后**剩余空间不是空集**。图中左栏第三行的绿框写的是「剩余：GCT 等声称三者全避的路线」。
+**必须纠正一个常见误读**：三层障碍之后**剩余空间不是空集**。这里「剩余空间」指的是「不被 BGS / RR / AW 三条定理排除掉的证明技术类」——它是一个**经验事实**（目前确实还有技术没被排除），不是定理。「非空」这一点无法被证明，只能被「目前还没被排除」支持。图中左栏第三行的绿框写的是「剩余：GCT 等声称三者全避的路线」。
 
 三条被排除的技术是：
 
 1. 相对化（对角化 / 模拟）
 2. natural proofs（组合性质路线）
-3. arithmetication（代数化）
+3. arithmetization（算术化）
 
 **没被排除的**：GCT（下面的 §5.1）、proof complexity 的特定方法、以及**尚未被发明的技术**。这正是研究还在继续的原因——如果剩余真的空集，整个领域就该关门了。
 
@@ -186,11 +192,13 @@ TSP、装箱、排班、电路布线、蛋白质折叠——工业界遇到的�
 
 ### 5.1 GCT：用代数几何正面强攻
 
-**做法**：不直接攻 $P$ vs $NP$，而是攻它的代数化版本——permanent vs determinant（即 $VP_{ws}$ vs $VNP$）。
+**做法**：不直接攻 $P$ vs $NP$，而是攻它的代数化版本——permanent vs determinant（即 $VNP$ vs $VP_{ws}$）。
 
 把 $per_m$（补零成 $n \times n$）与 $det_n$ 看作多项式空间里的点，群 $G = GL_{n^2}$ 作用在 $n \times n$ 矩阵的多项式环上。问：$per$ 是否落在 $det$ 的 orbit closure（轨道闭包）里？
 
 若不在，就用 representation theory（表示论）/ geometric invariant theory（几何不变量理论）在坐标环里找一个「表示论 obstruction」。
+
+**这条链条为什么能变成电路下界**：$per \notin \overline{GL_{n^2}\cdot det}$ 意味着 $per$ 不能写成「$det$ 在某个换基下的极限」；而任何多项式大小的 arithmetic circuit 算出的多项式，都在 $det$ 的轨道闭包内（这是 Valiant 的翻译）。于是「$per$ 逃出轨道闭包」$\Rightarrow$「$per$ 没有多项式大小的电路」$\Rightarrow$ $VNP \nsubseteq VP_{ws}$ $\Rightarrow$ 电路下界。**obstruction 就是用来证「逃出」的那个见证物**——它是一个 irreducible representation（不可约表示），只要证明它在 $det$ 的坐标环里不出现、而在 $per$ 那边必须出现，就证完了。
 
 **目前战果（诚实版）**：
 
@@ -198,7 +206,7 @@ TSP、装箱、排班、电路布线、蛋白质折叠——工业界遇到的�
 - occurrence obstruction 这条路线**已被证死**：Bürgisser–Ikenmeyer–Panova 2019 证明「不存在 occurrence obstructions」，只能走 multiplicity obstructions。
 - 其他模型（矩阵乘法、tensor rank）上的分支我没逐条核实，所以**不能写「GCT 什么都没证出来」**。
 
-**为什么它值得知道**：它是唯一一条明确宣称「三大障碍全避」的路线。如果它成功，那将是绕过 RR 与 AW 的第一次。
+**为什么它值得知道**：它是一条明确宣称「三大障碍全避」的路线（注意：AW 2008 只论证 GCT 不受 relativization / natural proofs 影响，对 algebrization 是否真被避开并无定论）。如果它成功，那将是绕过 RR 与 AW 的第一次。
 
 坐标：Mulmuley–Sohoni, 2001, *Geometric Complexity Theory I*, SIAM J. Comput. 31(2):496–526, [DOI 10.1137/S009753970038715X](https://doi.org/10.1137/S009753970038715X)；Bürgisser–Ikenmeyer–Panova, 2019, *No occurrence obstructions in GCT*, JAMS 32(1):163–193, [DOI 10.1090/jams/908](https://doi.org/10.1090/jams/908)；综述 Mulmuley, *Comm. ACM* 55(6):98–107, [DOI 10.1145/2184319.2184341](https://doi.org/10.1145/2184319.2184341)
 
@@ -236,7 +244,7 @@ TAUT \text{ 存在 polynomially bounded proof system} \iff NP = coNP
 
 **准确的链条**（容易写错）：TAUT $\in NP \iff NP = coNP$；而「TAUT 有多项式长度证明」$\iff$ TAUT $\in NP$。所以 p-bounded proof system 的存在性 $\iff NP = coNP$。
 
-**它的价值与天花板**：任一具体 proof system 上的超多项式下界都推出 $P \ne NP$——**但只对该系统有效**。所以这条路线的现状是「一个系统一个系统地打」，而 Frege 系统（最强的自然系统之一）的下界至今没打下来。
+**它的价值与天花板**：单个 proof system 上的超多项式下界**只排除该系统本身**——它说明这个系统不是 polynomially bounded，但完全不排除另一个系统是。要推出 $NP \ne coNP$（从而 $P \ne NP$），必须对**所有**系统证明下界，或者证明该系统 p-simulates 一切系统。这正是这条路线的天花板：现状是「一个系统一个系统地打」，而 Frege 系统（最强的自然系统之一）的下界至今没打下来。
 
 坐标：Cook–Reckhow, 1979, *The Relative Efficiency of Propositional Proof Systems*, J. Symbolic Logic 44(1):36–50, [DOI 10.2307/2273702](https://doi.org/10.2307/2273702)
 
@@ -244,7 +252,7 @@ TAUT \text{ 存在 polynomially bounded proof system} \iff NP = coNP
 
 这是一个反直觉但重要的现实：**$NP$-hard 是worst-case 陈述，而工程实例几乎从不落在 worst case**。
 
-现代 CDCL（conflict-driven clause learning）solver 在工业实例上的规模量级是 **$10^5$–$10^7$ 变量、$10^6$–$10^9$ 子句**。SAT Competition 2024 main track 是 300 个未发表实例、14 个 solver，kissat-sc2024 拿下 SAT / UNSAT / SAT+UNSAT 三项第一。
+现代 CDCL（conflict-driven clause learning）solver 在工业实例上的规模量级是 **$10^5$–$10^7$ 变量、$10^6$–$10^9$ 子句**。SAT Competition 2024 main track 的**官方页面只确认**：kissat-sc2024 拿下 SAT / UNSAT / SAT+UNSAT 三项第一。「300 个未发表实例、14 个 solver」这两个数字我在官方页面**未核实到**，标为**未经检验**。
 
 **这个反差本身就是 $NP$-hardness 含义的最好注解**：它说「存在难实例」，不说「所有实例都难」。
 
@@ -256,12 +264,12 @@ TAUT \text{ 存在 polynomially bounded proof system} \iff NP = coNP
 
 **但我必须在这里讲清一件事**：$4.267$ 是**猜想**，不是定理。
 
-目前的严格结果（据 Timothy Gowers 维护的 optimizationproblems 常数表）：
+目前的严格结果（据 Damek Davis、Paata Ivanisvili、Terence Tao 维护的 optimizationproblems 常数表）：
 
 | 项 | 值 | 来源 |
 |---|---|---|
-| 严格下界（可满足侧） | $3.52$ | Ding–Chen–Mezard–Montanari 2015；IBM 报告 RC22942 更早给出同值 |
-| 严格上界（不可满足侧） | $4.490$ | DKMP 2009（表列 `4.490`） |
+| 严格下界（可满足侧） | $3.52$ | Hajiaghayi–Sorkin 2003（IBM Research Report RC22942 / arXiv:math/0310193 / MIT-CSAIL-TR-2003-029） |
+| 严格上界（不可满足侧） | $4.2667842940245$ | Achlioptas–Vorobyev 2026（arXiv:2611.40512v2，2026-12-06）；常数表仍列旧值 4.490（DKMP 2009） |
 | 广泛引用的猜想值 | $4.2667842940\ldots$ | 见 [constants/52a](https://github.com/teorth/optimizationproblems/blob/924b6771939d02b5676bbc633851dc29b72a326e/constants/52a.md) |
 
 **我自己跑的实验（诚实说明它的局限）**：我写了精确枚举（不用求解器猜测）的脚本，测 $n \le 12$ 的可满足率：
@@ -282,7 +290,7 @@ n=12      100%    100%     87%     73%     45%     12%
 - **说明**：曲线随 $n$ 增大确实变陡（$m/n=6$ 处从 40% 掉到 12%）。
 - **不说明**：看不到尖锐阈值。$n \le 12$ 时 $4.267$ 处仍有 73%–83% 可满足——**远不是"转折点"**。
 
-**这个「测不出来」本身就是结论**：阈值只在 $n \to \infty$ 的极限里存在（Friedgut 1999 证明了尖锐阈值的**存在性**，但没定出位置）。有限实验无法外推出精确值——这就是 $4.267$ 至今是猜想而非定理的直接原因。**任何声称"实验证明了阈值是 4.267"的说法都是错的。**
+**这个「测不出来」本身就是结论**：阈值只在 $n \to \infty$ 的极限里存在（Friedgut 1999 证明了尖锐阈值的**存在性**，但没定出位置）。有限实验无法外推出精确值——这也解释了为什么不能靠实验替代证明（真正的原因是：没有人证出它）。**任何声称"实验证明了阈值是 4.267"的说法都是错的。**
 
 ### 5.6 五个世界：$P \ne NP$ 的强度有多强
 
@@ -290,7 +298,7 @@ Impagliazzo 1995 提出按「worst-case 难度 / average-case 难度 / 密码学
 
 | 世界 | $P$ vs $NP$ | SAT 平均情形 | 单向函数 | 密码学 |
 |---|---|---|---|---|
-| **Algorithmica** | $P = NP$（或 SAT 平均容易） | 容易 | — | 无必要 |
+| **Algorithmica** | $P = NP$（放宽版：$NP \subseteq BPP$） | 容易 | — | 不可能（无 OWF） |
 | **Heuristica** | $P \ne NP$ | 容易 | 无 | 无 |
 | **Pessiland** | $P \ne NP$ | 难 | **无** | **无**（最令人沮丧） |
 | **Minicrypt** | $P \ne NP$ | 难 | 有 | 仅对称 |
@@ -308,7 +316,7 @@ Impagliazzo 1995 提出按「worst-case 难度 / average-case 难度 / 密码学
 
 **它导出了什么**：hardness of approximation（近似困难性）。取一个 $NP$-hard 问题，PCP 定理能把它改造成「判定 YES 与判定 NO 之间有一个常数 gap」的版本——于是**近似到某个常数比之内也是 $NP$-hard 的**。这就是为什么 Max-3SAT 没有 PTAS（除非 $P = NP$）。
 
-**与 §5.1 的关联**：PCP 定理的证明正是用 arithmetication 完成的——而 §4.3 说的 algebrization 障碍**不封堵 PCP**（PCP 是关于 $NP$ 的刻画，不是 $P$ vs $NP$ 的分离）。**同一把刀在一个问题上成功、在另一个问题上失效，这是障碍定理精确性的最好例证。**
+**与 §5.1 的关联**：PCP 定理的证明正是用 arithmetization 完成的——而 §4.3 说的 algebrization 障碍**不封堵 PCP**（PCP 是关于 $NP$ 的刻画，不是 $P$ vs $NP$ 的分离）。**同一把刀在一个问题上成功、在另一个问题上失效，这是障碍定理精确性的最好例证。**
 
 ### 5.8 Unique Games 与近似比的精确常数
 
@@ -322,7 +330,7 @@ Impagliazzo 1995 提出按「worst-case 难度 / average-case 难度 / 密码学
 - 这**完成了 2-to-2 Games Conjecture（imperfect completeness）的证明**。
 - **但原始 UGC 本身仍未解决**。
 
-**常见误引**：「2022 年 KMS 证明了 UGC」。不准。正式证明是 2018（FOCS），2023 刊 Annals；2022 是后续简化证明（arXiv:2209.04243）的年份。且 2-2 定理 $\ne$ UGC 已证。
+**常见误引**：「2022 年 KMS 证明了 UGC」。不准。正式证明是 2018（FOCS），2023 刊 Annals；2022 是**独立的**简化证明（Ellis–Kindler–Lifshitz，arXiv:2209.04243）的年份——不是 KMS 自己写的。且 2-2 定理 $\ne$ UGC 已证。
 
 ### 5.9 细粒度复杂度：把 $P \ne NP$ 换成更强的假设
 
@@ -333,7 +341,7 @@ $P \ne NP$ 只说「没有多项式算法」，不说「$n^2$ 也不行」。Fin
 - **ETH**（Exponential Time Hypothesis）：$s_3 > 0$。即 3-SAT 不能次指数求解。
 - **SETH**（Strong ETH）：$\lim_{k \to \infty} s_k = 1$。等价：$\forall \epsilon > 0$ 存在 $k$ 使 $k$-SAT 不能 $O(2^{(1-\epsilon)n})$ 解。
 
-**准确的出处**（这条容易写错）：ETH 与 $s_k$ 框架出自 Impagliazzo–Paturi 2001（"On the complexity of $k$-SAT"，JCSS 62(2):367–375）；**SETH 的严格陈述出自 Impagliazzo–Paturi–Zane 2001**（"Which problems have strongly exponential complexity?"，JCSS 63(4):512–530）。写「SETH 由 IP 2001 提出」是常见误引。
+**出处**：ETH 与 $s_k$ 框架出自 Impagliazzo–Paturi 2001（"On the complexity of $k$-SAT"，JCSS 62(2):367–375）；**SETH 的显式陈述与首次系统使用通常归给 Impagliazzo–Paturi–Zane 2001**（"Which problems have strongly exponential complexity?"，JCSS 63(4):512–530）。这两种归属在文献里都在流通：$s_k \to 1$ 的形式 IP 2001 已提出，而大量论文（如 Cygan et al.）把 SETH 归给 IP 2001。写「只能归 IPZ 2001」过于绝对。
 
 **导出的具体下界**（都条件于 SETH）：
 
@@ -348,7 +356,7 @@ $P \ne NP$ 只说「没有多项式算法」，不说「$n^2$ 也不行」。Fin
 
 **$BQP$ 与 $NP$ 的关系（准确版）**：
 
-- 已知 $BQP \subseteq PSPACE$（因而 $\subseteq PP$）。
+- 已知 $BQP \subseteq PP \subseteq PSPACE$（Adleman–DeMarrais–Huang 1997；注意方向：PP 包含于 PSPACE，不是反过来）。
 - **双向都未知**：既不知 $NP \subseteq BQP$，也不知 $BQP \subseteq NP$，也不知二者分离。
 - **只有 oracle 分离**：存在 $A$ 使 $NP^A \not\subseteq BQP^A$（BBBV 1997）；存在 $A$ 使 $BQP^A \not\subseteq PH^A$（Aaronson 2010；Raz–Tal 2019 给出更干净证明）。
 
@@ -364,11 +372,11 @@ $P \ne NP$ 只说「没有多项式算法」，不说「$n^2$ 也不行」。Fin
 |---|---|---|
 | 独立于 ZFC | **无** | 没有这样的定理。这是开放问题，甚至不知道该怎么问才对 |
 | 独立于 PA | **无** | 只有 Ben-David–Halevi 1991 的**反证式论证**：若 $P \ne NP$ 独立于 PA，则 $NP \subseteq DTIME(n^{g(n)})$，$g$ 极慢（log* 级）——这说的是「独立性在实践中无意义」，不是独立性证明 |
-| 在 bounded arithmetic 片段里不可证 | **有** | Razborov 1995（条件于强 PRG 存在）；Pich–Santhanam 2021（无条件，对 Cook 的 PV 与 Jerábek 的 APC₁）；Li–Oliveira 2023 |
+| 在 bounded arithmetic 片段里不可证 | **有** | Razborov 1995（条件于强 PRG 存在）；Pich–Santhanam 2021（无条件，对 Cook 的 PV 与 Jerábek 的 $APC_1$）；Li–Oliveira 2023 |
 
 **为什么必须分层**：第三层说的是「现有可行方法证不了」，逻辑方向完全不同于「命题无真值」。把三者混写成「$P$ vs $NP$ 可能独立于 ZFC」，就把一个开放问题包装成了一个有结果的结论——**这是硬错**。
 
-坐标：Ben-David–Halevi 1991, Technion TR CS0691（未正式发表，[存档](https://web.archive.org/web/20221224145635/https://cs.technion.ac.il/users/wwwb/cgi-bin/tr-get.cgi/1991/CS/CS0699.revised.pdf)）；Razborov 1995, *Izv. Math.* 59(1):205–227, [DOI 10.1070/IM1995v059n01ABEH000009](https://doi.org/10.1070/IM1995v059n01ABEH000009)；Pich–Santhanam STOC '21, [DOI 10.1145/3406325.3451117](https://doi.org/10.1145/3406325.3451117)；Li–Oliveira STOC '23, pp. 1051–1057, [DOI 10.1145/3564246.3585144](https://doi.org/10.1145/3564246.3585144)；综述 Aaronson 2003, *Is P Versus NP Formally Independent?*, Bull. EATCS 81:109–136
+坐标：Ben-David–Halevi 1991, Technion TR（未正式发表；外部文献引作 TR 699 / TR 714 / CS0691 三个编号，本笔记不对编号背书，只引[存档](https://web.archive.org/web/20221224145635/https://cs.technion.ac.il/users/wwwb/cgi-bin/tr-get.cgi/1991/CS/CS0699.revised.pdf)）；Razborov 1995, *Izv. Math.* 59(1):205–227, [DOI 10.1070/IM1995v059n01ABEH000009](https://doi.org/10.1070/IM1995v059n01ABEH000009)；Pich–Santhanam STOC '21, [DOI 10.1145/3406325.3451117](https://doi.org/10.1145/3406325.3451117)；Li–Oliveira STOC '23, pp. 1051–1057, [DOI 10.1145/3564246.3585144](https://doi.org/10.1145/3564246.3585144)；综述 Aaronson 2003, *Is P Versus NP Formally Independent?*, Bull. EATCS 81:109–136
 
 ---
 
@@ -431,7 +439,7 @@ P \ \subseteq\ NP \ \subseteq\ EXP\ \subseteq\ R
 | $AC^0$ | Parity 不在其中 |
 | $AC^0[p]$ | $MOD_q$ 不在其中（$q \ne p$） |
 | 决策树深度 | 有精确刻画 |
-| 通信复杂度 | 有指数级分离 |
+| 通信复杂度（这是**下界技术**，不是受限计算模型） | 有指数级分离 |
 
 **这些为什么不算「证明了 $P \ne NP$」**：因为受限模型比真实计算弱。**证明「弱模型算不了」不等于「强模型算不了」。** 从 $AC^0$ 到一般电路的距离，就是整个 $P$ vs $NP$ 的难度所在。
 
@@ -442,7 +450,7 @@ $NP$-complete 的证明只有两步：
 1. 证 $L \in NP$（指认证书 + 写验证器）。
 2. 证 SAT $\le_p L$（把 SAT 实例翻译成 $L$ 实例）。
 
-**第二步是全部难度所在**，而这正是你在 L19 §Reductions 学的 gadget（局部替换）/ restriction（限制）/ encoding（编码）三种形态。**$P$ vs $NP$ 的全部具体内容，就是「归约能走多远」这个问题的答案。**
+**第二步是全部难度所在**，而这正是归约的三种常见形态：gadget（局部替换）/ restriction（限制）/ encoding（编码）。**$P$ vs $NP$ 的全部具体内容，就是「归约能走多远」这个问题的答案。**（注：L19 以 reductions 收尾，但「三分法」这个提法更接近 CLRS §34.3 的组织方式，不是 L19 原话。）
 
 ---
 
@@ -481,7 +489,7 @@ $P$ vs $NP$ 的独特地位不在于「它很难」，而在于**它是唯一一
 | 弱系统不可证性 | Pich–Santhanam STOC '21, [DOI 10.1145/3406325.3451117](https://doi.org/10.1145/3406325.3451117)；Li–Oliveira STOC '23, [DOI 10.1145/3564246.3585144](https://doi.org/10.1145/3564246.3585144) | A |
 | 3-SAT 阈值严格界 | 下界 3.52（Ding–Chen–Mezard–Montanari 2015；IBM RC22942）；上界 4.490（DKMP 2009）；猜想 4.2667842940 | A/B（常数表汇总） |
 | 6.006 L19 的表述 | MIT OCW 6.006 Spring 2020, Lecture 19 | A |
-| CLRS 的 NP 章 | CLRS 3/e §34.1–34.5, 书页 1048–1077 | B |
+| CLRS 的 NP 章 | CLRS 3/e §34.1–34.5；章起始页 1048 可信，**§34.5 是否止于 1077 未核实**（取决于第 35 章起始页） | B（页界待核） |
 
 **未能核实 / 明确标注为「未经检验」的条目**：
 
@@ -539,7 +547,7 @@ for n in (6, 8, 10, 12):
 2. **三个障碍为什么「恰好」是这三个**：我理解每条各自排除什么，但不理解「是否还有第四个未知的障碍」。文献里说没有公认的第四个，但「还没有人找到」和「不存在」是两回事——这一点目前无法判断。
    - **待查方向**：Aaronson *P=?NP*（2016）的 barrier 章节；Mulmuley arXiv:0908.1932。
 
-3. **$P \ne NP$ 与 $NP \ne coNP$ 的相对独立性**：我知道后者不蕴含前者（$P = NP$ 时仍有 $NP \ne coNP$ 的可能），但不知道有没有「$NP = coNP$ 蕴含 $P = NP$」的反向结果。这是我没查清的地方。
+3. **$P \ne NP$ 与 $NP \ne coNP$ 的方向**：$NP \ne coNP \Rightarrow P \ne NP$ 是有效逆否（因为 $P$ 对补封闭，$P = NP \Rightarrow coNP = coP = P = NP$，于是强制 $NP = coNP$）。反过来 $NP = coNP \Rightarrow P = NP$ 不成立、也不被相信。我原先写「$P = NP$ 时仍有 $NP \ne coNP$ 的可能」，那是错的，已改正。
 
 ---
 
