@@ -1,11 +1,12 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span id="lec19" style="color:#c0392b">Lecture 19: Complexity（复杂度——决策问题、可判定性与 P/NP/EXP）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span id="lec19" style="color:#c0392b">Lecture 19: Complexity（复杂度——决策问题、可判定性与 P/NP/EXP）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 > <span style="color:#7f8c8d;">MIT 6.006 Spring 2020, Lecture 19 讲义（对应视频：Complexity）——衔接动态规划四讲 L15–L18 之后的独立收束讲：从"怎么设计快算法"转向"哪些问题根本不可能有快算法"。</span>
+> <span style="color:#7f8c8d;">本讲对应 CLRS 3/e 第 34 章 NP-Completeness（NP 完全性），书页 1048–1077：§34.1 Polynomial time（多项式时间，p1053）、§34.2 Polynomial-time verification（多项式时间验证，p1061）、§34.3 NP-completeness and reducibility（NP 完全性与归约，p1067，含 Lemma 34.6 / 34.7）。书页取自原书目录；本仓 01-教材 只译到书页 402，尚未收录本章译文。</span>
 
 🎥 *Demaine 开场如此定位本讲*："Today we're going to, in one lecture, cover an entire field, which is computational complexity... algorithms is mostly about showing how to solve problems well... And computational complexity is more about the lower bound side, proving that you can't solve a problem very well."（翻译：今天我们要用一节课覆盖一整个领域——computational complexity（计算复杂性）。算法课主要是展示如何把问题解决好；而计算复杂性更关心下界那一侧——证明你没法把某个问题解得很好。）
 
@@ -13,7 +14,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 <!-- page 1: 书页 1（PDF p.1）, Decision Problems / Decidability / Decidable Decision Problems -->
 
-## <span style="color:#2471a3;">**[section]**</span> <span id="sec-decision" style="color:#c0392b">Decision Problems（决策问题）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-decision" style="color:#c0392b">Decision Problems（决策问题）</span>
 
 - **Decision problem（决策问题）**：把每个 input（输入）指派为 YES（是，记 $1$）或 NO（否，记 $0$）的任务
 - 每个输入要么是 NO input（NO 输入），要么是 YES input（YES 输入）
@@ -51,7 +52,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span id="sec-decidability" style="color:#c0392b">Decidability（可判定性）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-decidability" style="color:#c0392b">Decidability（可判定性）</span>
 
 - 每个 program（程序）都是一段 finite（有限的）、定长的 bit（比特）串，即一个非负整数 $\in \mathbb{N}$
 - 每个 problem 是一个函数 $p : \mathbb{N} \to \{0, 1\}$，即一个 infinite（无穷的）bit 串
@@ -77,7 +78,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span id="sec-r-exp-p" style="color:#c0392b">Decidable Decision Problems（可判定的决策问题）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-r-exp-p" style="color:#c0392b">Decidable Decision Problems（可判定的决策问题）</span>
 
 - **R**：能在 finite time 内判定的问题（'R' 来自 recursive languages，递归语言）
 - **EXP**：能在 exponential time（指数时间）$2^{n^{O(1)}}$ 内判定的问题（**我们日常考虑的大多数问题都在这里**）
@@ -119,7 +120,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 <!-- page 2: 书页 2（PDF p.2）, Nondeterministic Polynomial Time (NP) -->
 
-## <span style="color:#2471a3;">**[section]**</span> <span id="sec-np" style="color:#c0392b">Nondeterministic Polynomial Time（NP，非确定性多项式时间）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-np" style="color:#c0392b">Nondeterministic Polynomial Time（NP，非确定性多项式时间）</span>
 
 - **P** 是满足如下条件的决策问题集合：存在 algorithm（算法）$A$，使得对每个 size（规模）为 $n$ 的 input（输入）$I$，$A$ 在 $I$ 上运行 $\mathrm{poly}(n)$ 时间并正确求解 $I$
 
@@ -173,7 +174,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 <!-- page 3: 书页 3（PDF p.3）, Reductions -->
 
-## <span style="color:#2471a3;">**[section]**</span> <span id="sec-reductions" style="color:#c0392b">Reductions（归约）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-reductions" style="color:#c0392b">Reductions（归约）</span>
 
 🎥 *Demaine 强调归约是全课反复使用的老朋友*："What does as hard as mean? This is our good friend reductions. We talk about reductions a lot in this class. Reductions are the easy way to use algorithms. You just take your problem, and you reduce it to a problem you already know how to solve."（翻译："至少一样难"是什么意思？就是我们这位老朋友 reductions（归约）。本课我们经常提到归约——归约是用算法的省力方式：把你的问题拿过来，归约成一个你已知怎么解的问题。）
 
@@ -224,7 +225,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 <!-- page 4: 书页 4（PDF p.4）, Examples of NP-complete Problems -->
 
-## <span style="color:#2471a3;">**[section]**</span> <span id="sec-examples" style="color:#c0392b">Examples of NP-complete Problems（NP 完全问题举例）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-examples" style="color:#c0392b">Examples of NP-complete Problems（NP 完全问题举例）</span>
 
 - **Subset Sum**（来自 L18）："weakly NP-complete（弱 NP 完全）"——正是这一点允许伪多项式时间算法存在，但除非 $P = NP$，否则不存在多项式算法
 - **3-Partition（3-划分）**：给定 $n=3m$ 个整数与界 $B$，满足 $B/4 < a_i < B/2$ 且 $\sum_i a_i = mB$，能否把它们分成 $m$ 个和恰为 $B$ 的三元组？（讲义原文只写“分成和相等的三元组”，省去了 $B/4<a_i<B/2$ 与 $\sum_i a_i=mB$ 两个条件——它们保证每组恰三个：四个必超过 $B$，两个必不足 $B$）（"strongly NP-complete（强 NP 完全）"：除非 $P = NP$，否则不存在伪多项式时间算法）
@@ -252,7 +253,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 >
 > ③ **图上**：Longest Simple Path、最大 clique（团）、3-coloring、TSP 都在清单里。它们与你在本课学过的多项式图算法形成**精确对照**：最短路径（多项式）vs Longest Simple Path（最长简单路径）是 NP-complete 的——差别只在"简单"二字——但"允许重复"并不会让问题变容易：在 DAG 中（无环，简单性自动满足）最长路径负权化后多项式可解；一般有环图里，允许重复的"最长 walk"遇到正环就无界、去掉正环又回到简单路径的难度。禁止重复的简单路径版本则要枚举顶点排列；2-coloring（多项式，BFS 二分图判定）vs 3-coloring（NP-complete）；"找最小生成树"（多项式）vs"找最大团"（NP-complete）。**同一个图，不同的问题难度天差地别**——难度不在图里，而在问题问的是什么。
 >
-> ④ **"视频游戏都是 NP-hard"**不是玩笑：2000 年代起研究者系统证明了 Tetris、Super Mario Bros.、Legend of Zelda、Pokémon 等游戏的判定版本是 NP-hard（解可以指数长，故未必落在 NP 内），其中 Donkey Kong Country 系列与若干 Zelda 作品、以及后续证明的 Super Mario Bros. 是 PSPACE-complete（多项式空间可解的问题类；$NP \subseteq PSPACE \subseteq EXP$，而 $PSPACE \subseteq EXP$ 是否严格同样未证，见 6.045）；Pokémon 目前只知 NP-hard。这些结果的证明方法，就是把 SAT 或 3-Partition 的实例"编码"成游戏关卡（用关卡中的敌人、机关模拟逻辑门与计数）。这条研究方向是 NP-hardness of games（游戏与谜题的复杂度分析），有严肃的学术论文（如 Giovanni Viglietta 的 "Gaming is a hard job, but someone has to do it!"，Theory of Computing Systems 2014；Tetris 的 NP-完全性见 Demaine 等 2002（arXiv）/2003（COCOON）/2004（期刊）的 "Tetris is Hard, Even to Approximate"）。**它对你的意义**：NP 完全性是一种"结构诊断"，一旦你把自己面对的问题识别为 NP-complete（或 NP-hard），就该立刻转换策略——找近似算法、参数化算法、伪多项式算法（若 weakly NP-complete）、启发式、或约束求解器（SAT solver，现代工业界处理这类问题的实际主力，见下注）。
+> ④ "视频游戏都是 **NP-hard**"不是玩笑：2000 年代起研究者系统证明了 Tetris、Super Mario Bros.、Legend of Zelda、Pokémon 等游戏的判定版本是 NP-hard（解可以指数长，故未必落在 NP 内），其中 Donkey Kong Country 系列与若干 Zelda 作品、以及后续证明的 Super Mario Bros. 是 PSPACE-complete（多项式空间可解的问题类；$NP \subseteq PSPACE \subseteq EXP$，而 $PSPACE \subseteq EXP$ 是否严格同样未证，见 6.045）；Pokémon 目前只知 NP-hard。这些结果的证明方法，就是把 SAT 或 3-Partition 的实例"编码"成游戏关卡（用关卡中的敌人、机关模拟逻辑门与计数）。这条研究方向是 NP-hardness of games（游戏与谜题的复杂度分析），有严肃的学术论文（如 Giovanni Viglietta 的 "Gaming is a hard job, but someone has to do it!"，Theory of Computing Systems 2014；Tetris 的 NP-完全性见 Demaine 等 2002（arXiv）/2003（COCOON）/2004（期刊）的 "Tetris is Hard, Even to Approximate"）。**它对你的意义**：NP 完全性是一种"结构诊断"，一旦你把自己面对的问题识别为 NP-complete（或 NP-hard），就该立刻转换策略——找近似算法、参数化算法、伪多项式算法（若 weakly NP-complete）、启发式、或约束求解器（SAT solver，现代工业界处理这类问题的实际主力，见下注）。
 >
 > ⑤ 清单最后一行"很多还更难"呼应[第 3 页](#sec-reductions) Chess 的 EXP-complete：NP-complete 之上还有更难的类（PSPACE、EXP、不可判定），游戏恰好横跨全部层级——Tetris 是 NP-complete（其"能否活过给定方块序列"判定版），Chess 是 EXP-complete（讲义第 3 页，且已证 $\in EXP \setminus P$），generalized Go（围棋）在 Japanese rules（日本规则）下是 EXPTIME-complete，一般规则只知 PSPACE-hard（Lichtenstein–Sipser 1980；EXPTIME 结果见 Robson 1983），而"给定规则能否让任意程序停下"（即做游戏 AI 的终极形态：判定对手程序是否停机）不可判定。**复杂度类不是一条线，而是一座越往上越陡的山。**
 
