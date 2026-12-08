@@ -138,6 +138,14 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 **图 2-1**：Certificate（证书）一列全部是多项式长度的 witness（一条路径、一个环、一个子集 $A'$、一串 moves（走法）），Verifier 一列做的事全部是「求和 + 与阈值比较」或「检查 $\subseteq$ / $\in$」，即 $O(n)$ 到 $O(n^2)$ 的死算，没有一行需要「聪明」。这张表就是 NP 定义 $\exists$ 短证书 $+$ 多项式验证的字面物证；也说明为什么「验证」不构成求解 —— 表格给了答案，验证器只需核对，它并不产生答案。*Every certificate is a polynomial-size witness and every verifier is plain sum-and-compare: the $\exists$ + poly-check definition written out row by row.*
 
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注，lucky guess 与 NP 里的那个「N」）:</span> 讲义只给了 verifier（验证器）这一种 NP 定义。Demaine 在视频 23:32–27:20 还讲了另一种入口——lucky guess（幸运猜测）的 non-deterministic（非确定性）模型。两者等价，但后者才是 NP 里那个「N」的来源，缺了它这个缩写就只能死记。
+>
+> lucky 不是随机、不是启发式、不是贪心，是**保证**。原话（25:01–25:14）："These guesses are guaranteed, which way you end up going, is guaranteed to lead you to a yes if there is one."（这些猜测是有保证的——无论走哪条路，只要有 YES 存在，就保证把你引到一个 YES。）形式化：nondeterministic Turing machine（非确定性图灵机）的转移是关系不是函数，$\delta \subseteq Q \times \Gamma \times Q \times \Gamma \times \{L, R\}$，同一个「状态 + 读到符号」允许有好几个下一步；把全部可能按时展开成一棵 computation tree（计算树），接受条件是 $x \in L$ 当且仅当树中**存在**一条从初始格局到 accepting state（接受态）的路径。YES 只要一条走通，NO 要所有路径都走不通——这个 $\exists$ 就是全部内容。non-deterministic time（非确定性时间）取**最短接受路径长度**而非整棵树的大小：做决定不花时间，走完那条路才花时间。
+>
+> 三个误读都要否掉。① **不是随机**：随机抽样没有任何保证，撞进死路照样失败，那是 $\mathrm{BPP}$ 那一族，属于另一个模型。② **不是朝终点方向的贪心**：一个 $8\times11$ 迷宫，起点 $(4,6)$、终点 $(1,1)$，存在一条 24 步通路，但每步只选曼哈顿距离更小的那个方向，走 2 步就卡死在 $(3,5)$——距离从 8 缩到 6，看着在靠近，仍然失败；局部信息推不出全局存在性。③ **不能直接猜整个答案**：Demaine 自己抛了这个 self-check（26:23–27:20）——不管输入直接猜 YES/NO 的算法，由于「只要存在到 YES 的路径就走那条」，在**任何**输入上都回答 YES，于是只解出了「所有答案都是 YES」这一个平凡问题（他原话：the bit vector 1,1,1,1,1,1,1）。所以 lucky 不产生信息，猜测必须伴随随后的验证。
+>
+> 两种定义同形：lucky 把「猜」放进机器的分支选择、把「验证」放进走完路径；verifier 把「猜」显式成 bit 串 $c$、把「验证」显式成算法 $V(I, c)$。判据一一对应——$\exists$ 路径当且仅当 $\exists c$ 使 $V(I, c)$ 输出 YES，路径长度 $\le p(n)$ 当且仅当 $|c| \le p(n)$。Demaine 21:54–22:05 明说："They are equivalent. So as long as you understand at least one of them, it's good."（它们等价，理解其中一种就够。）**为什么值得研究一台不存在的机器**：它把搜索的代价抹掉、只留验证的代价；确定性算法要同时付两笔，DP（动态规划）之所以慢是因为必须尝试所有选项并给每个花时间（23:38–23:43），lucky 只付一条路径。NP 问的就是「如果搜索免费，验证要多少」——这个「如果…那么…」的形式让它成为可比较的难度标尺，也是后面 reductions（归约）能立起来的前提。
+
 - **$P \subseteq NP$**：verifier（验证器）$V$ 可以忽略 certificate（证书）直接求解该实例
 - **$NP \subseteq EXP$**：把所有可能的 certificates（证书）都试一遍！至多 $2^{n^{O(1)}}$ 个，对每个都运行 verifier（验证器）$V$
 - **Open（未解）**：$P \stackrel{?}{=} NP$？$NP \stackrel{?}{=} EXP$？
