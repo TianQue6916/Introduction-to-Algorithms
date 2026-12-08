@@ -1,6 +1,6 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span style="color:#c0392b">Lecture 20: Course Review（课程总复习）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 20: Course Review（课程总复习）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon

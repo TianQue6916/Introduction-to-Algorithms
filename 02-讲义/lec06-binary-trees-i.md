@@ -1,6 +1,6 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span style="color:#c0392b">Lecture 6: Binary Trees I（二叉树第一讲）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 6: Binary Trees I（二叉树第一讲）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon

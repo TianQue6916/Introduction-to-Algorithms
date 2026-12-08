@@ -1,6 +1,6 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span style="color:#c0392b">Lecture 16: Dynamic Programming, Part 2 — LCS, LIS, Coins（动态规划第二讲：最长公共子序列、最长递增子序列、交替取硬币）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 16: Dynamic Programming, Part 2 — LCS, LIS, Coins（动态规划第二讲：最长公共子序列、最长递增子序列、交替取硬币）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon
@@ -9,7 +9,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Dynamic Programming Review（动态规划复习）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Dynamic Programming Review（动态规划复习）</span>
 
 本讲是 dynamic programming（动态规划）四讲中的**第二讲**。🎥 *Demaine 开场就点明*："We're now in step two out of four."（翻译：我们现在处于（四讲中的）第二讲。） *上一讲（Lecture 15）建立了 SRT BOT 框架，本讲通过三个例子探索三个新维度：多输入序列、子串型子问题、parent pointers（父指针）恢复方案，以及下一讲才完整展开的 subproblem constraint and expansion（子问题约束与扩展）。*
 
@@ -23,7 +23,7 @@ DP 的本质回顾：
 - “Recurse but re-use”（递归但复用）：Top down，记录并查表取 subproblem solutions（子问题解）。
 - “Careful brute force”（小心的暴力）：Bottom up，按顺序做每个 subproblem（子问题）。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Dynamic Programming Steps（SRT BOT 六步法）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Dynamic Programming Steps（SRT BOT 六步法）</span>
 
 **Step 1: Subproblem definition（子问题定义）**——子问题 $x \in X$：
 
@@ -78,7 +78,7 @@ x(i) = f\big(x(j), \dots\big) \quad \text{for one or more } j < i
 
 其中 $\text{work}(x)$ 衡量关联中的**非递归**工作量，递归调用视为 $O(1)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的是：$|X| O(W)$ 这个时间公式凭什么成立。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要回答的是：$|X| O(W)$ 这个时间公式凭什么成立。
 >
 > 它不是「子问题个数乘一下」的口诀，而是两条独立义务的合取。第一条是「每个子问题只算一次」：memoization（记忆化）把重复调用折叠成查表，第一次算完写进表，第二次直接读，代价 $O(1)$。没有这一条，总工作量等于递归树的节点数，而不是子问题数。第二条是「存在一个合法的求解次序」：把每个 subproblem（子问题）当顶点，若计算 B 需要调用 A，就画一条从 A 到 B 的有向边；这张 DAG（有向无环图）必须没有回路，否则不存在任何线性次序能让「A 先于 B」成立，记忆化会退化成互相等待。
 >
@@ -96,7 +96,7 @@ x(i) = f\big(x(j), \dots\big) \quad \text{for one or more } j < i
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Longest Common Subsequence（最长公共子序列，LCS）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Longest Common Subsequence（最长公共子序列，LCS）</span>
 
 **问题：** 给定两个字符串 $A$ 和 $B$，找出 $A$ 的一个 longest subsequence（最长子序列）——它不必连续——使其同时是 $B$ 的 subsequence。
 
@@ -107,7 +107,7 @@ x(i) = f\big(x(j), \dots\big) \quad \text{for one or more } j < i
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - 给定两个 strings（字符串）$A$ 与 $B$，找出 $A$ 的一个 longest（最长、不要求 contiguous）subsequence，使它也是 $B$ 的 subsequence。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要把一个看起来只是措辞的区分，落到复杂度预算上：subsequence（子序列）与 substring（连续子串）不是两种说法，而是两个规模不同的状态空间。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要把一个看起来只是措辞的区分，落到复杂度预算上：subsequence（子序列）与 substring（连续子串）不是两种说法，而是两个规模不同的状态空间。
 >
 > 先说为什么。subsequence 允许跳过字符，所以「我扫到哪了」这一个下标就足以描述剩余任务：$A[i:]$ 之后的所有选择都只取决于 $i$。substring 不允许跳过，一段连续区间必须用两个下标才能描述。前者状态数是 $O(n)$，后者是 $O(n^2)$。用数字说：长度为 1000 的串，非空连续子串有 1000×1001/2 = 500,500 个，而后缀只有 1001 个，比值恰好是 500。这不是「大概多一个量级」，是确定了 n/2 倍，n 越长差得越开。
 >
@@ -123,12 +123,12 @@ x(i) = f\big(x(j), \dots\big) \quad \text{for one or more } j < i
 >
 > 收束成一句选型口诀：先问「我的动作能不能跳过元素」。能跳过，一个下标 $O(n)$ 就够；不能跳过，就必须上两个下标的 $O(n^2)$。这个判断在做 Step 1 之前就要完成，因为它决定了整张表的形状。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">1. Subproblems（子问题）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">1. Subproblems（子问题）</span>
 
 - $x(i, j)$ = 后缀 $A[i:]$ 与 $B[j:]$ 的最长公共子序列长度
 - 参数范围：$0 \le i \le |A|$，$0 \le j \le |B|$
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这个技巧只有一句话：两个输入的子问题空间要做 Cartesian product（笛卡尔积），而乘积不是求和。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这个技巧只有一句话：两个输入的子问题空间要做 Cartesian product（笛卡尔积），而乘积不是求和。
 >
 > 为什么必须是乘积，而不是「挑一个输入去做子问题」？因为两个输入在递推里地位对称，它们的进度必须被同时记住。假设只记 $i$ 而忘了 $j$：那么所有「$A$ 剩下的部分相同、$B$ 剩下的部分不同」的情形会被压成同一个状态。这些情形的最优值不同——$B$ 的剩余越长，可匹配的机会越多——一旦压成一个数，递推就再也分不清谁是谁，算出来的值必然错。信息丢一次就永久丢了。
 >
@@ -144,7 +144,7 @@ x(i) = f\big(x(j), \dots\big) \quad \text{for one or more } j < i
 >
 > 所以对多输入问题，乘积不是「能用的一种方案」，而是唯一不丢信息的方案。推论也很直接：每多一个输入就多一维坐标，代价从平方涨到三次方，这也是下一讲子问题数暴涨到 $O(n^3)$ 的算术来源。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">2. Relate（关联）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">2. Relate（关联）</span>
 
 两种情形：**首字符匹配**或**不匹配**。
 
@@ -170,7 +170,7 @@ x(i+1, j+1) + 1 & \text{if } A[i] = B[j] \\[4pt]
 
 （矩形网格依赖图：所有子问题构成一个 $(|A|+1) \times (|B|+1)$ 的网格，每个格子只向右下或向下/向右连边。）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 讲义里匹配情形后面那两句括号，不是随手写的旁注，而是一个可复用证明模板的完整演练：exchange argument（交换论证）。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 讲义里匹配情形后面那两句括号，不是随手写的旁注，而是一个可复用证明模板的完整演练：exchange argument（交换论证）。
 >
 > 模板只有三步。第一步，取任意一个最优解，假设它不满足你想证明的性质 $P$。第二步，找出它与「满足 $P$ 的样子」在何处不同，做一次局部替换，得到新解。第三步，证明新解不比原解差，且满足 $P$——于是「存在一个满足 $P$ 的最优解」成立。注意结论的形式：不是「所有最优解都满足 $P$」，而是「至少有一个满足」，这已经足够支撑递推，因为递推只需要存在一条路。
 >
@@ -186,7 +186,7 @@ x(i+1, j+1) + 1 & \text{if } A[i] = B[j] \\[4pt]
 >
 > 记住这个信号：写递推时凡是想说「不妨假设……」，那句话背后都欠一个交换论证。补上它，递推才从猜测变成定理。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">3. Topological order（拓扑序）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">3. Topological order（拓扑序）</span>
 
 - 子问题 $x(i, j)$ 只依赖 $i$ 或 $j$ 严格更大的子问题
 - 最简表述顺序：**decreasing $i + j$（按 $i+j$ 递减）**
@@ -197,14 +197,14 @@ x(i+1, j+1) + 1 & \text{if } A[i] = B[j] \\[4pt]
 - 最容易表述的 order：按 $i + j$ 递减。
 - 对 bottom-up code 好用的 order：先按 $i$ 递减，再按 $j$ 递减。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">4. Base cases（基例）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">4. Base cases（基例）</span>
 
 - $x(i, |B|) = x(|A|, j) = 0$——其中一条字符串为空
 
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - $x(i, |B|) = x(|A|, j) = 0$（其中一个 string 为空）。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">5. Original problem（原问题）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">5. Original problem（原问题）</span>
 
 - $A$ 与 $B$ 的最长公共子序列长度 = $x(0, 0)$
 - 存储 parent pointers（父指针）以重建 subsequence：
@@ -213,7 +213,7 @@ x(i+1, j+1) + 1 & \text{if } A[i] = B[j] \\[4pt]
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - 若 parent pointer 让两个 index 都递增，就把该 character 加入 LCS。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">6. Time（时间分析）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">6. Time（时间分析）</span>
 
 - 子问题数：$(|A| + 1) \cdot (|B| + 1)$
 - 每个子问题工作量：$O(1)$
@@ -222,7 +222,7 @@ x(i+1, j+1) + 1 & \text{if } A[i] = B[j] \\[4pt]
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - 每个 subproblem（子问题）的 work：$O(1)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 从枚举方案到枚举状态，这一步是把复杂度从指数级压到多项式级，而它的机制值得单独拆开：解空间没有被缩小，被缩小的是「我要记住多少东西」。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 从枚举方案到枚举状态，这一步是把复杂度从指数级压到多项式级，而它的机制值得单独拆开：解空间没有被缩小，被缩小的是「我要记住多少东西」。
 >
 > 先看朴素法到底在枚举什么。$A$ 的所有子序列有 2 的 $|A|$ 次方个，逐个检查它是不是 $B$ 的子序列要扫一遍 $B$。所以朴素时间是 $O(2^{|A|} |B|)$。这里枚举的对象是「方案」本身，而方案之间大量重叠：同一个前缀出现在天文数字个方案里，每出现一次就被重新检查一遍。
 >
@@ -257,7 +257,7 @@ def lcs(A, B):
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Longest Increasing Subsequence（最长递增子序列，LIS）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Longest Increasing Subsequence（最长递增子序列，LIS）</span>
 
 **问题：** 给定一个字符串 $A$，找出 $A$ 的一个最长 subsequence（子序列），使其（按字典序）**严格递增**。
 
@@ -283,7 +283,7 @@ def lcs(A, B):
   - 但接下来如何在 $A[i + 1:]$ 上 recurse，并保证 subsequence 递增？
   - 修法：给 subproblems（子问题）加 constraint（约束），提供足够结构来保证 increasing 性质。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这个失败不是教学事故，它是一次可复现的诊断：递推写不出来的真正原因，是归纳假设携带的信息不够。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这个失败不是教学事故，它是一次可复现的诊断：递推写不出来的真正原因，是归纳假设携带的信息不够。
 >
 > 把失败摊开看。子问题定义为「后缀 $A[i:]$ 的最长递增子序列长度」，自然的递推是：$A[i]$ 要么不进最优解（那就等于 $x(i+1)$），要么进（那就是 1 加上后面某个解）。写成 $x(i) = $ max 取两者，第二项恒大于等于第一项，于是递推退化成 $x(i) = 1 + x(i+1)$，一路解开得 $x(0) = n$。拿 carbohydrate（12 个字符）试，它给出 12，而真实答案是 5（例如 abort 这五个字母按字母序递增）。错了 7，而且程序不会报错——递推本身自洽，自洽的错最危险。
 >
@@ -301,7 +301,7 @@ def lcs(A, B):
 >
 > 所以看到「递推写出来很怪、某个分支永远赢」这种症状，别改常数、别调下标，回去看 Step 1：多半是子问题携带的信息不够，需要把某个约束写进定义里。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">1. Subproblems（子问题）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">1. Subproblems（子问题）</span>
 
 - $x(i)$ = 后缀 $A[i:]$ 的 **包含 $A[i]$ 的** 最长递增子序列长度
 - 参数范围：$0 \le i \le |A|$
@@ -309,7 +309,7 @@ def lcs(A, B):
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - $x(i)$ = 包含 $A[i]$ 的、suffix $A[i:]$ 的最长 increasing subsequence 的长度。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">2. Relate（关联）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">2. Relate（关联）</span>
 
 - 已知 $A[i]$ 在 LIS 中（它就是第一个元素）
 - 下一个问题：**LIS 的第二个元素是谁？**
@@ -325,7 +325,7 @@ def lcs(A, B):
 x(i) = \max\big\{\,1 + x(j) \mid i < j < |A|,\ A[j] > A[i]\,\big\} \cup \{1\}
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条递推背后是一个可以命名的动作：把「我不知道的量」就地升格成一个枚举维度。DP 的「精细暴力」四个字，落到的就是这个动作上。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条递推背后是一个可以命名的动作：把「我不知道的量」就地升格成一个枚举维度。DP 的「精细暴力」四个字，落到的就是这个动作上。
 >
 > 拆成三步看。第一步，识别未知：在「$A[i]$ 已经是首元素」之后，我不知道递增子序列的第二个元素是哪一个下标。第二步，枚举候选：它能取的全部位置就是 $i$ 之后的每一个 $j$，共 $O(n)$ 个。第三步，用局部约束筛掉非法候选：只有 $A[j]$ 大于 $A[i]$ 的那些才合法，其余的筛掉，剩下的取最大值。三步合起来就是那条递推：在合法 $j$ 上取 1 加 $x(j)$ 的最大值。注意第二步不设前提——不先猜「大概取哪个」，而是老老实实全试，这就是「暴力」二字的来源；第三步才用上题目的结构。
 >
@@ -341,21 +341,21 @@ x(i) = \max\big\{\,1 + x(j) \mid i < j < |A|,\ A[j] > A[i]\,\big\} \cup \{1\}
 >
 > 所以这条注的迁移价值在于那句口号：遇到「某个未知量挡住了递推」，第一反应不是加假设，而是把它变成一维枚举。只要候选数是多项式的，代价就还在多项式里。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">3. Topological order（拓扑序）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">3. Topological order（拓扑序）</span>
 
 - Decreasing $i$（$i$ 递减）
 
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - 按 $i$ 递减。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">4. Base cases（基例）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">4. Base cases（基例）</span>
 
 - **不需要单独基例**，因为递推中考虑了「$A[i]$ 是最后一个元素」的可能性（$\cup \{1\}$）
 
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - 不需要 base case（基例），因为我们已经考虑了「$A[i]$ 是最后一个」这种可能。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">5. Original problem（原问题）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">5. Original problem（原问题）</span>
 
 - 整个 LIS 的第一个元素是谁？**Guess（猜）！**
 - $A$ 的 LIS 长度 = $\max\{x(i) \mid 0 \le i < |A|\}$
@@ -364,7 +364,7 @@ x(i) = \max\big\{\,1 + x(j) \mid i < j < |A|,\ A[j] > A[i]\,\big\} \cup \{1\}
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - LIS 的第一个 element 是什么？猜！
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注讲的是加约束之后必须偿付的那笔账：子问题为递推而变形，原问题就得负责把它拼回来。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注讲的是加约束之后必须偿付的那笔账：子问题为递推而变形，原问题就得负责把它拼回来。
 >
 > 先把两层的职责分开。子问题 $x(i)$ 的定义带了约束「必须以 $A[i]$ 开头」，它只回答 $n$ 个具体问题：从第 $i$ 个字符开头的递增子序列能有多长。而原问题问的是「整个串的最长递增子序列有多长」，起点根本不受限制。两者的差额就是一次对起点的枚举：既然只有 $n$ 种可能的起点，就全部试一遍取最大。这一步在结构上和第 7 条注里枚举「第二个元素是谁」完全同构，只是被枚举的量换成了起点。
 >
@@ -382,7 +382,7 @@ x(i) = \max\big\{\,1 + x(j) \mid i < j < |A|,\ A[j] > A[i]\,\big\} \cup \{1\}
 >
 > 一句话记住这条设计心法：递推需要约束，原问题负责解绑。你在 Step 1 加进去的每一个约束，都要在 Step 5 找到对应的那一次聚合，找得到就成立，找不到就是漏了一层。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">6. Time（时间分析）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">6. Time（时间分析）</span>
 
 - 子问题数：$|A|$
 
@@ -397,7 +397,7 @@ x(i) = \max\big\{\,1 + x(j) \mid i < j < |A|,\ A[j] > A[i]\,\big\} \cup \{1\}
 - 每个 subproblem（子问题）的 work：$O(|A|)$。
 - 运行时间 $O(|A|^2)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这个练习问的不是「换一种更省事的写法」，而是「这条递推的转移在做什么运算」。看清它是「带筛选条件的最大值查询」之后，加速就成了数据结构问题。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这个练习问的不是「换一种更省事的写法」，而是「这条递推的转移在做什么运算」。看清它是「带筛选条件的最大值查询」之后，加速就成了数据结构问题。
 >
 > 先把转移写成查询的形式。$x(i)$ 要的是：在所有满足 $j$ 大于 $i$ 且 $A[j]$ 大于 $A[i]$ 的 $j$ 里，找 $x(j)$ 的最大值。扫一遍是 $O(n)$。但注意扫描时反复做的事情只有两件：把一个新算好的 $(A[i], x(i))$ 塞进集合，以及从集合里取出「键大于某个阈值的那部分里的最大值」。前者是插入，后者是受限的最大值查询——都是平衡二叉搜索树的常规操作。
 >
@@ -428,7 +428,7 @@ def lis(A):
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Alternating Coin Game（交替取硬币游戏）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Alternating Coin Game（交替取硬币游戏）</span>
 
 **问题：** 给定 $n$ 枚硬币的序列，价值为 $v_0, v_1, \dots, v_{n-1}$。
 
@@ -442,7 +442,7 @@ def lis(A):
 - 我先手；我的目标是让我取走的硬币总价值最大。
 - 第一个 solution 利用这是 zero-sum game（零和博弈）：我拿走所有你没拿的。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要拆两件事：贪心为什么会输，以及「剩余物是什么形状」如何反过来决定子问题用哪种下标。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要拆两件事：贪心为什么会输，以及「剩余物是什么形状」如何反过来决定子问题用哪种下标。
 >
 > 先说贪心输在哪，不要用「局部最优不等于全局最优」这句话敷衍过去。那句话对任何反例都成立，等于没说。真正的原因是对手存在：我的动作不只是拿走一枚硬币，它还改变了你下一步能拿什么。贪心把对手当成不动的环境，于是它评估每一枚硬币时用的是「这枚值多少」，而正确的评估是「这枚值多少，加上拿完之后对手被迫让给我多少」。前者是一阶量，后者才是这盘棋的真实收益。
 >
@@ -458,7 +458,7 @@ def lis(A):
 >
 > 回到主线：硬币游戏的第一版解法还没用上任何博弈论，只用了一个区间下标和一条零和等式。下一注就把那条等式拆开看。
 
-### <span style="color:#2471a3;">**[solution-1]**</span> <span style="color:#c0392b">第一种解法：利用 zero-sum（零和）性质</span>
+### <span style="color:#2471a3;font-weight:bold;">[solution-1]</span> <span style="color:#c0392b">第一种解法：利用 zero-sum（零和）性质</span>
 
 先注意到这是一个 **zero-sum game（零和游戏）**：所有硬币最终被取完，我拿到的 = 总价值 − 你拿到的。
 
@@ -519,7 +519,7 @@ x(i, j) = \max\left\{\,v_i + \sum_{k=i+1}^{j} v_k - x(i+1, j),\ \ v_j + \sum_{k=
 - 每个 subproblem（子问题）的 work：$\Theta(n)$（用于计算 sums）。
 - 第二个 solution 使用 subproblem expansion（子问题扩张）：为「下一步轮到谁」增加 subproblems（子问题）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注有两个可拆的部件：一条把两个玩家压成一个函数的零和等式，以及一种把「反复重算的聚合量」提前算好的预处理动作。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注有两个可拆的部件：一条把两个玩家压成一个函数的零和等式，以及一种把「反复重算的聚合量」提前算好的预处理动作。
 >
 > 先说等式。这是一场 zero-sum（零和）博弈：所有硬币最后一定被取完，所以我的所得与你所得相加恰好等于区间总价值，我的所得等于总价值减你的所得。于是「你」这个角色不需要单独建一层子问题，它只需要在我的递推里以「减去你能拿多少」的形式出现。若我先取左端的 $v_i$，剩下的区间是 $[i+1, j]$ 且轮到你，而 $x(i+1, j)$ 的定义正是「这个区间上先手能拿多少」——你此刻就是先手，所以你能拿 $x(i+1, j)$。于是我这一支的所得是 $v_i$ 加上「区间剩余总价值减去你能拿的部分」。
 >
@@ -535,7 +535,7 @@ x(i, j) = \max\left\{\,v_i + \sum_{k=i+1}^{j} v_k - x(i+1, j),\ \ v_j + \sum_{k=
 >
 > 收束：零和等式负责让「两个玩家」塌缩成一个函数，聚合量预处理负责把每步的 $O(n)$ 抹平。两件都不改子问题定义，却一起把立方降到平方——这也是 DP 优化里最常走的两条路：改视角，或改数据结构。
 
-### <span style="color:#2471a3;">**[solution-2]**</span> <span style="color:#c0392b">第二种解法：subproblem expansion（子问题扩展）</span>
+### <span style="color:#2471a3;font-weight:bold;">[solution-2]</span> <span style="color:#c0392b">第二种解法：subproblem expansion（子问题扩展）</span>
 
 第二种解法使用 **subproblem expansion（子问题扩展）**：为「你行动时」的情形增加子问题。
 
@@ -596,7 +596,7 @@ x(i, j, \text{you}) &= \min\{\,x(i+1, j, \text{me}),\ \ x(i, j-1, \text{me})\,\}
 <!-- 并自 LNotes_16（v1 紧凑版） -->
 - 每个 subproblem（子问题）的 work：$\Theta(1)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一注要把「子问题扩展」的收支算清：多一个坐标，换掉一层循环；同时把「我取最大、你取最小」这条交替结构钉成模板。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一注要把「子问题扩展」的收支算清：多一个坐标，换掉一层循环；同时把「我取最大、你取最小」这条交替结构钉成模板。
 >
 > 先看两版解法的关系。解法一用一次减法把「轮到谁」吸收掉了：既然你的所得等于总价值减我的所得，那就不必知道谁在走，只要减一次就翻转了视角。这很省，但它依赖零和这个前提。解法二不依赖任何等式，直接把「轮到谁」写成一个坐标 $p$，取值只有两个：me 与 you。子问题因此从「区间 $[i,j]$ 上先手能拿多少」变成「区间 $[i,j]$、且轮到 $p$ 时我能拿多少」。
 >
@@ -616,7 +616,7 @@ x(i, j, \text{you}) &= \min\{\,x(i+1, j, \text{me}),\ \ x(i, j-1, \text{me})\,\}
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Subproblem Constraints and Expansion（子问题约束与扩展）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Subproblem Constraints and Expansion（子问题约束与扩展）</span>
 
 - 本讲已经看到了**两个**「约束或扩展子问题」的例子：
   - **LIS**：给子问题加约束——「LIS 必须以 $A[i]$ 开头」
@@ -633,7 +633,7 @@ x(i, j, \text{you}) &= \min\{\,x(i+1, j, \text{me}),\ \ x(i, j-1, \text{me})\,\}
 - 通常这是 subproblems（子问题）数量与 relation 的分支 / 复杂度之间的 trade-off（权衡）。
 - 下次课还有更多例子。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 本讲三个例子不是三个技巧，而是同一个动作在三种压力下的三个投影：都在改 Step 1，都在回答同一个问题——子问题还缺什么信息。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 本讲三个例子不是三个技巧，而是同一个动作在三种压力下的三个投影：都在改 Step 1，都在回答同一个问题——子问题还缺什么信息。
 >
 > LCS（最长公共子序列）缺的是「两个输入各自的进度」。两条序列谁都没扫完，任何一条剩余部分的长度都会改变最优值，所以两边的进度都得记，于是子问题空间是两套进度的乘积。这一步没有选择余地：少记一个，就把不同剩余压成同一状态。
 > LIS（最长递增子序列）缺的是「起点」。递增是个关系性质，只在「从前一个元素接着往后」的时候才有意义；只知道后缀的长度，不知道它开头是谁，就无法判断新元素能不能接上去。所以子问题要带一条约束：必须从 $A[i]$ 起。约束让递推写得出来，代价是子问题不再等于答案，原问题要用一次 max 把起点枚举回来。

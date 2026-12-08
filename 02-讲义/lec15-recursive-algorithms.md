@@ -1,13 +1,13 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span style="color:#c0392b">Lecture 15: Dynamic Programming, Part 1 — SRT BOT, Fibonacci, DAGs, Bowling（动态规划第一讲）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 15: Dynamic Programming, Part 1 — SRT BOT, Fibonacci, DAGs, Bowling（动态规划第一讲）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">引言：从"会用算法"到"设计算法"</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">引言：从"会用算法"到"设计算法"</span>
 
 讲师点明课程转折：前半学期是 **existing algorithms（已有算法）**——排序、graph algorithms（图算法）、data structures（数据结构），你学会用它们解题；从今天开始进入 **algorithmic design（算法设计）**——面对一个从未见过的问题，从零构思 polynomial time algorithm（多项式时间算法）。
 
@@ -47,7 +47,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 5 类对 5 形，是**双射**：判据是图的形状，与时间复杂度无关，也与是否真的写成递归无关。
 
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的设计问题是：为什么“从零设计一个 polynomial time algorithm（多项式时间算法）”是一种能被单独训练的能力，而不是“多刷题就会”的副产品。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要回答的设计问题是：为什么“从零设计一个 polynomial time algorithm（多项式时间算法）”是一种能被单独训练的能力，而不是“多刷题就会”的副产品。
 >
 > 前半学期的 existing algorithms（已有算法）本质是查表：拿到问题先归约到自己认识的结构——排序、图搜索、数据结构——再调用现成解法，可靠性只依赖归约的正确性。设计阶段没有表可查，你必须同时交出三样东西：完整的解空间描述、能在多项式时间内走完它的过程、以及“没有漏掉最优解”的论证。缺任何一样，算法要么错要么慢。
 >
@@ -65,13 +65,13 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">SRT BOT 框架——递归算法设计的六步法</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">SRT BOT 框架——递归算法设计的六步法</span>
 
 SRT BOT（读作 **SortBot**）是本讲的核心框架。🎥 *Ku 调侃说这是他们苦思冥想编出的 acronym（缩写词），便于记忆完整的递归算法设计规范。* 按顺序执行以下六步，就能完整定义任何递归算法：
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Step 1: Subproblems（子问题定义）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Step 1: Subproblems（子问题定义）</span>
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的是：为什么“子问题的选取”被公认为递归设计里最难也最有创造性的一步，好的子问题究竟在满足什么约束。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要回答的是：为什么“子问题的选取”被公认为递归设计里最难也最有创造性的一步，好的子问题究竟在满足什么约束。
 >
 > 把选择翻译成四个可检验的条件，机制就清楚了。第一，完备性：解空间必须被覆盖，任何合法解都要能沿递推被构造出来。第二，紧致性：状态数 |X| 必须是输入规模的多项式，否则表都存不下。第三，信息充分：子问题携带的信息要刚好够决定后续决策——少一个字段，Relation 就写不出来。第四，无环性：依赖边必须能拓扑排序。前三条互相拉扯，这才是它难的原因：太细，状态爆炸；太粗，信息丢失。好的子问题集合是“信息量的最紧上界”。
 >
@@ -90,7 +90,7 @@ SRT BOT（读作 **SortBot**）是本讲的核心框架。🎥 *Ku 调侃说这�
 <!-- 并自 LNotes_15（v1 紧凑版） -->
 - 常常记录 partial state（部分状态）：通过递增某些 auxiliary variables（辅助变量）来增加 subproblems（子问题）。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Step 2: Relate（递推关系）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Step 2: Relate（递推关系）</span>
 
 ```math
 x(i) = f\big(x(j), \dots\big) \text{ for one or more } j < i
@@ -98,19 +98,19 @@ x(i) = f\big(x(j), \dots\big) \text{ for one or more } j < i
 
 将较大子问题通过较小子问题表达。🎥 *一个实用的设计原则：对于 suffix-based 子问题，考虑**第一个元素**能做什么；对于 prefix-based 子问题，考虑**最后一个元素**能做什么。*
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Step 3: Topological order（拓扑序）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Step 3: Topological order（拓扑序）</span>
 
 Subproblem dependencies（子问题依赖）必须构成 DAG。如果有 cycle（循环），递归调用永不终止。🎥 *Ku 说*："Often it's just a for loop. Just do it in this order."
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Step 4: Base cases（基例）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Step 4: Base cases（基例）</span>
 
 递推关系的 termination condition（终止条件）。任何递归结构都必须有 base cases（基例）。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Step 5: Original problem（原问题）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Step 5: Original problem（原问题）</span>
 
 说明如何从子问题解组装出原问题解。可能需要 parent pointers（父指针）恢复 actual solution（实际方案）而非仅 objective function（目标函数）值。
 
-### <span style="color:#2471a3;">**[step]**</span> <span style="color:#c0392b">Step 6: Time analysis（时间复杂度分析）</span>
+### <span style="color:#2471a3;font-weight:bold;">[step]</span> <span style="color:#c0392b">Step 6: Time analysis（时间复杂度分析）</span>
 
 ```math
 \sum_{x \in X} \text{work}(x)
@@ -120,7 +120,7 @@ Subproblem dependencies（子问题依赖）必须构成 DAG。如果有 cycle�
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">案例一：归并排序的 SRT BOT 表达</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">案例一：归并排序的 SRT BOT 表达</span>
 
 🎥 *将熟悉的 Merge Sort（归并排序）套入 SRT BOT 框架作为第一个示范。*
 
@@ -135,9 +135,9 @@ Subproblem dependencies（子问题依赖）必须构成 DAG。如果有 cycle�
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">案例二：斐波那契数列——Memoization（记忆化） 的威力</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">案例二：斐波那契数列——Memoization（记忆化） 的威力</span>
 
-### <span style="color:#2471a3;">**[example]**</span> <span style="color:#c0392b">朴素递归：指数级灾难</span>
+### <span style="color:#2471a3;font-weight:bold;">[example]</span> <span style="color:#c0392b">朴素递归：指数级灾难</span>
 
 Fibonacci 数列由递推 $F_n = F_{n-1} + F_{n-2}$ 定义，🎥 *Demaine 说*："This is a recurrence, so it seems very natural to write it as a recursive algorithm."
 
@@ -157,13 +157,13 @@ def fib(n):
 
 $T(n)$ 的递推式与 Fibonacci 本身相同，$T(n) = \Theta(\phi^n)$，其中 $\phi = (1+\sqrt{5})/2 \approx 1.618$——**指数级**。🎥 *Demaine 戏谑地说*："That's bad. Exponential growth is bad."
 
-### <span style="color:#2471a3;">**[insight]**</span> <span style="color:#c0392b">问题根源：子问题重复计算</span>
+### <span style="color:#2471a3;font-weight:bold;">[insight]</span> <span style="color:#c0392b">问题根源：子问题重复计算</span>
 
 🎥 *Demaine 生动地描述道*："So to compute $F(n-1)$, I need $F(n-3)$. And also to compute $F(n-2)$, I need $F(n-3)$. So why are we computing it twice? Let's just do it once."
 
 递归展开后，$F(k)$ 被重复计算了 $F(n-k)$ 次——本质上是在把 DAG 展开成 tree 来遍历。
 
-### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Memoization（记忆化）——DP 的核心思想</span>
+### <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Memoization（记忆化）——DP 的核心思想</span>
 
 🎥 *Demaine 强调*："It's not a big idea. It **IS** the big idea of dynamic programming. ... Instead of memorization, it's **memoization**, because we're going to write things down in a memo pad."
 
@@ -180,7 +180,7 @@ def fib(n):
     return F(n)
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注解释 memoization（记忆化）为什么把指数搬成线性，以及“只有左链真递归”这个图像为什么是准确的。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注解释 memoization（记忆化）为什么把指数搬成线性，以及“只有左链真递归”这个图像为什么是准确的。
 >
 > 先看递归树。fib(n) 的调用树每层分两支，第 k 层约有 F(k) 个节点，总数是指数级。但真实依赖是 DAG（有向无环图）：F(i) 只需要 F(i-1) 和 F(i-2)，同一个 F(i) 会被不同路径反复请求。memo 把一个 dictionary（字典）挂上去，第二次请求同一状态时不再展开子树，直接返回记录值。于是代价从“树的节点数”变成“DAG 的节点数 × 每节点工作量”。
 >
@@ -207,11 +207,11 @@ def fib(n):
     return F[n]
 ```
 
-> <span style="color:#7f8c8d;">**subtlety（微妙之处）：** Fibonacci 数增长到 $\Theta(n)$ bits，可能超过 word size $w$。每次加法需 $O(\lceil n/w\rceil)$ 时间，总代价为 $O(n \lceil n/w\rceil) = O(n + n^2 / w)$。</span>
+> <span style="color:#7f8c8d;font-weight:bold;">subtlety（微妙之处）：</span> Fibonacci 数增长到 $\Theta(n)$ bits，可能超过 word size $w$。每次加法需 $O(\lceil n/w\rceil)$ 时间，总代价为 $O(n \lceil n/w\rceil) = O(n + n^2 / w)$。
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">动态规划的本质</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">动态规划的本质</span>
 
 "Dynamic Programming" 这个名字是 Richard Bellman 为了申请政府资助而故意起的"酷炫"名字——他需要掩盖自己在做数学的事实。"Programming" 指制定计划（如 linear programming），"Dynamic" 指更新。
 
@@ -230,11 +230,11 @@ Demaine 对 DP 的经典描述：**"Careful brute force"（精巧的暴力）**�
 - “Recurse but re-use”（递归但复用）：top down，记录并查表取 subproblem（子问题） solutions。
 - 常用于 counting（计数）/ optimization（优化）问题：这类问题的 recurrences 几乎自动就是正确的。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）——第一性原理洞察：** DP 为什么是"精巧的暴力"? 传统 brute force（暴力搜索）尝试所有可能性，每层 $\times$ 分支，指数爆炸。DP 也是尝试所有可能性，但关键差异在于它事先定义了一个**多项式大小的子问题空间**，并保证**每一步的局部决策只依赖于这些子问题的解**。指数级的搜索路径被压缩到多项式时间——因为"精心地"选择了子问题来捕获所有必要信息。这不是魔法，而是选择了正确的 abstraction level（抽象层级）。</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）——第一性原理洞察：</span> DP 为什么是"精巧的暴力"? 传统 brute force（暴力搜索）尝试所有可能性，每层 $\times$ 分支，指数爆炸。DP 也是尝试所有可能性，但关键差异在于它事先定义了一个**多项式大小的子问题空间**，并保证**每一步的局部决策只依赖于这些子问题的解**。指数级的搜索路径被压缩到多项式时间——因为"精心地"选择了子问题来捕获所有必要信息。这不是魔法，而是选择了正确的 abstraction level（抽象层级）。
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">子问题设计工具箱：序列输入的三种模式</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">子问题设计工具箱：序列输入的三种模式</span>
 
 🎥 *Ku 提供了针对 sequence（序列）输入的子问题设计模板：*
 
@@ -244,13 +244,13 @@ Demaine 对 DP 的经典描述：**"Careful brute force"（精巧的暴力）**�
 | **Suffixes（后缀）** | $x[i:n]$ for all $i$ | $\Theta(n)$ | 考虑**第一个元素** |
 | **Substrings（子串）** | $x[i:j]$ for all $i \le j$ | $\Theta(n^2)$ | 考虑**中间某个元素** |
 
-> <span style="color:#c0392b;">**🚨 禁止：** Subsequences（子序列）有 $2^n$ 种，永远不要用它作为子问题空间。</span>
+> <span style="color:#c0392b;font-weight:bold;">🚨 禁止：</span> Subsequences（子序列）有 $2^n$ 种，永远不要用它作为子问题空间。
 
 Prefixes 和 suffixes 通常够用且是线性数量，比二次型的 substrings 更优。本节保龄球问题用 suffixes 即可解决。
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">案例三：DAG 最短路径——作为 DP 的图算法</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">案例三：DAG 最短路径——作为 DP 的图算法</span>
 
 将 DAG SSSP（单源最短路径）重新解释为 DP：
 
@@ -270,9 +270,9 @@ Prefixes 和 suffixes 通常够用且是线性数量，比二次型的 substring
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">案例四：保龄球问题——完整 DP 设计</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">案例四：保龄球问题——完整 DP 设计</span>
 
-### <span style="color:#2471a3;">**[problem]**</span> <span style="color:#c0392b">问题描述</span>
+### <span style="color:#2471a3;font-weight:bold;">[problem]</span> <span style="color:#c0392b">问题描述</span>
 
 🎥 *Demaine 介绍：* "Bowling is popular in Boston... Today we're going to play an even more unusual bowling game, one that I made up based on a puzzle Henry Dudeney made up in 1908."
 
@@ -291,7 +291,7 @@ Prefixes 和 suffixes 通常够用且是线性数量，比二次型的 substring
 
 > 例中 $9 \times 9 = 81$ 很诱人，$-5 \times -5 = 25$ 也值得。相邻负数相乘反而赚分。
 
-### <span style="color:#2471a3;">**[solution]**</span> <span style="color:#c0392b">SRT BOT 设计</span>
+### <span style="color:#2471a3;font-weight:bold;">[solution]</span> <span style="color:#c0392b">SRT BOT 设计</span>
 
 <!-- 并自 LNotes_15（v1 紧凑版） -->
 - 先从一个更熟悉的 divide-and-conquer algorithm 入手：
@@ -351,9 +351,9 @@ graph LR
 **图 15-6-1**：每个 $B_i$ 只有两条出边——上行"跳过或单瓶"权重 $\max\{v_i, 0\}$ 连到 $B_{i+1}$，下行"连击"权重 $v_i \cdot v_{i+1}$ 连到 $B_{i+2}$。可被反驳的主张：$B_0 \to B_n$ 的一条路径与一种打球策略**一一对应**，路径权重和等于总得分，所以 $B(i)$ 的递推式就是这张 DAG 上的 Bellman 方程，`max` 的三个分支正好对应"不走 / 走一步 / 走两步"三种出边选择。
 
 
-> <span style="color:#1e8449;">**[note] Note（译者注）——Local Brute Force（局部暴力枚举）：** 这个术语是本节课的核心洞见。我们只对**第一个球瓶**进行 local brute force（三种选择），不需要同时考虑所有球瓶。因为一旦决定了第一个球瓶的命运，剩下的仍然是同一个问题的更小实例（suffix）。这种"局部暴力 + 全局复用"的模式正是 DP 的精髓。🎥 *Demaine 对此颇为感慨：* "This is almost a trivial algorithm. It's amazing that this solves the bowling problem. Normally if I tried all the options... that would be exponential, $3 \times 3 \times 3$, that's bad. But because I can reuse these subproblems, it turns out to only be linear time. It's almost like magic."</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）——Local Brute Force（局部暴力枚举）：</span> 这个术语是本节课的核心洞见。我们只对**第一个球瓶**进行 local brute force（三种选择），不需要同时考虑所有球瓶。因为一旦决定了第一个球瓶的命运，剩下的仍然是同一个问题的更小实例（suffix）。这种"局部暴力 + 全局复用"的模式正是 DP 的精髓。🎥 *Demaine 对此颇为感慨：* "This is almost a trivial algorithm. It's amazing that this solves the bowling problem. Normally if I tried all the options... that would be exponential, $3 \times 3 \times 3$, that's bad. But because I can reuse these subproblems, it turns out to only be linear time. It's almost like magic."
 
-### <span style="color:#2471a3;">**[code]**</span> <span style="color:#c0392b">代码实现</span>
+### <span style="color:#2471a3;font-weight:bold;">[code]</span> <span style="color:#c0392b">代码实现</span>
 
 <!-- 并自 LNotes_15（v1 紧凑版） -->
 - 把 SRT BOT 规格翻译成 code 是自动的、直截了当的。
@@ -392,7 +392,7 @@ def bowl(v):
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">方法论总结：如何写出递推关系</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">方法论总结：如何写出递推关系</span>
 
 🎥 *Demaine 总结出写递推关系的通用范式：*
 
@@ -408,7 +408,7 @@ def bowl(v):
 - 另一种理解：把这看成「正确地猜出」该问题的答案并直接 recurse；但在实现上我们确实会检查所有可能的猜测，然后返回「最好」的那个。
 - 计算 relation 时的 nonrecursive work 常常（但并非总是）等于我们尝试的答案个数。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）——跨课程连接 CLRS 第 15 章：** 保龄球问题本质上是 CLRS 中 rod cutting（钢条切割）的变体。两者都是 suffix-based DP，递推形式一致：$B(i) = \max_k\{\text{value}_k + B(i+k)\}$。区别在于保龄球多了一个"跳过"选项。这种"第一个元素怎么处理"的 pattern 是 suffix-based DP 的标志性结构，在 CLRS 的 DP 章节中反复出现。</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）——跨课程连接 CLRS 第 15 章：</span> 保龄球问题本质上是 CLRS 中 rod cutting（钢条切割）的变体。两者都是 suffix-based DP，递推形式一致：$B(i) = \max_k\{\text{value}_k + B(i+k)\}$。区别在于保龄球多了一个"跳过"选项。这种"第一个元素怎么处理"的 pattern 是 suffix-based DP 的标志性结构，在 CLRS 的 DP 章节中反复出现。
 
 ---
 

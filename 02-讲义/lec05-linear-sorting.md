@@ -1,6 +1,6 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span style="color:#c0392b">Lecture 5: Linear Sorting（线性时间排序）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 5: Linear Sorting（线性时间排序）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon

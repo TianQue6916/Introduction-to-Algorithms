@@ -1,6 +1,6 @@
 # Introduction to Algorithms: 6.006
 
-## <span style="color:#2471a3;">**[lecture]**</span> <span style="color:#c0392b">Lecture 17: Dynamic Programming, Part 3 — APSP, Parenthesization, Piano（动态规划第三讲：全源最短路径、括号化、钢琴指法）</span>
+## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 17: Dynamic Programming, Part 3 — APSP, Parenthesization, Piano（动态规划第三讲：全源最短路径、括号化、钢琴指法）</span>
 
 Massachusetts Institute of Technology
 Instructors: Erik Demaine, Jason Ku, and Justin Solomon
@@ -9,7 +9,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Dynamic Programming Steps（SRT BOT 六步法回顾）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Dynamic Programming Steps（SRT BOT 六步法回顾）</span>
 
 本讲是 dynamic programming（动态规划）四讲中的**第三讲**。🎥 *Demaine 开场点明*："We are over halfway through into lecture three of four."（翻译：我们已经过半程，现在是四讲中的第三讲。） *上一讲末尾提到的 subproblem constraints and expansion（子问题约束与扩展）是本讲的主线——上讲的取硬币双人游戏把子问题翻倍（「我先手 / 你先手」两个版本），今天会看到更多这类例子。*
 
@@ -67,7 +67,7 @@ $\sum_{x \in X} \text{work}(x)$，或若对所有 $x \in X$ 都有 $\text{work}(
    - $\sum_{x \in X} \text{work}(x)$；若对所有 $x \in X$ 有 $\text{work}(x) = O(W)$，则为 $|X| \cdot O(W)$。
    - $\text{work}(x)$ 度量 relation 中的 nonrecursive work；把 recursions 视为花费 $O(1)$ 时间。
 
-### <span style="color:#2471a3;">**[recall]**</span> <span style="color:#c0392b">Recall: DAG Shortest Paths（回顾：DAG 最短路径，L15）</span>
+### <span style="color:#2471a3;font-weight:bold;">[recall]</span> <span style="color:#c0392b">Recall: DAG Shortest Paths（回顾：DAG 最短路径，L15）</span>
 
 - Subproblems（子问题）：对所有 $v \in V$，求 $\delta(s, v)$
 - Relation（递推关系）：
@@ -80,7 +80,7 @@ $\sum_{x \in X} \text{work}(x)$，或若对所有 $x \in X$ 都有 $\text{work}(
 
 > <span style="color:#7f8c8d;">L15（DAG Shortest Paths），见 lec15-recursive-algorithms.bilingual.md</span>
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一条要回答的设计问题是：同一套动作连续解决四个互不相干的问题，共同点在哪。答案在缺口上——每个问题的递推都缺一个坐标，补上它，依赖关系就从「有环」或「差一位」变成「严格递减」。先把四个缺口摊平，再说明为什么补坐标永远补得动。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一条要回答的设计问题是：同一套动作连续解决四个互不相干的问题，共同点在哪。答案在缺口上——每个问题的递推都缺一个坐标，补上它，依赖关系就从「有环」或「差一位」变成「严格递减」。先把四个缺口摊平，再说明为什么补坐标永远补得动。
 >
 > 四个缺口的样子。Bellman-Ford（贝尔曼-福特）缺的是「无环」：单看顶点，$\delta(s,v)$ 要用 $\delta(s,u)$，而 $u$ 可能又绕回 $v$，递推成环；补「已用边数 $k$」后依赖变成 $\delta_k \to \delta_{k-1}$。Floyd–Warshall（弗洛伊德-沃舍尔）缺的是「中间点有界」：路径可以任意绕，补「中间顶点编号 $\le k$」后转移降到两个常数分支。Arithmetic Parenthesization（算术括号化）缺的是「符号」：乘法会翻转大小顺序，补 $\{\min,\max\}$ 这一位。Piano Fingering（钢琴指法）缺的是「边界状态」：转到下一段要算过渡难度 $d$，就得知道下一段的起始手指，补 $f$。
 >
@@ -115,7 +115,7 @@ $\sum_{x \in X} \text{work}(x)$，或若对所有 $x \in X$ 都有 $\text{work}(
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Single-Source Shortest Paths Revisited（重访单源最短路径）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Single-Source Shortest Paths Revisited（重访单源最短路径）</span>
 
 🎥 *Demaine 预告*："Today we'll see a bunch more examples of this idea [subproblem expansion]."（翻译：今天我们会看到这个想法（子问题扩展）的更多例子。）
 
@@ -156,7 +156,7 @@ $\sum_{x \in X} \text{work}(x)$，或若对所有 $x \in X$ 都有 $\text{work}(
 
 **这就是 Bellman-Ford 算法！（只是计算顺序略有不同）**
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一条的核心是一个可复用的证明模板：给带环图补「已用边数」这个坐标，环自动消失，而且正确性能用对 $k$ 的 strong induction（强归纳，即 6.042J 里那套「假设所有更小情形成立」的归纳）严格证出来。模板三步：造坐标让依赖严格递减，用归纳证递推正确，用「势严格递减」证无环。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一条的核心是一个可复用的证明模板：给带环图补「已用边数」这个坐标，环自动消失，而且正确性能用对 $k$ 的 strong induction（强归纳，即 6.042J 里那套「假设所有更小情形成立」的归纳）严格证出来。模板三步：造坐标让依赖严格递减，用归纳证递推正确，用「势严格递减」证无环。
 >
 > 第一步，坐标怎么造。定义 $\delta_k(s,v)$ 为从 $s$ 到 $v$、至多走 $k$ 条边的路径的最小权重，$k$ 从 0 到 $|V|$。递推按最短路径的最后一条边分类：
 >
@@ -206,7 +206,7 @@ $\sum_{x \in X} \text{work}(x)$，或若对所有 $x \in X$ 都有 $\text{work}(
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">All-Pairs Shortest Paths: Floyd–Warshall（全源最短路径：Floyd–Warshall 算法）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">All-Pairs Shortest Paths: Floyd–Warshall（全源最短路径：Floyd–Warshall 算法）</span>
 
 - 可以直接沿用 Bellman-Ford 的方式定义子问题 $\delta_k(u, v)$ = 从 $u$ 到 $v$ 最多用 $k$ 条边的最小权重
 - 这样运行时间是 Bellman-Ford 的 $|V|$ 倍，即 $O(|V|^2 \cdot |E|) = O(|V|^4)$
@@ -248,7 +248,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 - 总计 $O(|V|^3)$
 - 每个子问题依赖数恒为常数，把运行时间里的 $O(|E|)$ 因子降到了 $O(|V|)$
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一条补两个缺口：为什么转移「恰好」只剩两个分支，以及把 $D$ 矩阵一步步填出来。前者是最容易背下来却讲不出来的地方。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一条补两个缺口：为什么转移「恰好」只剩两个分支，以及把 $D$ 矩阵一步步填出来。前者是最容易背下来却讲不出来的地方。
 >
 > 先看为什么「至多 $k$ 条边」这条路在全源问题上走不通。单源 Bellman-Ford 是 $O(VE)$，对每个源点各跑一遍得 $O(V^2E)$；稠密图 $E=\Theta(V^2)$ 时是 $O(V^4)$。要压到 $O(V^3)$，必须换一个约束维度：不约束边数，改约束中间顶点。
 >
@@ -314,7 +314,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Arithmetic Parenthesization（算术表达式括号化）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Arithmetic Parenthesization（算术表达式括号化）</span>
 
 - Input（输入）：算术表达式 $a_0 \ *_1 \ a_1 \ *_2 \ a_2 \ \cdots \ *_{n-1} \ a_{n-1}$，其中每个 $a_i$ 是整数，每个 $*_i \in \{+, \times\}$
 - Output（输出）：在何处加括号使表达式求值结果最大
@@ -352,7 +352,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 - 每个子问题工作量 $O(n) \cdot 2 \cdot 2 = O(n)$
 - 运行时间 $O(n^3)$
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一条补两件事：为什么 min 必须一并维护的第一性原理，以及一个「只存 max 就会算错」的可手算反例——反例里能精确定位错在哪一步。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一条补两件事：为什么 min 必须一并维护的第一性原理，以及一个「只存 max 就会算错」的可手算反例——反例里能精确定位错在哪一步。
 >
 > 先把问题写成集合语言。设 $S_{ij}$ 是子串 $a_i *_i \cdots *_{j-1} a_{j-1}$ 全部括号化所得取值的集合，转移是 $S_{ij} = \bigcup_{i<k<j}\{x *_k y \mid x \in S_{ik},\ y \in S_{kj}\}$。子问题要的不是整个集合，只是 $\min S_{ij}$ 与 $\max S_{ij}$ 两个数，因为外层除了极值什么都不用。
 >
@@ -393,7 +393,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Piano Fingering（钢琴指法）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Piano Fingering（钢琴指法）</span>
 
 - 给定 $t_0, t_1, \ldots, t_{n-1}$ 共 $n$ 个要依次用右手弹奏的单音（以后会推广到多音、双手）
 - 演奏者右手有手指 $1, 2, \ldots, F$（对多数人 $F = 5$）
@@ -439,7 +439,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
    - 总计 $\Theta(n \cdot F^2)$
    - **与音符种类数无关！**
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一条把「为什么必须补一个坐标」推到根上：不是「感觉信息不够」，而是取 min 这一步本身不可逆。顺带把 $F=2$、三个音的小表完整算出来，让「坍缩」这件事可以被指认到具体数字。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一条把「为什么必须补一个坐标」推到根上：不是「感觉信息不够」，而是取 min 这一步本身不可逆。顺带把 $F=2$、三个音的小表完整算出来，让「坍缩」这件事可以被指认到具体数字。
 >
 > 把 DP 看成一组表项。每个表项是一个函数，转移要求前一层的表项足以唯一确定后一层的计算。第一次尝试里 $x(i)$ 是 $\min_{f} x(i,f)$ 的结果，而 min 是一个多对一的压缩：$F$ 个不同的值被压成一个数，且不留下「是哪个 $f$ 取的」。压缩之后不可逆——看到 $x(i)=1$ 复原不出取到 1 的是哪根手指。而过渡难度 $d(t_{i-1},f,t_i,f')$ 恰恰依赖那个被丢掉的 $f'$。信息断在这里，不是「想得更细」能补的。
 >
@@ -481,7 +481,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 
 ---
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Guitar Fingering（吉他指法）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Guitar Fingering（吉他指法）</span>
 
 - 同一个音符最多有 $S$ 种弹法（$S$ 为琴弦数）
 - 把「finger（手指）」重新定义为 tuple（元组）「(弹该音符的手指, 弹该音符的弦)」
@@ -492,7 +492,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 - 同一个 note 最多有 $S$ 种弹法（$S$ = strings 的数量）。
 - 把 “finger” 重定义为 tuple（弹该 note 的 finger，弹该 note 的 string）。
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Multiple Notes at Once（同时多个音符）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Multiple Notes at Once（同时多个音符）</span>
 
 - 现在假设 $t_i$ 是时刻 $i$ 要同时弹奏的一组音符
 - 给定更大的过渡难度函数 $d(t, f, t', f')$
@@ -512,7 +512,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 - 总计 $\Theta(n \cdot T^{2F})$ 时间
 - 当 $T, F \le 10$ 时为 $\Theta(n)$ 时间
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一条补两层：元组扩展为什么是免费的，以及「同时多音符」为什么撞墙——把状态数、每个状态的分支数、总时间串成一条乘法，看它在哪一步从多项式翻成指数。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一条补两层：元组扩展为什么是免费的，以及「同时多音符」为什么撞墙——把状态数、每个状态的分支数、总时间串成一条乘法，看它在哪一步从多项式翻成指数。
 >
 > 先看元组扩展为什么不花额外代价。吉他上「用哪根手指」不再是单个数，而是（手指，弦）这一对，取值范围是 $F\times S$。$d$ 的定义域跟着变成元组对，转移里「猜下一个」的枚举也跟着枚举元组对；闭包性质一点没动，只是把字母 $F$ 整体替换成 $F\cdot S$。于是 $\Theta(nF^2)$ 变成 $\Theta(nF^2S^2)$——所有地方同步替换，没有一处需要特殊处理。这与 L16 的 LCS 是同一招：那里把两个串的前缀空间取积得 $\Theta(nm)$，这里把同一状态的多个属性取积得 $\Theta(FS)$。区别只在被乘的对象——前者是两个独立输入，后者是同一个实体的复合属性。
 >
@@ -544,7 +544,7 @@ x(u, v, k) = \min\{x(u, k, k-1) + x(k, v, k-1), \ x(u, v, k-1)\}
 - 给定更大的 transition difficulty function $d(t, f, t', f')$。
 - Goal：给出指法 $f_i : t_i \to \{1, 2, \dots, F\}$，说明每个 note 怎么按（对吉他还要说明用哪根 string），使 $\sum_{i=1}^{n-1} d(t_{i-1}, f_{i-1}, t_i, f_i)$ 最小。
 
-## <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b">Video Game Applications（电子游戏应用）</span>
+## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span style="color:#c0392b">Video Game Applications（电子游戏应用）</span>
 
 - **Guitar Hero / Rock Band（吉他英雄 / 摇滚乐队）**
   - $F = 4$（通常只用 4 根手指，对应 5 种不同音符/按键）
