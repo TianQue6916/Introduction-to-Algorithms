@@ -7,7 +7,7 @@
 <!-- page 384: 书页 363, §15.1 Rod cutting（钢条切割） -->
 > <span style="color:#7f8c8d;"> p 363 ｜ §15.1 Rod cutting（钢条切割）</span>
 
-## Section 15.1 · Rod cutting（钢条切割）· 续 <span style="color:#2471a3;">**[section]**</span>
+## Section 15.1 · Rod cutting（钢条切割）· 续 <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在这个表述里，一个 optimal solution（最优解）只体现了**一个**相关 subproblem（子问题）的解 —— 就是剩下那一段 —— 而不是两个。
 
@@ -148,7 +148,7 @@ BOTTOM-UP-CUT-ROD(p, n)
 
 这两个版本 —— bottom-up（自底向上）与 top-down（自顶向下）—— 具有相同的渐近 running time（运行时间）。由于双重嵌套的循环结构，过程 BOTTOM-UP-CUT-ROD 的 running time（运行时间）是 $\Theta(n^2)$。它第 5–6 行内层 for 循环的迭代次数构成一个 arithmetic series（算术级数）。它的 top-down（自顶向下）对应物 MEMOIZED-CUT-ROD（原书此处印作 MEMORIZED-CUT-ROD，是一个笔误）的 running time（运行时间）同样是 $\Theta(n^2)$，尽管这一点也许稍难看出来。由于对已解过的 subproblem（子问题）做递归调用会立刻返回，MEMOIZED-CUT-ROD 对每个 subproblem（子问题）只解一次。它解规模为 $0, 1, \ldots, n$ 的 subproblem（子问题）。要解一个规模为 $n$ 的 subproblem（子问题），第 6–7 行的 for 循环要迭代 $n$ 次。于是，在 MEMOIZED-CUT-ROD 的所有递归调用上，这个 for 循环的迭代总次数构成一个 arithmetic series（算术级数），给出总共 $\Theta(n^2)$ 次迭代，正如 BOTTOM-UP-CUT-ROD 的内层 for 循环一样。（这里我们实际上用了一种 aggregate analysis（聚集分析）。我们将在 17.1 节详细地考察 aggregate analysis（聚集分析）。）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一节真正教的东西不是「钢条怎么切」，而是「什么样的递归才值得交给 dynamic programming（动态规划）」：**只有 subproblem（子问题）真的重叠，保存结果才赚钱；不重叠时，memoization（记忆化）只是给每个 subproblem（子问题）加了一次查表开销。** 这条判据可以写成两个结点数之比，因而是可检验的算术，而不是一句口号。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一节真正教的东西不是「钢条怎么切」，而是「什么样的递归才值得交给 dynamic programming（动态规划）」：**只有 subproblem（子问题）真的重叠，保存结果才赚钱；不重叠时，memoization（记忆化）只是给每个 subproblem（子问题）加了一次查表开销。** 这条判据可以写成两个结点数之比，因而是可检验的算术，而不是一句口号。
 >
 > 机制先摆清楚。朴素的 CUT-ROD 的 recursion tree（递归树）与 subproblem graph（子问题图）是同一次计算的两个画法：前者让每个 subproblem（子问题）的每一次出现都占一个独立结点，后者把同一标号的结点合并成一个 vertex（顶点）。两个结点数之比，就是「平均每个 subproblem（子问题）被重算了几次」，这个比值也正是 dynamic programming（动态规划）能省下的倍数。我按 $T(n) = 1 + \sum_{j<n} T(j)$ 真跑了一遍递归计数（脚本 `note15_1.py`，逐次加分枝），stdout 为
 >
@@ -258,7 +258,7 @@ PRINT-CUT-ROD-SOLUTION(p, n)
 
 以 $n = 10$ 调用 PRINT-CUT-ROD-SOLUTION(p, 10) 只会打印出 10；而以 $n = 7$ 调用，则会打印出切割 1 与 6，对应前面给出的 $r_7$ 的第一个 optimal solution（最优解）。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **15.1-1**
 Show that equation (15.4) follows from equation (15.3) and the initial condition $T(0) = 1$.
@@ -285,7 +285,7 @@ The Fibonacci numbers are defined by recurrence (3.22). Give an $O(n)$-time dyna
 <!-- page 392: 书页 371, §15.2 Matrix-chain multiplication（矩阵链乘法） -->
 > <span style="color:#7f8c8d;"> p 371 ｜ §15.2 Matrix-chain multiplication（矩阵链乘法）</span>
 
-## Section 15.2 · Matrix-chain multiplication（矩阵链乘法） <span style="color:#2471a3;">**[section]**</span>
+## Section 15.2 · Matrix-chain multiplication（矩阵链乘法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 下一个 dynamic programming（动态规划）的例子，用来解决 matrix-chain multiplication（矩阵链乘法）问题。给定一个由 $n$ 个矩阵组成的 sequence（序列）$\langle A_1, A_2, \ldots, A_n\rangle$，我们希望计算它们的乘积
 
@@ -459,7 +459,7 @@ MATRIX-CHAIN-ORDER(p)
 14 return m and s
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 上面的 MATRIX-CHAIN-ORDER 在 9–13 行把 $k$ 从 $i$ 到 $j-1$ 逐个试一遍，读者很容易起一个念头：既然 $k$ 只有 $j-i$ 个候选，能不能像 greedy strategy（贪心策略）那样只挑一个「看起来最好」的 $k$，比如取使最后一次相乘 $p_{i-1}p_kp_j$ 最小的那个？答案是**不能**，而且错得很稳定。根源不在于候选太少，而在于 $k$ 同时决定三件事 —— 左子问题的规模、右子问题的规模、以及最后一次相乘的代价 —— 其中只有第一件与第二件的代价之和随 $k$ 走，第三件却与 $k$ 的取值方向不一致。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 上面的 MATRIX-CHAIN-ORDER 在 9–13 行把 $k$ 从 $i$ 到 $j-1$ 逐个试一遍，读者很容易起一个念头：既然 $k$ 只有 $j-i$ 个候选，能不能像 greedy strategy（贪心策略）那样只挑一个「看起来最好」的 $k$，比如取使最后一次相乘 $p_{i-1}p_kp_j$ 最小的那个？答案是**不能**，而且错得很稳定。根源不在于候选太少，而在于 $k$ 同时决定三件事 —— 左子问题的规模、右子问题的规模、以及最后一次相乘的代价 —— 其中只有第一件与第二件的代价之和随 $k$ 走，第三件却与 $k$ 的取值方向不一致。
 >
 > 拿本节的 $p = \langle 30, 35, 15, 5, 10, 20, 25\rangle$ 做对照。完整链 $A_{1..6}$ 的最优值是 15125；把「每层都取 $p_{i-1}p_kp_j$ 最小的 $k$」写成递归（脚本 `exp152b.py` 的 E4），得到 28000，比值 1.851。有意思的是，在顶层它恰好选对了 $k=3$：因为 $30 \cdot p_k \cdot 25$ 在 $p_3 = 5$ 处取到最小，$30 \cdot 5 \cdot 25 = 3750$ 也是五个候选里最小的。错在下一层。
 >
@@ -535,7 +535,7 @@ PRINT-OPTIMAL-PARENS(s, i, j)
 <!-- page 399: 书页 378, §15.2 Matrix-chain multiplication（矩阵链乘法） -->
 > <span style="color:#7f8c8d;"> p 378 ｜ §15.2 Matrix-chain multiplication（矩阵链乘法）</span>
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **15.2-1**
 
@@ -572,7 +572,7 @@ Show that a full parenthesization of an $n$-element expression has exactly $n-1$
 <!-- page 400: 书页 379, §15.3 Elements of dynamic programming（动态规划原理） -->
 > <span style="color:#7f8c8d;"> p 379 ｜ §15.3 Elements of dynamic programming（动态规划原理）</span>
 
-## Section 15.3 · Elements of dynamic programming（动态规划原理） <span style="color:#2471a3;">**[section]**</span>
+## Section 15.3 · Elements of dynamic programming（动态规划原理） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 虽然我们已经完整走过了 dynamic programming（动态规划）方法的两个例子，你可能仍会疑惑这个方法究竟在什么时候适用。从 engineering（工程）的角度看，应当出现什么信号，才值得去为一个问题寻找 dynamic-programming solution（动态规划解法）？本节考察一个 optimization problem（最优化问题）要被 dynamic programming（动态规划）处理所必须具备的两个关键要素：optimal substructure（最优子结构）与 overlapping subproblems（重叠子问题）。我们还会重新审视 memoization（记忆化），更完整地讨论它如何在 top-down（自顶向下）的 recursive approach（递归方法）中帮助我们利用 overlapping-subproblems property（重叠子问题性质）。
 
@@ -791,7 +791,7 @@ LOOKUP-CHAIN(m, p, i, j)
 
 在一般实践中，如果所有 subproblem（子问题）都至少必须解一次，bottom-up（自底向上）dynamic-programming algorithm（动态规划算法）通常比相应的 top-down（自顶向下）memoized（记忆化的）algorithm（算法）快一个常数因子，因为 bottom-up algorithm（自底向上算法）没有 recursion（递归）的 overhead（开销），维护 table（表）的 overhead（开销）也更小。而且，对有些问题，我们还能利用 dynamic-programming algorithm（动态规划算法）中访问 table（表）的规律模式，进一步减少时间或空间需求。另一方面，如果 subproblem space（子问题空间）里有些 subproblem（子问题）根本不必求解，那么 memoized solution（记忆化解法）就有优势：它只解那些确确实实被需要的 subproblem（子问题）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一节真正在教的事，不是「最优子结构」这个名词，而是**subproblem space（子问题空间）的选法本身就是 algorithm design（算法设计）**。同一个问题，你把它切成什么样的 subproblem（子问题），直接决定了解法是 polynomial time（多项式时间）还是 exponential time（指数时间）；而切法的判据只有一条：这些 subproblem（子问题）之间**是否共享 resource（资源）**。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一节真正在教的事，不是「最优子结构」这个名词，而是**subproblem space（子问题空间）的选法本身就是 algorithm design（算法设计）**。同一个问题，你把它切成什么样的 subproblem（子问题），直接决定了解法是 polynomial time（多项式时间）还是 exponential time（指数时间）；而切法的判据只有一条：这些 subproblem（子问题）之间**是否共享 resource（资源）**。
 >
 > 先看 Figure 15.6（图 15.6）给的反例。unweighted shortest path（无权最短路径）有 optimal substructure（最优子结构），unweighted longest simple path（无权最长简单路径）没有；两者都用「两个 subproblem（子问题）」，差别只在第二个问题的两个 subproblem（子问题）会争抢 vertex（顶点）：选了 $q \to s \to t \to r$ 就用掉了 $s$ 与 $t$，而第二个 subproblem（子问题）$r \to t$ 又必须用 $t$，于是两个 solution（解）无法拼接成一个 simple path（简单路径）。这说明 optimal substructure（最优子结构）不是问题本身的固有属性，而是**你选的那套 subproblem（子问题）参数**的属性：只要把「已访问 vertex（顶点）集合」也塞进 subproblem（子问题）的参数，longest simple path（最长简单路径）立刻又有 optimal substructure（最优子结构）了 —— 代价是 subproblem（子问题）个数从 $\Theta(n^2)$ 变成 $\Theta(2^n n^2)$。我按这个公式算了几个点：$n=10$ 时 $102400$、$n=15$ 时 $7372800$、$n=20$ 时 $419430400$，而两参数的 $m[i,j]$ 在 $n=20$ 时只有 $400$ 个。
 >
@@ -814,7 +814,7 @@ LOOKUP-CHAIN(m, p, i, j)
 >
 > 回到「用空间换时间」这个说法：它的确切含义不是「多开一个数组」，而是**把 recursion tree（递归树）里重复的 node（结点）合并成 DAG 的 node（结点）**。空间是 $\Theta(n^2)$ 个 table entry（表项），换来的是时间从 $3^{n-1}$ 降到 $\Theta(n^3)$。反过来说，若一个问题的 subproblem（子问题）天然共享 resource（资源），你就没有这张 DAG 可合并 —— longest simple path（最长简单路径）之所以是 NP-complete（NP 完全），根子就在这里。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **15.3-1**
 Which is a more efficient way to determine the optimal number of multiplications in a matrix-chain multiplication problem: enumerating all the ways of parenthesizing the product and computing the number of multiplications for each, or running RECURSIVE-MATRIX-CHAIN? Justify your answer.
@@ -846,7 +846,7 @@ Imagine that you wish to exchange one currency for another. You realize that ins
 <!-- page 412: 书页 391, §15.4 Longest common subsequence（最长公共子序列） -->
 > <span style="color:#7f8c8d;"> p 391 ｜ §15.4 Longest common subsequence（最长公共子序列）</span>
 
-## Section 15.4 · Longest common subsequence（最长公共子序列） <span style="color:#2471a3;">**[section]**</span>
+## Section 15.4 · Longest common subsequence（最长公共子序列） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 承上页：一条 DNA strand（链）由一串叫做 base（碱基）的 molecule（分子）组成，其中可能的 base（碱基）是 adenine（腺嘌呤）、guanine（鸟嘌呤）、cytosine（胞嘧啶）与 thymine（胸腺嘧啶）。
 
@@ -879,7 +879,7 @@ Imagine that you wish to exchange one currency for another. You realize that ins
 
 不过，正如接下来的 theorem（定理）所示，LCS（最长公共子序列）问题具有 optimal-substructure property（最优子结构性质）。我们将会看到，自然的 subproblem（子问题）类，对应的是两条输入 sequence（序列）的 prefix（前缀）对。准确地说，给定 sequence $X = \langle x_1, x_2, \ldots, x_m \rangle$，对 $i = 0, 1, \ldots, m$，定义 $X$ 的第 $i$ 个 prefix（前缀）为 $X_i = \langle x_1, x_2, \ldots, x_i \rangle$。例如，若 $X = \langle A, B, C, B, D, A, B \rangle$，则 $X_4 = \langle A, B, C, B \rangle$，而 $X_0$ 是空 sequence（序列）。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 15.1（定理 15.1）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 15.1（定理 15.1）</span>
 
 设 $X = \langle x_1, x_2, \ldots, x_m \rangle$ 与 $Y = \langle y_1, y_2, \ldots, y_n \rangle$ 是两条 sequence（序列），并设 $Z = \langle z_1, z_2, \ldots, z_k \rangle$ 是 $X$ 与 $Y$ 的任意一条 LCS（最长公共子序列）。
 
@@ -1021,7 +1021,7 @@ PRINT-LCS(b, X, i, j)
 
 不过，LCS-LENGTH 的渐近空间需求是可以降下来的：它每次只需要 $c$ table（表）的两行——正在计算的那一行与前一行。（事实上，正如 Exercise 15.4-4 要你证明的，计算一条 LCS（最长公共子序列）的长度只需要比 $c$ 的一行略多一点的空间。）这个改进只在只需要 LCS（最长公共子序列）长度时管用；如果要重建 LCS（最长公共子序列）的元素，缩小后的 table（表）保存的信息不够，无法在 $O(m + n)$ 时间里倒退着走回去。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一注要回答的是 LCS-LENGTH 那两个 `for` 循环的根据：为什么可以「先填第 1 行、再填第 2 行」？答案不是习惯，而是递推式 (15.9) 的依赖形状 —— 每个 $c[i, j]$ 只读左 $c[i, j-1]$、上 $c[i-1, j]$、左上 $c[i-1, j-1]$ 三格。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一注要回答的是 LCS-LENGTH 那两个 `for` 循环的根据：为什么可以「先填第 1 行、再填第 2 行」？答案不是习惯，而是递推式 (15.9) 的依赖形状 —— 每个 $c[i, j]$ 只读左 $c[i, j-1]$、上 $c[i-1, j]$、左上 $c[i-1, j-1]$ 三格。
 >
 > 把每个下标对 $(i, j)$ 看成一个结点，把「被读」连成有向边，就得到一张 DAG（有向无环图）：三条边都是 $i$ 与 $j$ 不减、且至少一个严格增，因此不可能成环。凡是与这些边同向的线性序（linear extension，即 topological order（拓扑序））都是合法的填表顺序，row-major order（行主序）只是最省事的那一种。依赖边只有三类：$(i-1, j-1) \to (i, j)$、$(i-1, j) \to (i, j)$、$(i, j-1) \to (i, j)$。行主序按 $i$ 递增、同行按 $j$ 递增填，显然满足；列主序按 $j$ 递增填也满足；按反对角线 $i + j = \text{const}$ 一条条填同样满足，因为同一条反对角线上的格子互不依赖。
 >
@@ -1056,7 +1056,7 @@ PRINT-LCS(b, X, i, j)
 >
 > 跨课程连接三：生物信息学的 Needleman–Wunsch 算法（1970）是全局 sequence alignment（序列比对）的 DP，把「匹配加分、错配与 gap 各罚分」写进 $3 \times 3$ 的转移表，矩阵 $F[i, j]$ 依然只依赖 $(i-1, j-1)$、$(i-1, j)$、$(i, j-1)$ 三格，填法与 LCS-LENGTH 逐行相同；Smith–Waterman（1981）把 $\max$ 的下界截到 0，得到局部比对。本节 p391 那段 DNA（脱氧核糖核酸）例子正是这条线的起点：LCS（最长公共子序列）是「不给 gap 罚分、只数匹配」的那个特例。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **15.4-1**
 Determine an LCS of $\langle 1, 0, 0, 1, 0, 1, 0, 1 \rangle$ and $\langle 0, 1, 0, 1, 1, 0, 1, 1, 0 \rangle$.
@@ -1081,7 +1081,7 @@ Give an $O(n^2)$-time algorithm to find the longest monotonically increasing sub
 **15.4-6** $\star$
 Give an $O(n \lg n)$-time algorithm to find the longest monotonically increasing subsequence of a sequence of $n$ numbers. (Hint: Observe that the last element of a candidate subsequence of length $i$ is at least as large as the last element of a candidate subsequence of length $i - 1$. Maintain candidate subsequences by linking them through the input sequence.)
 
-## Section 15.5 · Optimal binary search trees（最优二叉搜索树） <span style="color:#2471a3;">**[section]**</span>
+## Section 15.5 · Optimal binary search trees（最优二叉搜索树） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 设想我们正在设计一个把文本从英文翻译成法文的程序。对文本中每一个英文单词的每一次出现，我们都需要查出它对应的法文等价词。我们可以建一棵 binary search tree（二叉搜索树），用这 $n$ 个英文单词作为 key（键），把它们的法文等价词存成 satellite data（卫星数据），用这棵树来完成这些 lookup（查找）操作。由于文本中每一个单词都要在树里查一次，我们希望花在 search（查找）上的总时间尽可能小。若采用 red-black tree（红黑树）或任何其他 balanced binary search tree（平衡二叉搜索树），我们就能保证每次出现的 search time（查找时间）为 $O(\lg n)$。
 
@@ -1283,7 +1283,7 @@ Figure 15.10（图 15.10）给出了过程 OPTIMAL-BST 针对 Figure 15.9（图 
 > <span style="color:#7f8c8d;">原书 Figure 15.10，书页 403（正文 p402 末引用此图）；裁切自 PDF 矢量页（340 dpi），图形未改动</span>
 **Figure 15.10（图 15.10）**：*The tables $e[i,j]$, $w[i,j]$, and $root[i,j]$ computed by OPTIMAL-BST on the key distribution shown in Figure 15.9. The tables are rotated so that the diagonals run horizontally.*（翻译：OPTIMAL-BST 在 Figure 15.9（图 15.9）所示那组 key（键）分布上算出的 table（表）$e[i,j]$、$w[i,j]$ 与 $root[i,j]$。这些 table（表）被旋转，使得对角线水平放置。）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一节表面在讲一个算法，实际在讲一件更硬的事：**expected search cost（期望搜索代价）的自然尺度是分布的 entropy（熵），不是 $\lg n$**。把这件事讲清，才能解释为什么最优解可以是一条又瘦又长的链，而「按中位数建树」这种看起来最平衡的做法会输掉一大截。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一节表面在讲一个算法，实际在讲一件更硬的事：**expected search cost（期望搜索代价）的自然尺度是分布的 entropy（熵），不是 $\lg n$**。把这件事讲清，才能解释为什么最优解可以是一条又瘦又长的链，而「按中位数建树」这种看起来最平衡的做法会输掉一大截。
 >
 > 先把「为什么不是 $\lg n$」拆开。red-black tree（红黑树）保证的是 worst-case height（最坏情况高度）为 $\Theta(\lg n)$，它的承诺与 probability（概率）无关；而 optimal binary search tree（最优二叉搜索树）承诺的是 $\sum_i \mathrm{depth}(k_i)p_i$ 最小，与 probability（概率）死死绑定。分布一变，最优的 shape（形状）就变：probability（概率）均匀时最优树接近完全平衡，$\mathrm{E}^*=2.9$（$n=10$，实测见下）；probability（概率）高度偏斜时最优树退化成一条「按 frequency（频率）排序的瘦长链」，最高 depth（深度）可以到 $n-1$，但 $\mathrm{E}^*$ 只有 $1.5$ 上下。所以拿 $\lg n$ 当尺子，量出来的不是这棵树的好坏，而是这棵树「如果被迫平衡会有多高」。
 >

@@ -7,9 +7,9 @@
 <!-- page 304: 书页 283, Problems for Chapter 11（第 11 章问题） -->
 > <span style="color:#7f8c8d;"> p 283 ｜ Problems for Chapter 11（第 11 章问题）</span>
 
-## Problems for Chapter 11（第 11 章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 11（第 11 章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 11-2 · Slot-size bound for chaining（链接法的槽大小上界） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 11-2 · Slot-size bound for chaining（链接法的槽大小上界） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Suppose that we have a hash table（哈希表）with $n$ slots（槽）, with collisions resolved by chaining（链接法）, and suppose that $n$ keys（键）are inserted into the table. Each key（键）is equally likely to be hashed to each slot（槽）. Let $M$ be the maximum number of keys（键）in any slot（槽）after all the keys（键）have been inserted. Your mission is to prove an $O(\lg n/\lg\lg n)$ upper bound on $\mathrm{E}[M]$, the expected value of $M$.
 
@@ -33,7 +33,7 @@ Q_k = \binom{n}{k}\left(\frac{1}{n}\right)^{k}\left(1-\frac{1}{n}\right)^{n-k}.
 
 Conclude that $\mathrm{E}[M] = O(\lg n/\lg\lg n)$.
 
-### Problem 11-3 · Quadratic probing（二次探查） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 11-3 · Quadratic probing（二次探查） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Suppose that we are given a key $k$ to search for in a hash table（哈希表）with positions $0, 1, \ldots, m-1$, and suppose that we have a hash function（哈希函数）$h$ mapping the key space into the set $\{0, 1, \ldots, m-1\}$. The search scheme is as follows:
 
@@ -52,7 +52,7 @@ Assume that $m$ is a power of 2.
 <!-- page 305: 书页 284, Problems for Chapter 11（第 11 章问题） -->
 > <span style="color:#7f8c8d;"> p 284 ｜ Problems for Chapter 11（第 11 章问题）</span>
 
-### Problem 11-4 · Hashing and authentication（散列与认证） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 11-4 · Hashing and authentication（散列与认证） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Let $H$ be a class of hash functions（哈希函数）in which each hash function（哈希函数）$h \in H$ maps the universe $U$ of keys（键）to $\{0, 1, \ldots, m-1\}$. We say that $H$ is $k$-universal if, for every fixed sequence of $k$ distinct keys（键）$\langle x^{(1)}, x^{(2)}, \ldots, x^{(k)}\rangle$ and for any $h$ chosen at random from $H$, the sequence $\langle h(x^{(1)}), h(x^{(2)}), \ldots, h(x^{(k)})\rangle$ is equally likely to be any of the $m^{k}$ sequences of length $k$ with elements drawn from $\{0, 1, \ldots, m-1\}$.
 
@@ -96,7 +96,7 @@ Fredman、Komlós 与 Szemerédi [112] 发展了 §11.5 所给出的、用于 st
 <!-- page 307: 书页 286, Chapter 12 · Binary Search Trees（第 12 章 二叉搜索树） -->
 > <span style="color:#7f8c8d;"> p 286 ｜ Chapter 12 · Binary Search Trees（第 12 章 二叉搜索树）</span>
 
-## Chapter 12 · Binary Search Trees（第 12 章 二叉搜索树） <span style="color:#2471a3;">**[section]**</span>
+## Chapter 12 · Binary Search Trees（第 12 章 二叉搜索树） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 作为一种 data structure（数据结构），search tree（搜索树）支持许多 dynamic-set operation（动态集合操作），其中包括 SEARCH、MINIMUM、MAXIMUM、PREDECESSOR、SUCCESSOR、INSERT 与 DELETE。因此，我们既能把 search tree（搜索树）当作 dictionary（字典）使用，也能把它当作 priority queue（优先队列）使用。
 
@@ -106,7 +106,7 @@ in practice（实践中），我们并不能总保证 binary search tree（二�
 
 在给出 binary search tree（二叉搜索树）的基本性质之后，随后各节将展示：如何遍历一棵 binary search tree（二叉搜索树）以按 sorted order（有序次序）打印它的值；如何在 binary search tree（二叉搜索树）中查找一个值；如何找到 minimum element（最小元）与 maximum element（最大元）；如何找到某元素的 predecessor（前驱）与 successor（后继）；以及如何向 binary search tree（二叉搜索树）insert（插入）、从中 delete（删除）。tree（树）的基本数学性质见附录 B。
 
-## Section 12.1 · What is a binary search tree?（什么是二叉搜索树？） <span style="color:#2471a3;">**[section]**</span>
+## Section 12.1 · What is a binary search tree?（什么是二叉搜索树？） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 顾名思义，binary search tree（二叉搜索树）是按 binary tree（二叉树）来组织的，如图 12.1 所示。我们可以用 linked data structure（链接的数据结构）表示这样一棵 tree（树），其中每个 node（结点）是一个 object（对象）。除了 key（键）与 satellite data（卫星数据）之外，每个 node（结点）还含有属性 `left`、`right` 与 `p`，它们分别指向与该 node（结点）的 left child（左孩子）、right child（右孩子）以及 parent（父结点）相对应的 node（结点）。
 
@@ -129,7 +129,7 @@ in practice（实践中），我们并不能总保证 binary search tree（二�
 
 借助 binary-search-tree property（二叉搜索树性质），我们能用一个简单的 recursive algorithm（递归算法），把 binary search tree（二叉搜索树）中的所有 key（键）按 sorted order（有序次序）打印出来，这个算法称为 inorder tree walk（中序遍历）。它之所以这样命名，是因为它把某个 subtree（子树）root（根）的 key（键）打印在「打印其 left subtree（左子树）中的值」与「打印其 right subtree（右子树）中的值」之间。（类似地，preorder tree walk（前序遍历）先打印 root（根），再打印任一 subtree（子树）中的值；postorder tree walk（后序遍历）在打印完各 subtree（子树）中的值之后再打印 root（根）。）要用下面的 procedure（过程）打印 binary search tree（二叉搜索树）$T$ 的全部元素，我们调用 `INORDER-TREE-WALK(T.root)`。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一注要回答的问题是：binary-search-tree property（二叉搜索树性质）与 min-heap property（最小堆性质）都是在同一棵 binary tree（二叉树）上摆放一串 key（键）的偏序约束，为什么前者配一次 inorder tree walk（中序遍历）就能 $O(n)$ 输出 sorted order（有序序列），后者配上一整轮 extract-min（取最小）却只能做到 $O(n\lg n)$？答案不在遍历的写法里，而在两条约束**量化到多大的范围**上。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一注要回答的问题是：binary-search-tree property（二叉搜索树性质）与 min-heap property（最小堆性质）都是在同一棵 binary tree（二叉树）上摆放一串 key（键）的偏序约束，为什么前者配一次 inorder tree walk（中序遍历）就能 $O(n)$ 输出 sorted order（有序序列），后者配上一整轮 extract-min（取最小）却只能做到 $O(n\lg n)$？答案不在遍历的写法里，而在两条约束**量化到多大的范围**上。
 >
 > 先把两条约束写成同一套语言。BST 版是「对任意 node（结点）$x$ 与任意后代 $y$：$y$ 在 $x$ 的 left subtree（左子树）中就 $y.key \le x.key$，在 right subtree（右子树）中就 $y.key \ge x.key$」。注意主语是 $x$，但每条陈述覆盖的是 $|\mathrm{subtree}(x)|$ 个 key（键）pair（对）。heap 版是「对任意 node（结点）$x$ 与其每个 child（孩子）$y$：$x.key \le y.key$」，每条只覆盖 1 个 pair（对）。于是在一棵 balanced tree（平衡树）上，BST 约束所蕴含的 pair（对）总数是 $\sum_{v} s(v) = \Theta(n\lg n)$，heap 约束只有 $n-1$ 条边。约束的条数差了一个 $\lg n$ 因子，输出的能力就差了一个 $\lg n$ 因子 —— 这不是巧合，是同一件事的两面。
 >
@@ -171,7 +171,7 @@ INORDER-TREE-WALK(x)
 
 遍历一棵含 $n$ 个 node（结点）的 binary search tree（二叉搜索树）需要 $\Theta(n)$ 时间，因为初次调用之后，该 procedure（过程）对树中每个 node（结点）恰好递归调用两次 —— 一次对它的 left child（左孩子），一次对它的 right child（右孩子）。下面的 theorem（定理）给出「执行一次 inorder tree walk（中序遍历）所需时间为线性」的形式化证明。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 12.1（定理 12.1）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 12.1（定理 12.1）</span>
 
 若 $x$ 是一棵含 $n$ 个 node（结点）的 subtree（子树）的 root（根），则调用 `INORDER-TREE-WALK(x)` 需要 $\Theta(n)$ 时间。
 
@@ -211,7 +211,7 @@ T(n) \le T(k) + T(n-k-1) + d
 
 这就完成了证明。 $\square$
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一注把 Theorem 12.1（定理 12.1）的 proof（证明）当成模板拆开看：substitution method（代入法）不是「猜一个答案然后碰运气」，它有固定的四个步骤 —— 写出 recurrence（递推式）、猜一个带**未定常数**的界、用 induction（归纳）验证、最后回头核对 base case（基础情况）。定理 12.1 是把四步全部走完、并且常数自己对齐的最小样本。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一注把 Theorem 12.1（定理 12.1）的 proof（证明）当成模板拆开看：substitution method（代入法）不是「猜一个答案然后碰运气」，它有固定的四个步骤 —— 写出 recurrence（递推式）、猜一个带**未定常数**的界、用 induction（归纳）验证、最后回头核对 base case（基础情况）。定理 12.1 是把四步全部走完、并且常数自己对齐的最小样本。
 >
 > 先说「猜」这一步从哪来，否则代入法看起来像变戏法。把 recurrence（递推式）展开成 recursion tree（递归树）：树中每个 node（结点）付一次常数 $d$，一共 $n$ 个 node（结点），合计 $dn$；每个 node（结点）向两个孩子各发一个引用，共产生 $n+1$ 个 empty subtree（空子树）调用，每个付 $c$，合计 $c(n+1)$。两者相加恰好是 $dn + c(n+1) = (c+d)n + c$ —— 界不是猜出来的，是数出来的，substitution method（代入法）只是把这个数出来的结果用 induction（归纳）形式化。这也顺带解释了为什么界在最坏的链上取到等号：链上 recursion tree（递归树）虽然退化成一条深链，但 node（结点）数与 empty subtree（空子树）数仍然是 $n$ 与 $n+1$，与树形无关。
 >
@@ -245,7 +245,7 @@ T(n) \le T(k) + T(n-k-1) + d
 <!-- page 310: 书页 289, §12.2 Querying a binary search tree（查询二叉搜索树） -->
 > <span style="color:#7f8c8d;"> p 289 ｜ §12.2 Querying a binary search tree（查询二叉搜索树）</span>
 
-### Exercises（习题）· 续 <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题）· 续 <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **12.1-1** For the set $\{1, 4, 5, 10, 16, 17, 21\}$ of keys, draw binary search trees of heights 2, 3, 4, 5, and 6.
 
@@ -257,7 +257,7 @@ T(n) \le T(k) + T(n-k-1) + d
 
 **12.1-5** Argue that since sorting $n$ elements takes $\Omega(n \lg n)$ time in the worst case in the comparison model, any comparison-based algorithm for constructing a binary search tree from an arbitrary list of $n$ elements takes $\Omega(n \lg n)$ time in the worst case.
 
-## Section 12.2 · Querying a binary search tree（查询二叉搜索树） <span style="color:#2471a3;">**[section]**</span>
+## Section 12.2 · Querying a binary search tree（查询二叉搜索树） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们经常需要在一棵 binary search tree（二叉搜索树）中查找某个存进去的 key（键）。除了 SEARCH 操作之外，binary search tree（二叉搜索树）还能支持 MINIMUM、MAXIMUM、SUCCESSOR 与 PREDECESSOR 这些 query（查询）。本节我们考察这些操作，并说明如何在一棵 height（高度）为 $h$ 的 binary search tree（二叉搜索树）上，让每一个操作都在 $O(h)$ 时间内完成。
 
@@ -296,7 +296,7 @@ TREE-SEARCH(x, k)
 
 我们可以把递归「展开」成一个 while 循环，从而以 iterative（迭代）的方式重写这个 procedure（过程）。在大多数计算机上，iterative（迭代）版本更高效。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页要回答的设计问题是：`TREE-SEARCH` 的代价为什么能用一个与 key（键）无关的量说清 —— 为什么是 $h$，而不是元素个数 $n$、key（键）的分布、或者平均值的波动？答案在于这个 procedure（过程）每向下一层只做一件事：把 candidate（候选）集合从「以 $x$ 为根的 subtree（子树）」收缩成某一个孩子的 subtree（子树）。收缩的规则只看 $k$ 落在哪一边，与 $k$ 的具体数值无关；于是被访问的 node（结点）序列恰好就是从 root（根）到目标的那条 simple path（简单路径），步数 $=$ path（路径）上的 node（结点）数 $=$ 目标的 depth（深度）$+1$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页要回答的设计问题是：`TREE-SEARCH` 的代价为什么能用一个与 key（键）无关的量说清 —— 为什么是 $h$，而不是元素个数 $n$、key（键）的分布、或者平均值的波动？答案在于这个 procedure（过程）每向下一层只做一件事：把 candidate（候选）集合从「以 $x$ 为根的 subtree（子树）」收缩成某一个孩子的 subtree（子树）。收缩的规则只看 $k$ 落在哪一边，与 $k$ 的具体数值无关；于是被访问的 node（结点）序列恰好就是从 root（根）到目标的那条 simple path（简单路径），步数 $=$ path（路径）上的 node（结点）数 $=$ 目标的 depth（深度）$+1$。
 >
 > 把这个恒等式用足，立刻能算出两个极端。$n=15$ 且树是 complete（完全）的时候，height（高度）是 $3$ 条边、共 $4$ 层：depth（深度）$0$ 有 $1$ 个 node（结点）、depth（深度）$1$ 有 $2$ 个、depth（深度）$2$ 有 $4$ 个、depth（深度）$3$ 有 $8$ 个；把 $15$ 个 key（键）逐个查一遍，总步数是 $1\times 1+2\times 2+4\times 3+8\times 4=49$。若树退化成一条链（每次 insert（插入）都落在最右侧），则第 $i$ 个 key（键）要走 $i$ 步，总步数是 $1+2+\cdots+15=120$。同一批 $15$ 个 key（键）、同一个 procedure（过程），最坏情况从 $4$ 步变成 $15$ 步 —— 后者恰好等于 $n$。
 >
@@ -387,11 +387,11 @@ TREE-SUCCESSOR(x)
 
 总之，我们证明了下面的定理。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 12.2（定理 12.2）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 12.2（定理 12.2）</span>
 
 我们可以实现 dynamic-set operation（动态集合操作）SEARCH、MINIMUM、MAXIMUM、SUCCESSOR 与 PREDECESSOR，使得在 height（高度）为 $h$ 的 binary search tree（二叉搜索树）上，每一个操作都在 $O(h)$ 时间内运行。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页真正难的不是 pseudocode（伪代码），而是一句话：right subtree（右子树）为空时，凭什么「往上爬，直到某个 node（结点）是它 parent（父结点）的 left child（左孩子）」就找到了 successor（后继）？把第 3–7 行读成一句操作指令：从 $x$ 向 root（根）爬，只要发现自己是从 right child（右孩子）上来的就继续爬，第一次发现自己是从 left child（左孩子）上来时停下，停下的 node（结点）$y$ 就是答案。要证的就是这个 $y$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页真正难的不是 pseudocode（伪代码），而是一句话：right subtree（右子树）为空时，凭什么「往上爬，直到某个 node（结点）是它 parent（父结点）的 left child（左孩子）」就找到了 successor（后继）？把第 3–7 行读成一句操作指令：从 $x$ 向 root（根）爬，只要发现自己是从 right child（右孩子）上来的就继续爬，第一次发现自己是从 left child（左孩子）上来时停下，停下的 node（结点）$y$ 就是答案。要证的就是这个 $y$。
 >
 > 两条理由方向相反。其一，凡是从 right child（右孩子）上来的 ancestor（祖先）$a$，都有 $a.key < x.key$ —— 因为 $x$ 落在 $a$ 的 right subtree（右子树）里，而那棵 subtree（子树）的 key（键）都不小于 $a.key$；这些 ancestor（祖先）全都比 $x.key$ 小，不可能是 successor（后继），必须跳过，这正是第 4 行 `while y ≠ NIL and x == y.right` 的筛选作用。其二，第一次从 left child（左孩子）上来时停下的 $y$ 满足 $y.key > x.key$，而且在 $x.key$ 与 $y.key$ 之间不存在任何 key（键）：开区间 $(x.key,\, y.key)$ 中的 key（键）若存在，只能落在 $x$ 的 right subtree（右子树）（空）或 $y$ 的 left child（左孩子）subtree（子树）中 $x$ 的 subtree（子树）之外的部分 —— 但 $x$ 就是 $y.left$，两者是同一棵 subtree（子树）。空隙为零，所以 $y$ 就是最小的那个「更大的 key（键）」。
 >
@@ -413,7 +413,7 @@ TREE-SUCCESSOR(x)
 <!-- page 314: 书页 293, §12.2 Querying a binary search tree（查询二叉搜索树） -->
 > <span style="color:#7f8c8d;"> p 293 ｜ §12.2 Querying a binary search tree（查询二叉搜索树）</span>
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **12.2-1** Suppose that we have numbers between 1 and 1000 in a binary search tree, and we want to search for the number 363. Which of the following sequences could not be the sequence of nodes examined?
 
@@ -454,7 +454,7 @@ e. 935, 278, 347, 621, 299, 392, 358, 363.
 <!-- page 316: 书页 295, §12.3 Insertion and deletion（插入与删除） -->
 > <span style="color:#7f8c8d;"> p 295 ｜ §12.3 Insertion and deletion（插入与删除）</span>
 
-## Section 12.3 · Insertion and deletion（插入与删除） <span style="color:#2471a3;">**[section]**</span>
+## Section 12.3 · Insertion and deletion（插入与删除） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 insertion（插入）比 §12.2 的那些 query（查询）麻烦的地方只有一处：它不只是沿树下降地去读，还要回过头改动树的结构。下图的 `TREE-INSERT` procedure（过程）把带一个 key（键）的 node（结点）$z$ 插进 binary search tree（二叉搜索树）$T$，做法仍旧是让 binary-search-tree property（二叉搜索树性质）决定往哪边走。
 
@@ -491,7 +491,7 @@ Figure 12.3（图 12.3）展示了 `TREE-INSERT` 的工作方式。与 `TREE-SEA
 - 如果 $z$ 只有一个 child（孩子），我们把这个 child（孩子）提升上去占据 $z$ 的位置：修改 $z$ 的 parent（父结点），用 $z$ 的 child（孩子）替换 $z$。
 - 如果 $z$ 有两个 children（孩子），我们找出 $z$ 的 successor（后继）$y$ —— 它必定在 $z$ 的 right subtree（右子树）里 —— 让 $y$ 占据 $z$ 在树中的位置。$z$ 原来的 right subtree（右子树）剩下的部分变成 $y$ 新的 right subtree（右子树），$z$ 的 left subtree（左子树）变成 $y$ 新的 left subtree（左子树）。这个 case（情形）之所以棘手，是因为正如我们将要看到的，$y$ 是否恰好就是 $z$ 的 right child（右孩子）会影响做法。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页要回答的设计问题是：`TREE-INSERT` 里的 trailing pointer（尾随指针）$y$ 到底在补哪个漏洞？一句话：**while loop（循环）退出时 $x$ 已经是 NIL，它不再指向任何 node（结点）；而「该被改写的是谁的 child（孩子）字段」这条信息，恰好存放在刚刚离开的那个 node（结点）里面**。若 node（结点）只有 left（左）与 right（右）两个字段，从 NIL 一步也走不回去。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页要回答的设计问题是：`TREE-INSERT` 里的 trailing pointer（尾随指针）$y$ 到底在补哪个漏洞？一句话：**while loop（循环）退出时 $x$ 已经是 NIL，它不再指向任何 node（结点）；而「该被改写的是谁的 child（孩子）字段」这条信息，恰好存放在刚刚离开的那个 node（结点）里面**。若 node（结点）只有 left（左）与 right（右）两个字段，从 NIL 一步也走不回去。
 >
 > 把树看成一张有向图就清楚了：rooted tree（有根树）的每条边都从 parent（父结点）指向 child（孩子），出边有、入边没有。下降只是一次单向前进，每走一步就把上一层的名字丢掉。所以最后那个「就要被写」的 node（结点）必须由循环之外的变量记着 —— 这就是 trailing pointer（尾随指针）的全部内容。它的代价是一个局部变量，买到的是把「parent（父结点）是谁」从**未知**变成 $O(1)$ 可读。对照 §12.2：`ITERATIVE-TREE-SEARCH` 同样让 $x$ 一路走到 NIL，但它到 NIL 就直接 `return NIL`，从不写回，所以它不需要 $y$；`TREE-INSERT` 要写回，就必须带着 $y$。
 >
@@ -585,11 +585,11 @@ TREE-DELETE(T, z)
 
 总结起来，我们已经证明了下面的定理。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 12.3（定理 12.3）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 12.3（定理 12.3）</span>
 
 我们可以实现 dynamic-set operation（动态集合操作）`INSERT` 与 `DELETE`，使它们在 height（高度）为 $h$ 的 binary search tree（二叉搜索树）上各自的 running time（运行时间）都是 $O(h)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页的设计问题是：$z$ 有两个 children（孩子）时，为什么把 successor（后继）搬进来，而不是把 predecessor（前驱）搬进来？先说结论：**两条路都正确，CLRS 选 successor（后继）是约定，不是最优性论证**；真正要看清的是「搬哪个、要改哪几行、代价差在哪」。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页的设计问题是：$z$ 有两个 children（孩子）时，为什么把 successor（后继）搬进来，而不是把 predecessor（前驱）搬进来？先说结论：**两条路都正确，CLRS 选 successor（后继）是约定，不是最优性论证**；真正要看清的是「搬哪个、要改哪几行、代价差在哪」。
 >
 > 替换件必须满足一条不变式：**它被从原位置splice（剪接）出来后，不能带走任何还要留在原处的 subtree（子树）**。successor（后继）是 right subtree（右子树）里的 minimum（最小元），所以它没有 left child（左孩子），剪掉它时只需把它的 right child（右孩子）顶上去；predecessor（前驱）是 left subtree（左子树）里的 maximum（最大元），所以它没有 right child（右孩子），剪掉它时只需把它的 left child（左孩子）顶上去。两条路在这一层上是完全镜像的。
 >
@@ -626,7 +626,7 @@ TREE-DELETE(T, z)
 <!-- page 320: 书页 299, §12.4 Randomly built binary search trees（随机建成的二叉搜索树） -->
 > <span style="color:#7f8c8d;"> p 299 ｜ §12.4 Randomly built binary search trees（随机建成的二叉搜索树）</span>
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **12.3-1**
 Give a recursive version of the TREE-INSERT procedure.
@@ -646,7 +646,7 @@ Suppose that instead of each node $x$ keeping the attribute $x.p$, pointing to $
 **12.3-6**
 When node $z$ in TREE-DELETE has two children, we could choose node $y$ as its predecessor rather than its successor. What other changes to TREE-DELETE would be necessary if we did so? Some have argued that a fair strategy, giving equal priority to predecessor and successor, yields better empirical performance. How might TREE-DELETE be changed to implement such a fair strategy?
 
-## Section 12.4 · Randomly built binary search trees（随机建成的二叉搜索树） <span style="color:#2471a3;">**[section]**</span>
+## Section 12.4 · Randomly built binary search trees（随机建成的二叉搜索树） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们已经说明，binary search tree（二叉搜索树）上的每一个 basic operation（基本操作）都在 $O(h)$ 时间内运行，其中 $h$ 是这棵树的 height（高度）。
 
@@ -663,7 +663,7 @@ When node $z$ in TREE-DELETE has two children, we could choose node $y$ as its p
 
 在本节中，我们将证明下面这个定理。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 12.4（定理 12.4）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 12.4（定理 12.4）</span>
 
 $n$ 个互异 key（键）上的一棵 randomly built binary search tree（随机建成的二叉搜索树）的 expected height（期望高度）是 $O(\lg n)$。
 
@@ -687,7 +687,7 @@ Z_{n,i} = \mathrm{I}\left\{R_n = i\right\}.
 \mathrm{E}\left[Z_{n,i}\right] = \frac{1}{n}, \qquad (12.1)
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页留下的设计问题是：Theorem 12.4 只说 expected height（期望高度）是 $O(\lg n)$，那个被 $O$ 吞掉的常数究竟是多少，为什么不能把它写成 $1$？
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页留下的设计问题是：Theorem 12.4 只说 expected height（期望高度）是 $O(\lg n)$，那个被 $O$ 吞掉的常数究竟是多少，为什么不能把它写成 $1$？
 >
 > 先钉住下界，才能判断「常数大不大」。$n$ 个 node（结点）的 binary tree（二叉树），第 $k$ 层最多容纳 $2^{k}$ 个 node（结点）；要有 $n$ 个 node（结点），就必须满足 $\sum_{k=0}^{h} 2^{k} = 2^{h+1}-1 \ge n$，于是任何 binary tree（二叉树）的 height（高度）都不小于 $\lfloor \lg n \rfloor$。这是信息论式的下界：height（高度）本质上是一个**编码长度**，每往下一层，能区分的 node（结点）数翻倍。randomly built binary search tree（随机建成的二叉搜索树）当然也受这条下界约束，但它的实际 height（高度）比下界高得多 —— 差别不在「平均每个 node（结点）挂几个孩子」，而在**最深的那个 node（结点）**。
 >
@@ -804,7 +804,7 @@ Y_n = \sum_{i=1}^{n} Z_{n,i}\left(2\cdot\max\left(Y_{i-1},\,Y_{n-i}\right)\right
 2^{\mathrm{E}\left[X_n\right]} \le \frac{1}{4}\binom{n+3}{3}.
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页真正想让人接受的一句话是：randomly built binary search tree（随机建成的二叉搜索树）与 randomized quicksort（随机化快速排序）**生成的是同一棵 recursive tree（递归树）**，所以同一个 permutation（排列）在两边做的事情字面相同 —— 于是 Theorem 12.4 的证明不必重算一遍比较次数，直接搬 Problem 7-3 一类结论即可。问题只剩下：这句话凭什么成立？
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页真正想让人接受的一句话是：randomly built binary search tree（随机建成的二叉搜索树）与 randomized quicksort（随机化快速排序）**生成的是同一棵 recursive tree（递归树）**，所以同一个 permutation（排列）在两边做的事情字面相同 —— 于是 Theorem 12.4 的证明不必重算一遍比较次数，直接搬 Problem 7-3 一类结论即可。问题只剩下：这句话凭什么成立？
 >
 > 机制要拆成两步。第一步，树的形状由「谁是 pivot（枢轴）」决定：quicksort（快速排序）每次在当前 subarray（子数组）里挑一个元素当 pivot（枢轴），把它左边的分到一组、右边的分到另一组，递归下去；而 TREE-INSERT 逐个 insertion（插入），第一个被 insertion（插入）的 key（键）成为 root（根），之后每个 key（键）沿着比较一路往下走，落在第一个「挡住它」的 key（键）的某个空位置。第二步，把两边对齐：如果把 insertion（插入）的顺序当作 pivot（枢轴）的选择顺序，那么「第 $k$ 个被 insertion（插入）的 key（键）」与「第 $k$ 次被选作 pivot（枢轴）的元素」是同一个 key（键）；它的 left subtree（左子树）恰好是「小于它、且在它之后被 insertion（插入）」的那批 key（键），也就是 partition（划分）后小于 pivot（枢轴）的那一组；right subtree（右子树）同理。归纳一步就得出：**两棵树的 shape（形状）完全相同**，因此 ancestor-descendant（祖先-后代）关系也相同，而「$a$ 与 $b$ 被比较过」两边都恰好等价于「$a$ 是 $b$ 的 ancestor（祖先）或反之」—— 比较的**集合**一样，比较的**次数**自然一样。
 >
@@ -833,7 +833,7 @@ E[X_n] = \frac{1}{4}\cdot\frac{(n+3)(n+2)(n+1)}{6} = \frac{n^3+6n^2+11n+6}{24}.
 
 对两边取 logarithm（对数），就得到 $E[X_n] = O(\lg n)$。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 12.4-1 Prove equation (12.3).
 
@@ -845,9 +845,9 @@ E[X_n] = \frac{1}{4}\cdot\frac{(n+3)(n+2)(n+1)}{6} = \frac{n^3+6n^2+11n+6}{24}.
 
 12.4-5 Consider RANDOMIZED-QUICKSORT operating on a sequence of n distinct input numbers. Prove that for any constant $k > 0$, all but $O(1/n^k)$ of the $n!$ input permutations yield an $O(n \lg n)$ running time.
 
-## Problems for Chapter 12（第 12 章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 12（第 12 章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 12-1 · Binary search trees with equal keys（带相等键的二叉搜索树） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 12-1 · Binary search trees with equal keys（带相等键的二叉搜索树） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Equal keys pose a problem for the implementation of binary search trees.
 
@@ -868,7 +868,7 @@ c. Keep a list of nodes with equal keys at $x$, and insert $z$ into the list.
 
 d. Randomly set $x$ to either $x.left$ or $x.right$. (Give the worst-case performance and informally derive the expected running time.)
 
-### Problem 12-2 · Radix trees（基数树） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 12-2 · Radix trees（基数树） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Given two strings $a = a_0a_1 \cdots a_p$ and $b = b_0b_1 \cdots b_q$, where each $a_i$ and each $b_j$ is in some ordered set of characters, we say that string $a$ is lexicographically less than string $b$ if either
 
@@ -880,7 +880,7 @@ For example, if $a$ and $b$ are bit strings, then $10100 < 10110$ by rule 1 (let
 
 The radix tree data structure shown in Figure 12.5 stores the bit strings 1011, 10, 011, 100, and 0. When searching for a key $a = a_0a_1 \cdots a_p$, we go left at a node of depth $i$ if $a_i = 0$ and right if $a_i = 1$. Let $S$ be a set of distinct bit strings whose lengths sum to $n$. Show how to use a radix tree to sort $S$ lexicographically in $\Theta(n)$ time. For the example in Figure 12.5, the output of the sort should be the sequence 0, 011, 10, 100, 1011.
 
-### Problem 12-3 · Average node depth in a randomly built binary search tree（随机建成二叉搜索树的平均结点深度） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 12-3 · Average node depth in a randomly built binary search tree（随机建成二叉搜索树的平均结点深度） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 In this problem, we prove that the average depth of a node in a randomly built binary search tree with n nodes is $O(\lg n)$. Although this result is weaker than that of Theorem 12.4, the technique we shall use reveals a surprising similarity between the building of a binary search tree and the execution of RANDOMIZED-QUICKSORT from Section 7.3.
 
@@ -923,7 +923,7 @@ P(n) = \frac{2}{n}\sum_{k=1}^{n-1} P(k) + \Theta(n) .
 
 e. Recalling the alternative analysis of the randomized version of quicksort given in Problem 7-3, conclude that $P(n) = O(n \lg n)$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 图 12.5 那句 "there is no need to store the keys in the nodes" 常被读成一条数据结构技巧，其实它是对**键空间**的断言：只要 key（键）取自 $\Sigma^{w}$（$w$ 是固定长度），从 root（根）到某 node（结点）的 simple path（简单路径）上的 edge label（边标签）拼起来就是这个 key（键）—— key（键）被「位置」编码了，于是不必再存一份。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 图 12.5 那句 "there is no need to store the keys in the nodes" 常被读成一条数据结构技巧，其实它是对**键空间**的断言：只要 key（键）取自 $\Sigma^{w}$（$w$ 是固定长度），从 root（根）到某 node（结点）的 simple path（简单路径）上的 edge label（边标签）拼起来就是这个 key（键）—— key（键）被「位置」编码了，于是不必再存一份。
 >
 > 先把三个东西分清。**binary trie（二叉 trie）**每层吃一个 bit（位），left child（左孩子）对应 0、right child（右孩子）对应 1，内部 node（结点）不存 key（键）；CLRS 的 radix tree（基数树）就是它。**radix tree（基数树）**在更宽用法里指「edge label（边标签）可为一整段字符串」的 trie（字典树）。**Patricia trie（Patricia trie）**（Morrison 1968）把只有一个 child（孩子）的 node（结点）链压成一条 edge（边），于是 node（结点）数从「总字符数」降到「key（键）数」——省的是 space（空间），不是 depth（深度）。
 >
@@ -964,7 +964,7 @@ At each recursive invocation of quicksort, we choose a random pivot element to p
 
 f. Describe an implementation of quicksort in which the comparisons to sort a set of elements are exactly the same as the comparisons to insert the elements into a binary search tree. (The order in which comparisons are made may differ, but the same comparisons must occur.)
 
-### Problem 12-4 · Number of different binary trees（不同二叉树的数目） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 12-4 · Number of different binary trees（不同二叉树的数目） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Let $b_n$ denote the number of different binary trees with $n$ nodes. In this problem, you will find a formula for $b_n$, as well as an asymptotic estimate.
 
@@ -1025,7 +1025,7 @@ Knuth [211] 对 simple binary search tree（简单二叉搜索树）以及它的
 
 第 12.4 节中界定 randomly built binary search tree（随机建成的二叉搜索树）的 expected height（期望高度）的那个 proof（证明）来自 Aslam [24]。Martínez 与 Roura [243] 给出了对 binary search tree（二叉搜索树）做 insert（插入）与 delete（删除）的 randomized algorithm（随机化算法），其中任一操作的结果都是一棵 random binary search tree（随机二叉搜索树）。不过，他们对 random binary search tree（随机二叉搜索树）的定义与本章的 randomly built binary search tree（随机建成的二叉搜索树）只略有不同。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Problem 12-4 要你算的量是一个纯计数问题：$n$ 个互异的 key（键）能构成多少棵形状互不相同的 binary tree（二叉树）？答案 $b_n = \frac{1}{n+1}\binom{2n}{n}$ 就是 Catalan number（Catalan 数）。它值得单独讲清，因为同一个数在「randomly built binary search tree（随机建成的二叉搜索树）」的分析里会以两种很容易混淆的身份出现。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Problem 12-4 要你算的量是一个纯计数问题：$n$ 个互异的 key（键）能构成多少棵形状互不相同的 binary tree（二叉树）？答案 $b_n = \frac{1}{n+1}\binom{2n}{n}$ 就是 Catalan number（Catalan 数）。它值得单独讲清，因为同一个数在「randomly built binary search tree（随机建成的二叉搜索树）」的分析里会以两种很容易混淆的身份出现。
 >
 > 递推先看结构。把 key（键）的 rank（秩）记为 $1, \ldots, n$。若 root（根）取的是第 $k+1$ 小的 key（键），则 left subtree（左子树）里恰好 $k$ 个 node（结点），right subtree（右子树）里 $n-1-k$ 个，两侧形状互不影响，于是
 >
@@ -1081,11 +1081,11 @@ Knuth [211] 对 simple binary search tree（简单二叉搜索树）以及它的
 <!-- page 329: 书页 308, Chapter 13 · Red-Black Trees（第 13 章 红黑树） -->
 > <span style="color:#7f8c8d;"> p 308 ｜ Chapter 13 · Red-Black Trees（第 13 章 红黑树）</span>
 
-## Chapter 13 · Red-Black Trees（第 13 章 红黑树） <span style="color:#2471a3;">**[section]**</span>
+## Chapter 13 · Red-Black Trees（第 13 章 红黑树） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 第 12 章表明，一棵 height（高度）为 $h$ 的 binary search tree（二叉搜索树）能够以 $O(h)$ 时间支持任何一种基本 dynamic-set operation（动态集合操作）——例如 SEARCH、PREDECESSOR、SUCCESSOR、MINIMUM、MAXIMUM、INSERT 与 DELETE。因此，只要 search tree（搜索树）的 height（高度）很小，这些 set operation（集合操作）就很快。然而，若它的 height（高度）很大，这些 set operation（集合操作）跑起来可能并不比一条 linked list（链表）更快。red-black tree（红黑树）是众多 search-tree scheme（搜索树方案）中的一种，这些 scheme（方案）让树保持 “balanced”（平衡的），以保证基本 dynamic-set operation（动态集合操作）在最坏情况下也只花 $O(\lg n)$ 时间。
 
-## Section 13.1 · Properties of red-black trees（红黑树的性质） <span style="color:#2471a3;">**[section]**</span>
+## Section 13.1 · Properties of red-black trees（红黑树的性质） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 一棵 red-black tree（红黑树）是一棵 binary search tree（二叉搜索树），每个 node（结点）额外多存 1 个 bit（位）：它的 color（颜色），取值或者为 RED、或者为 BLACK。red-black tree（红黑树）通过对从 root（根）到 leaf（叶结点）的任意 simple path（简单路径）上的 node（结点）color（颜色）施加约束，保证没有哪条这样的 simple path（简单路径）会比另一条长出两倍以上，于是这棵树是近似 “balanced”（平衡的）。
 
@@ -1116,7 +1116,7 @@ Knuth [211] 对 simple binary search tree（简单二叉搜索树）以及它的
 
 下面的 lemma（引理）说明了为什么 red-black tree（红黑树）能成为好的 search tree（搜索树）。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Lemma 13.1（引理 13.1）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Lemma 13.1（引理 13.1）</span>
 
 一棵有 $n$ 个 internal node（内部结点）的 red-black tree（红黑树），其 height（高度）至多为 $2\lg(n+1)$。
 
@@ -1152,7 +1152,7 @@ n \ge 2^{h/2}-1 .
 
 作为这个 lemma（引理）的直接推论，我们可以在 red-black tree（红黑树）上以 $O(\lg n)$ 时间实现 dynamic-set operation（动态集合操作）SEARCH、MINIMUM、MAXIMUM、SUCCESSOR 与 PREDECESSOR，因为其中每一个在 height（高度）为 $h$ 的 binary search tree（二叉搜索树）上都只要 $O(h)$ 时间（如第 12 章所示），而任何一棵含 $n$ 个 node（结点）的 red-black tree（红黑树）都是 height（高度）为 $O(\lg n)$ 的 binary search tree（二叉搜索树）。（当然，第 12 章算法中对 NIL 的引用必须换成 $T.nil$。）尽管第 12 章的算法 TREE-INSERT 与 TREE-DELETE 在输入为 red-black tree（红黑树）时以 $O(\lg n)$ 时间运行，它们并不直接支持 dynamic-set operation（动态集合操作）INSERT 与 DELETE，因为它们不保证修改之后的 binary search tree（二叉搜索树）仍然是 red-black tree（红黑树）。不过我们会在 13.3 节与 13.4 节看到，如何以 $O(\lg n)$ 时间支持这两个操作。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一注要回答的设计问题是：**怎样在不规定树形的前提下，为任意一棵含 $n$ 个 node（结点）的 search tree（搜索树）给出一个与树形无关的 height（高度）上界**？§12.4 给的是概率式答案——随机建成的 binary search tree（二叉搜索树）的 expected height（期望高度）是 $O(\lg n)$，可那只管“平均”与“高概率”，尾巴仍是 $\Theta(n)$。red-black tree（红黑树）走的是另一条路：它不直接约束 height（高度），而是给树配一个**能沿 path（路径）逐段相加的量**，再从“这个量的下界”反推出 height（高度）的上界。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一注要回答的设计问题是：**怎样在不规定树形的前提下，为任意一棵含 $n$ 个 node（结点）的 search tree（搜索树）给出一个与树形无关的 height（高度）上界**？§12.4 给的是概率式答案——随机建成的 binary search tree（二叉搜索树）的 expected height（期望高度）是 $O(\lg n)$，可那只管“平均”与“高概率”，尾巴仍是 $\Theta(n)$。red-black tree（红黑树）走的是另一条路：它不直接约束 height（高度），而是给树配一个**能沿 path（路径）逐段相加的量**，再从“这个量的下界”反推出 height（高度）的上界。
 >
 > 这个量就是 black-height（黑高）$\mathrm{bh}(x)$：从 $x$ 往下（不含 $x$）到 leaf（叶结点）的每条 simple path（简单路径）上的 black node（黑结点）数。它能被定义，完全靠 property 5（性质 5）——若各条 path（路径）上的 black node（黑结点）数不相等，这个数就取决于“你走的是哪条路”，根本不是 $x$ 的函数。所以 property 5（性质 5）不是装饰性约束，它是**“局部可加的量”得以存在的充要条件**：只有相等，$\mathrm{bh}(x)$ 才是一个数。
 >
@@ -1176,7 +1176,7 @@ n \ge 2^{h/2}-1 .
 >
 > 回到正文。Lemma 13.1（引理 13.1）之后正文立刻说 SEARCH、MINIMUM、MAXIMUM、SUCCESSOR、PREDECESSOR 都能在 $O(\lg n)$ 时间完成，推理正是“这些操作在 height（高度）为 $h$ 的 binary search tree（二叉搜索树）上只要 $O(h)$（第 12 章）＋ red-black tree（红黑树）的 height（高度）是 $O(\lg n)$”。但 INSERT 与 DELETE 不能照抄这一段，因为“改完之后还是不是 red-black tree（红黑树）”不是 Lemma 13.1（引理 13.1）能回答的问题——那是 §13.3 与 §13.4 的 fixup（修复）要处理的事。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **13.1-1**
 In the style of Figure 13.1(a), draw the complete binary search tree of height 3 on the keys $\{1, 2, \ldots, 15\}$. Add the NIL leaves and color the nodes in three different ways such that the black-heights of the resulting red-black trees are 2, 3, and 4.
@@ -1212,7 +1212,7 @@ What is the largest possible number of internal nodes in a red-black tree with b
 **13.1-7**
 Describe a red-black tree on $n$ keys that realizes the largest possible ratio of red internal nodes to black internal nodes. What is this ratio? What tree has the smallest possible ratio, and what is the ratio?
 
-## Section 13.2 · Rotations（旋转） <span style="color:#2471a3;">**[section]**</span>
+## Section 13.2 · Rotations（旋转） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 当 search-tree operation（搜索树操作）TREE-INSERT 与 TREE-DELETE 在一棵含 $n$ 个 key（键）的 red-black tree（红黑树）上运行时，它们花费 $O(\lg n)$ 时间。由于它们会修改树，结果可能违反 13.1 节列举的 red-black properties（红黑性质）。为恢复这些 property（性质），我们必须改变树中某些 node（结点）的 color（颜色），并且还要改变指针结构。
 
@@ -1247,7 +1247,7 @@ LEFT-ROTATE(T, x)
 
 图 13.3 给出了一个例子，说明过程 LEFT-ROTATE 如何修改一棵 binary search tree（二叉搜索树）。RIGHT-ROTATE 的代码与它对称。LEFT-ROTATE 与 RIGHT-ROTATE 都运行 $O(1)$ 时间。一次 rotation（旋转）只改变 pointer（指针）；node（结点）中其他所有属性都保持不变。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **13.2-1**
 Write pseudocode for RIGHT-ROTATE.
@@ -1273,7 +1273,7 @@ Show that any arbitrary $n$-node binary search tree can be transformed into any 
 **13.2-5** ?
 We say that a binary search tree $T_1$ can be right-converted to binary search tree $T_2$ if it is possible to obtain $T_2$ from $T_1$ via a series of calls to RIGHT-ROTATE. Give an example of two trees $T_1$ and $T_2$ such that $T_1$ cannot be right-converted to $T_2$. Then, show that if a tree $T_1$ can be right-converted to $T_2$, it can be right-converted using $O(n^2)$ calls to RIGHT-ROTATE.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一注要回答的设计问题是：**一次 left rotation（左旋）改掉了三对父子关系，凭什么它不会打乱任何一个 key（键）的次序**？答案不在“旋转写得小心”，而在**旋转作用的对象是 pointer（指针），而次序是 key（键）的一个与 pointer（指针）无关的性质**：binary-search-tree property（二叉搜索树性质）约束的是 key（键）之间的 relative order（相对次序），不是“谁挂在谁下面”。于是任何把 inorder（中序）序列保持不变的重连，都自动保持 binary-search-tree property（二叉搜索树性质）。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一注要回答的设计问题是：**一次 left rotation（左旋）改掉了三对父子关系，凭什么它不会打乱任何一个 key（键）的次序**？答案不在“旋转写得小心”，而在**旋转作用的对象是 pointer（指针），而次序是 key（键）的一个与 pointer（指针）无关的性质**：binary-search-tree property（二叉搜索树性质）约束的是 key（键）之间的 relative order（相对次序），不是“谁挂在谁下面”。于是任何把 inorder（中序）序列保持不变的重连，都自动保持 binary-search-tree property（二叉搜索树性质）。
 >
 > 把图 13.2 的两个构型并排看。旋转前：$x$ 在 $y$ 之上，$y$ 的 left subtree（左子树）是 $\beta$；旋转后：$y$ 在上，$x$ 成了 $y$ 的 left child（左孩子），而 $\beta$ 改挂到 $x$ 的 right（右）边。三块 subtree（子树）——$\alpha$（$x$ 的 left（左））、$\beta$（$y$ 的 left（左））、$\gamma$（$y$ 的 right（右））——内部的 node（结点）一个都没动，它们之间的 relative order（相对次序）由 binary-search-tree property（二叉搜索树性质）钉死为 $\alpha < x.key < \beta < y.key < \gamma$。旋转只做了一件事：把 $\beta$ 从 $y$ 的 left（左）挪到 $x$ 的 right（右）。旋转前后两句话在说同一件事——$\beta$ 中每个 key（键）都大于 $x.key$、小于 $y.key$，所以两句并不冲突，只是“隔着一个 node（结点）”与“直接相邻”的差别。
 >
@@ -1312,7 +1312,7 @@ We say that a binary search tree $T_1$ can be right-converted to binary search t
 
 **讲解图 4（图注）**：左旋前后中序都是 3,4,6,7,9,11,14,18,19；深度只有三档 —— x=11 与 α(9) 各 +1，y=18 与 γ(19) 各 −1，β(14) 不动
 
-## Section 13.3 · Insertion（插入） <span style="color:#2471a3;">**[section]**</span>
+## Section 13.3 · Insertion（插入） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 > <span style="color:#7f8c8d;">CLRS §13.3 Insertion, p.315</span>
 
@@ -1407,7 +1407,7 @@ a. 调用 RB-INSERT-FIXUP 时，$z$ 就是刚加入的那个红色 node（结点
 b. 若 $z.p$ 是 root（根），那么 $z.p$ 一开始就是黑色，且在调用 RB-INSERT-FIXUP 之前没有改变过。
 c. 我们已经看到，调用 RB-INSERT-FIXUP 时 property 1（性质 1）、property 3（性质 3）、property 5（性质 5）都成立。若树违反了 property 2（性质 2），那么这个红色的 root（根）必定是刚加入的 node（结点）$z$，而它是树中唯一的 internal node（内部结点）。由于 $z$ 的 parent（父结点）与两个孩子都是黑色的 sentinel（哨兵），树也不会同时违反 property 4（性质 4）。因此，这处对 property 2（性质 2）的违反是整棵树中唯一的一处违反。若树违反了 property 4（性质 4），那么由于 node（结点）$z$ 的孩子是黑色 sentinel（哨兵）、且在加入 $z$ 之前树没有别的违反，这处违反必定是因为 $z$ 与 $z.p$ 都是红色。而且，树不违反任何其他 red-black properties（红黑性质）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一节要回答的设计问题是：`RB-INSERT-FIXUP` 里为什么只有三个 case（情形）？两个二值判据——uncle（叔父）的颜色是红还是黑、$z$ 是左孩子还是右孩子——本该给出 $2\times 2=4$ 种组合，代码却写成了三个分支。被省掉的是哪一种组合，凭什么省掉是安全的？
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一节要回答的设计问题是：`RB-INSERT-FIXUP` 里为什么只有三个 case（情形）？两个二值判据——uncle（叔父）的颜色是红还是黑、$z$ 是左孩子还是右孩子——本该给出 $2\times 2=4$ 种组合，代码却写成了三个分支。被省掉的是哪一种组合，凭什么省掉是安全的？
 >
 > 先把两个判据摊成一张 decision table（判定表），行是输入组合，列是动作。行 A：uncle（叔父）红、$z$ 为左孩子，动作是 $z.p$ 着黑、$y$ 着黑、$z.p.p$ 着红、$z$ 上移到 $z.p.p$；行 B：uncle（叔父）红、$z$ 为右孩子，动作与行 A 逐条相同；行 C：uncle（叔父）黑、$z$ 为左孩子，动作是 $z.p$ 着黑、$z.p.p$ 着红、对 $z.p.p$ 右旋；行 D：uncle（叔父）黑、$z$ 为右孩子，动作是先把 $z$ 换到 $z.p$、再对 $z$ 左旋，然后接上行 C 的动作。判定表化简只有一条规则：**动作列完全相同的行合并**。A 与 B 的动作逐条相同，于是合成 case 1（情形 1）；C 与 D 的动作不同，不能合并，但 D 的动作恰好是「先把输入搬进 C 的定义域、再执行 C」，因此代码把它写成 fall-through（顺延）的顺序执行，也就是 case 2（情形 2）接着落进 case 3（情形 3）。
 >
@@ -1512,7 +1512,7 @@ case 2 与 case 3（情形 2、3）修好了那唯一一处 property 4（性质 
 
 RB-INSERT 的运行时间是多少？由于 $n$ 个 node（结点）的 red-black tree（红黑树）的 height（高度）为 $O(\lg n)$，RB-INSERT 的第 1–16 行耗时 $O(\lg n)$。在 RB-INSERT-FIXUP 中，while loop（while 循环）只在 case 1（情形 1）发生时重复，而那时指针 $z$ 沿树上升两层。因此 while loop（while 循环）可被执行的总次数是 $O(\lg n)$。于是 RB-INSERT 总共耗时 $O(\lg n)$。此外，它执行的 rotation（旋转）从不超过两次，因为一旦执行 case 2 或 case 3（情形 2 或 3），while loop（while 循环）就终止了。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **13.3-1**
 In line 16 of RB-INSERT, we set the color of the newly inserted node $z$ to red. Observe that if we had chosen to set $z$'s color to black, then property 4 of a red-black tree would not be violated. Why didn't we choose to set $z$'s color to black?
@@ -1532,7 +1532,7 @@ Consider a red-black tree formed by inserting $n$ nodes with RB-INSERT. Argue th
 **13.3-6**
 Suggest how to implement RB-INSERT efficiently if the representation for red-black trees includes no storage for parent pointers.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 本节分析里最容易被一眼跳过的是那句「它执行的 rotation（旋转）从不超过两次」。为什么是常数 2，而不是 $O(\lg n)$？while loop（while 循环）明明可以跑 $O(\lg n)$ 轮，如果每轮都旋转，总次数就该是 $O(\lg n)$。答案有两半：**并非每轮都付旋转**，而且**付旋转的那一轮一定是最后一轮**。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 本节分析里最容易被一眼跳过的是那句「它执行的 rotation（旋转）从不超过两次」。为什么是常数 2，而不是 $O(\lg n)$？while loop（while 循环）明明可以跑 $O(\lg n)$ 轮，如果每轮都旋转，总次数就该是 $O(\lg n)$。答案有两半：**并非每轮都付旋转**，而且**付旋转的那一轮一定是最后一轮**。
 >
 > 把计数写清楚。设某次插入的 RB-INSERT-FIXUP 共迭代 $m$ 轮，第 $i$ 轮执行 $r_i$ 次 rotation（旋转）。三个 case（情形）各自的行为是：case 1（情形 1）里 $r_i = 0$，只做三次重新着色，再把 $z$ 换成 $z.p.p$，即 depth（深度）减 2；case 2（情形 2）里 $r_i = 1$（一次 left rotation（左旋）），且执行完必然 fall through（顺延）进入 case 3（情形 3）；case 3（情形 3）里至多执行一次 right rotation（右旋），执行后 $z.p$ 变成黑色，while（循环）条件立刻失败，所以这一轮就是最后一轮。于是
 >

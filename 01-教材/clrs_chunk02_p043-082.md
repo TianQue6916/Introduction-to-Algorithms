@@ -11,7 +11,7 @@
 
 第 2 章中定义的算法 running time（运行时间）的 order of growth（增长阶数），给出了算法 efficiency（效率）的一种简单刻画，也让我们能够比较不同算法之间的相对 performance（性能）。一旦 input size（输入规模）$n$ 变得足够大，具有 $\Theta(n \lg n)$ 最坏情况运行时间的 merge sort（归并排序）就会胜过最坏情况运行时间为 $\Theta(n^2)$ 的 insertion sort（插入排序）。虽然我们有时能够确定一个算法的 exact running time（精确运行时间）——正如第 2 章对插入排序所做的那样——但为这点额外的 precision（精度）去付出计算代价通常并不值得。对于足够大的输入，精确运行时间中的 multiplicative constants（乘积常数）与 lower-order terms（低阶项）都会被输入规模自身的影响所支配。当我们考察那些大到使只有运行时间的增长阶数才相关的输入规模时，我们研究的就是算法的 asymptotic efficiency（渐近效率）。也就是说，我们关心的是：在输入规模无限增大的 limit（极限）意义下，算法的运行时间如何随输入规模的增大而增长。通常，一个在渐近意义上更高效的算法，对除极小输入之外的所有输入都会是最佳选择。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> "为精确运行时间付出计算代价并不值得"这句话的正确读法是：我们主动放弃了函数取值这一层信息，只保留 order of growth（增长阶数）这一层，于是两个 running time（运行时间）函数之间的关系就不再是普通相等，而是"在 constant factor（常数因子）内是同一个东西"。这种"同一个东西"的严格说法就是 equivalence relation（等价关系），而 Θ-notation（Θ 记号）给出的正是它 —— 这才是它能当等号用的原因。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> "为精确运行时间付出计算代价并不值得"这句话的正确读法是：我们主动放弃了函数取值这一层信息，只保留 order of growth（增长阶数）这一层，于是两个 running time（运行时间）函数之间的关系就不再是普通相等，而是"在 constant factor（常数因子）内是同一个东西"。这种"同一个东西"的严格说法就是 equivalence relation（等价关系），而 Θ-notation（Θ 记号）给出的正是它 —— 这才是它能当等号用的原因。
 >
 > 把定义摊开看：$f(n)=\Theta(g(n))$ 说的是存在正常数 $c_1$、$c_2$ 与 $n_0$，使 $n\ge n_0$ 时 $0\le c_1 g(n)\le f(n)\le c_2 g(n)$。要验证它是 equivalence relation（等价关系），三条性质都得从这串不等式里抠出来：自反性取 $c_1=c_2=1$、$n_0=1$ 即可；对称性只需把两个常数对调再取倒数，$1/c_1$、$1/c_2$ 仍是正常数，这一步正是定义里写"正的"常数的原因；传递性要把两对常数乘起来 —— 若 $f$ 被 $g$ 夹住、$g$ 又被 $h$ 夹住，则 $c_1c_1'h(n)\le f(n)\le c_2c_2'h(n)$，乘出来的仍是正常数。三条性质里唯一有技术含量的是传递性，而它的关键动作是乘法：只有乘法保证正常数集合封闭。
 >
@@ -27,7 +27,7 @@
 
 本章给出若干用于简化算法渐近分析的标准方法。下一节首先定义几种“asymptotic notation（渐近记号）”——我们已经见过的 Θ-notation（Θ 记号）就是其中一例。随后我们给出贯穿全书使用的若干 notational conventions（记号约定），最后回顾算法分析中常见函数的行为。
 
-### Section 3.1 · Asymptotic notation（渐近记号） <span style="color:#2471a3;">**[section]**</span>
+### Section 3.1 · Asymptotic notation（渐近记号） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们用来描述算法 asymptotic running time（渐近运行时间）的那些记号，是以 domain（定义域）为自然数集 $\mathbb{N} = \{0, 1, 2, \ldots\}$ 的 functions（函数）来定义的。这类记号很适合描述 worst-case running-time function（最坏情况运行时间函数）$T(n)$，它通常只在整数 input size 上有定义。不过，我们有时也会发现，以多种方式对渐近记号加以 abuse（滥用）反而更方便。
 
@@ -40,7 +40,7 @@
 
 （承上页）例如，我们可能把记号 extend（扩展）到 real numbers（实数）的 domain（定义域）上，或者相反地把它 restrict（限制）到自然数的某个 subset（子集）上。不过我们应当确保真正理解该记号的 precise meaning（精确含义），这样在 abuse（滥用）它时才不至于 misuse（误用）。本节定义基本的渐近记号，并介绍一些常见的滥用方式。
 
-### Asymptotic notation, functions, and running times（渐近记号、函数与运行时间） <span style="color:#2471a3;">**[section]**</span>
+### Asymptotic notation, functions, and running times（渐近记号、函数与运行时间） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们主要用渐近记号来描述算法的 running times（运行时间），比如说插入排序的最坏情况运行时间是 $\Theta(n^2)$。然而，渐近记号实际上作用于 functions（函数）。回想一下，我们把插入排序的最坏情况运行时间刻画为 $an^2 + bn + c$，其中 $a$、$b$、$c$ 为 constants（常数）。当我们写下“插入排序的运行时间是 $\Theta(n^2)$”时，其实是抽象掉了这个函数的某些细节。由于渐近记号作用于函数，我们所写的 $\Theta(n^2)$ 对应的其实是函数 $an^2 + bn + c$，只是在这个情形下它恰好刻画了插入排序的最坏情况运行时间。
 
@@ -48,7 +48,7 @@
 
 即便我们用渐近记号来刻画算法的运行时间，也需要弄清指的是哪一种运行时间。有时我们关心的是 worst-case running time（最坏情况运行时间）；但更常见的情况是，我们希望刻画无论输入如何的运行时间。换句话说，我们常常想做出一个覆盖所有 inputs（输入）、而不只是最坏情况的 blanket statement（概括性论断）。我们将会看到一些非常适合刻画“无论输入为何”之运行时间的渐近记号。
 
-### Θ-notation（Θ 记号） <span style="color:#2471a3;">**[definition]**</span>
+### Θ-notation（Θ 记号） <span style="color:#2471a3;font-weight:bold;">[definition]</span>
 
 在第 2 章中，我们求得插入排序的最坏情况运行时间是 $T(n) = \Theta(n^2)$。现在来定义这个记号的含义。对一个给定的函数 $g(n)$，我们用 $\Theta(g(n))$ 表示如下函数集合：
 
@@ -99,7 +99,7 @@ c_1 \le \frac{1}{2} - \frac{3}{n} \le c_2.
 
 任取常数 $c_2 \ge 1/2$，就能让右侧不等式对任意 $n \ge 1$ 成立；同样，任取常数 $c_1 \le 1/14$，就能让左侧不等式对任意 $n \ge 7$ 成立。于是，取 $c_1 = 1/14$、$c_2 = 1/2$、$n_0 = 7$，即可验证 $\frac{1}{2}n^2 - 3n = \Theta(n^2)$。当然，这些常数还存在其他取法，但关键在于确实存在某种取法。还要注意，这些常数依赖于函数 $\frac{1}{2}n^2 - 3n$ 本身；属于 $\Theta(n^2)$ 的另一个函数，通常需要不同的常数。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 把这个证明提炼成可复用的模板，命名为「常数对 $c_1$、$c_2$ 夹逼」，但模板的价值不在三步本身，而在三步之间的依赖顺序：先把 $n_0$ 钉住，$c_1$ 与 $c_2$ 才有可行域；反过来先猜常数再找 $n_0$，等于在没有定义域的式子上解不等式。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 把这个证明提炼成可复用的模板，命名为「常数对 $c_1$、$c_2$ 夹逼」，但模板的价值不在三步本身，而在三步之间的依赖顺序：先把 $n_0$ 钉住，$c_1$ 与 $c_2$ 才有可行域；反过来先猜常数再找 $n_0$，等于在没有定义域的式子上解不等式。
 >
 > 机制值得逐句拆。除以 $n^2$ 之后，原来的三方夹逼变成 $c_1\le\frac12-\frac3n\le c_2$，中间那个量是关于 $n$ 的单调函数，一端趋于 $\frac12$、另一端在 $n$ 小时趋于负无穷。于是上界一侧几乎白送：取 $c_2=\frac12$，右边对一切 $n\ge 1$ 成立，因为减项只会把左边拉小。真正的战场在下界一侧：减项把函数往下拉，你必须在一个"足够大"的 $n$ 之后才开始估，这就是 $n_0$ 必须先进场的原因。$c_1=\frac1{14}$ 正是把 $n\ge 7$ 代入所得的下确界 $\frac12-\frac37$，它不是猜出来的，是被 $n_0$ 算出来的。
 >
@@ -134,7 +134,7 @@ c_1 \le \frac{1}{2} - \frac{3}{n} \le c_2.
 
 > <span style="color:#7f8c8d;">注 2（原书脚注）：真正的问题在于，我们日常的函数记法并不区分 functions（函数）与函数 values（值）。在 λ-calculus（λ 演算）中，函数的 parameters（参数）是明确给出的：函数 $n^2$ 可以写成 $\lambda n.\, n^2$，甚至写成 $\lambda r.\, r^2$。然而，采用更严格的记法会使 algebraic manipulations（代数演算）复杂化，所以我们选择容忍这一滥用。</span>
 
-### O-notation（O 记号） <span style="color:#2471a3;">**[definition]**</span>
+### O-notation（O 记号） <span style="color:#2471a3;font-weight:bold;">[definition]</span>
 
 Θ-notation 从上下两个方向渐近地 bound（约束）一个函数。当我们只有 asymptotic upper bound（渐近上界）时，就使用 O-notation。对一个给定的函数 $g(n)$，我们用 $O(g(n))$（读作 “big-oh of g of n”，有时也简读作 “oh of g of n”）表示如下函数集合：
 
@@ -161,7 +161,7 @@ O(g(n)) = \{\, f(n) : \text{there exist positive constants } c \text{ and } n_0 
 
 严格地说，说“插入排序的运行时间是 $O(n^2)$”是一种 abuse（滥用），因为对给定的 $n$，实际运行时间会随规模为 $n$ 的具体输入而变化。当我们说“运行时间是 $O(n^2)$”时，意思是：存在某个属于 $O(n^2)$ 的函数 $f(n)$，使得对任意 $n$ 值，无论选取规模为 $n$ 的哪个具体输入，该输入上的运行时间都以 $f(n)$ 的值为上界。等价地说，我们的意思是最坏情况运行时间是 $O(n^2)$。
 
-### Ω-notation（Ω 记号） <span style="color:#2471a3;">**[definition]**</span>
+### Ω-notation（Ω 记号） <span style="color:#2471a3;font-weight:bold;">[definition]</span>
 
 正如 O-notation 给出函数的 asymptotic upper bound，Ω-notation 给出的是 asymptotic lower bound（渐近下界）。对一个给定的函数 $g(n)$，我们用 $\Omega(g(n))$（读作 “big-omega of g of n”，有时也简读作 “omega of g of n”）表示如下函数集合：
 
@@ -173,13 +173,13 @@ O(g(n)) = \{\, f(n) : \text{there exist positive constants } c \text{ and } n_0 
 
 从我们目前已见过的这些渐近记号的定义出发，容易证明下面这个重要的定理（见 Exercise 3.1-5）。
 
-#### Theorem 3.1（定理 3.1） <span style="color:#2471a3;">**[theorem]**</span>
+#### Theorem 3.1（定理 3.1） <span style="color:#2471a3;font-weight:bold;">[theorem]</span>
 
 对任意两个函数 $f(n)$ 与 $g(n)$，有：$f(n) = \Theta(g(n))$ 当且仅当 $f(n) = O(g(n))$ 且 $f(n) = \Omega(g(n))$。
 
 作为应用该定理的一个例子：我们对任意常数 $a$、$b$、$c$（其中 $a > 0$）证明 $an^2 + bn + c = \Theta(n^2)$ 的过程，立即蕴含 $an^2 + bn + c = \Omega(n^2)$ 以及 $an^2 + bn + c = O(n^2)$。在实际中，与其像本例这样用 Theorem 3.1 从渐近紧确界导出渐近上界与下界，我们通常反过来用它从渐近上界与下界证明渐近紧确界。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> "O 与 Ω 拼起来就是 Θ"看起来是同义反复，其实它的每一半都依赖定义里那两个容易被当成装饰的条件：常数必须为正、函数必须渐近非负。定理本身不难，难的是看清哪条前提在某一步放缩里真的被用到了 —— 这才是"先证后信"的意思。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> "O 与 Ω 拼起来就是 Θ"看起来是同义反复，其实它的每一半都依赖定义里那两个容易被当成装饰的条件：常数必须为正、函数必须渐近非负。定理本身不难，难的是看清哪条前提在某一步放缩里真的被用到了 —— 这才是"先证后信"的意思。
 >
 > 先把量词摆正。$f=\Theta(g)$ 给的是"存在 $c_1,c_2,n_0$ 使三方夹逼成立"，$f=O(g)$ 给的是"存在 $c,n_0$ 使上方不等式成立"，$f=\Omega(g)$ 给的是"存在 $c,n_0$ 使下方不等式成立"。从左推右只需把同一个 $c_1$、$c_2$ 分别当作两个单边常数交出去，$n_0$ 也照抄。从右推左则要做一次合并：$O$ 侧给的 $n_0'$ 与 Ω 侧给的 $n_0''$ 可能不同，取两者较大者，两个不等式就在同一条射线上同时成立，再令 $c_1$ 取自 Ω 侧、$c_2$ 取自 O 侧即可。整个证明的技术内容只有"取 max"这一个动作，但缺了它，两个界就不在同一定义域上。
 >
@@ -206,13 +206,13 @@ O(g(n)) = \{\, f(n) : \text{there exist positive constants } c \text{ and } n_0 
 
 插入排序的运行时间因此同时属于 $\Omega(n)$ 与 $O(n^2)$，因为它可以落在 $n$ 的 linear function（线性函数）与 quadratic function（二次函数）之间的任何位置。而且这两个界在渐近意义上已经尽可能 tight（紧）：例如，插入排序的运行时间不是 $\Omega(n^2)$，因为存在某个输入使插入排序以 $\Theta(n)$ 时间运行（例如输入已经有序时）。然而，说插入排序的最坏情况运行时间是 $\Omega(n^2)$ 却并不矛盾，因为确实存在某个输入会使算法花费 $\Omega(n^2)$ 的时间。
 
-### Asymptotic notation in equations and inequalities（等式与不等式中的渐近记号） <span style="color:#2471a3;">**[section]**</span>
+### Asymptotic notation in equations and inequalities（等式与不等式中的渐近记号） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们已经见过如何在数学 formula（公式）内部使用渐近记号。例如，在引入 O-notation 时我们写过 “$n = O(n^2)$”；我们也可以写 $2n^2 + 3n + 1 = 2n^2 + \Theta(n)$。那么该如何解释这类公式呢？
 
 当渐近记号单独地（即不在更大的公式之内）出现在 equation（等式）或 inequality（不等式）的 right-hand side（右端）时，比如 $n = O(n^2)$，我们已经把 equal sign（等号）定义为 set membership（集合隶属关系）：$n \in O(n^2)$。然而一般地，当渐近记号出现在一个公式之中时，我们把它解释为代表某个 anonymous function（匿名函数）——一个我们懒得为其命名的函数。例如，公式 $2n^2 + 3n + 1 = 2n^2 + \Theta(n)$ 的意思是 $2n^2 + 3n + 1 = 2n^2 + f(n)$，其中 $f(n)$ 是集合 $\Theta(n)$ 中的某个函数。在本例中，我们取 $f(n) = 3n + 1$，它确实属于 $\Theta(n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> anonymous function（匿名函数）不是新发明的语法糖，而是你在 6.042J 里学过的量词缩写：渐近记号就是携带存在量词的占位符，写它的时候你承认"这里还差一个函数没命名"，正如积分号里写 $f$ 时不必先给它一个名字。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> anonymous function（匿名函数）不是新发明的语法糖，而是你在 6.042J 里学过的量词缩写：渐近记号就是携带存在量词的占位符，写它的时候你承认"这里还差一个函数没命名"，正如积分号里写 $f$ 时不必先给它一个名字。
 >
 > 严格展开一遍：$2n^2+3n+1=2n^2+\Theta(n)$ 的准确意思是"存在 $f\in\Theta(n)$，使得对一切 $n$ 有 $2n^2+3n+1=2n^2+f(n)$"。这里 $f$ 的身份是明确的 —— 把两边相减得 $f(n)=3n+1$，而 $3n+1\in\Theta(n)$ 可以当场验证：$3n\le 3n+1\le 4n$ 在 $n\ge 1$ 时成立，所以取 $c_1=3$、$c_2=4$、$n_0=1$ 即可。注意"$f$ 属于集合 $O(g)$"与"存在常数 $c$ 与 $n_0$"是同一件事的两种写法：集合定义里的那些常数本身就是被存在量词约束的，所以换一种记法并没有换掉信息。
 >
@@ -296,7 +296,7 @@ O-notation 与 o-notation 的 definitions（定义）很相似。主要 differen
 
 有些作者用这个 limit（极限）作为 o-notation 的 definition（定义）；而本书的定义还额外要求 anonymous functions 是 asymptotically nonnegative（渐近非负）的。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 式 (3.1) 对你正在学的 100B 实分析来说是老朋友：$f=o(g)$ 就是 $f/g\to 0$，可以直接调用极限的 $\varepsilon$-$N$ 语言 —— 对任意 $\varepsilon>0$，存在 $n_0$，使得 $n\ge n_0$ 时 $|f(n)/g(n)|<\varepsilon$。把书里集合定义中的"任意常数 $c>0$"读成"任意 $\varepsilon>0$"，两条定义逐字相同，只差一个绝对值。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 式 (3.1) 对你正在学的 100B 实分析来说是老朋友：$f=o(g)$ 就是 $f/g\to 0$，可以直接调用极限的 $\varepsilon$-$N$ 语言 —— 对任意 $\varepsilon>0$，存在 $n_0$，使得 $n\ge n_0$ 时 $|f(n)/g(n)|<\varepsilon$。把书里集合定义中的"任意常数 $c>0$"读成"任意 $\varepsilon>0$"，两条定义逐字相同，只差一个绝对值。
 >
 > 值得盯住的是量词顺序。$o$ 的定义是 $\forall c>0\ \exists n_0\ \forall n\ge n_0$，$n_0$ 允许依赖 $c$；若把两个量词交换成 $\exists n_0\ \forall c>0$，那就要求同一个 $n_0$ 对所有 $c$ 都管用 —— 这不可能，因为 $c$ 可以取任意小，比值迟早跌破它。这个"$\forall$ 在前还是 $\exists$ 在前"的分野，你在 6.042J 见过它作为"逐点"与"一致"的差别，在实分析里它就是普通收敛与一致收敛的差别。
 >
@@ -361,7 +361,7 @@ Symmetry（对称性）：$f(n) = \Theta(g(n))$ 当且仅当 $g(n) = \Theta(f(n)
 
 Transpose symmetry（转置对称）：$f(n) = O(g(n))$ 当且仅当 $g(n) = \Omega(f(n))$；$f(n) = o(g(n))$ 当且仅当 $g(n) = \omega(f(n))$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> transpose symmetry（转置对称）$f=O(g)\Leftrightarrow g=\Omega(f)$ 看似平凡，其实是一个可以逐字推导的代数恒等式，而且推导过程中只用到一个动作：取倒数。把 $f=O(g)$ 的定义 $f(n)\le c\,g(n)$ 变形为 $f(n)/g(n)\le c$，两边取倒数得 $g(n)/f(n)\ge 1/c$ —— 量词"存在 $c>0$"在这一步自动保持，因为 $1/c$ 仍是正常数。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> transpose symmetry（转置对称）$f=O(g)\Leftrightarrow g=\Omega(f)$ 看似平凡，其实是一个可以逐字推导的代数恒等式，而且推导过程中只用到一个动作：取倒数。把 $f=O(g)$ 的定义 $f(n)\le c\,g(n)$ 变形为 $f(n)/g(n)\le c$，两边取倒数得 $g(n)/f(n)\ge 1/c$ —— 量词"存在 $c>0$"在这一步自动保持，因为 $1/c$ 仍是正常数。
 >
 > 这条推导暴露了"渐近为正"这个前提真正的用处：取倒数要求 $f$、$g$ 不为零且同号，否则不等号方向翻转、$1/c$ 也可能不是正常数。所以书上那句"凡进渐近记号的函数都渐近为正"不是洁癖，而是这块地基的一部分 —— 抽掉它，转置对称就不再是一条可以自由使用的规则。
 >
@@ -395,12 +395,12 @@ Trichotomy（三分律）：对任意两个实数 $a$ 与 $b$，以下三种情�
 
 尽管任意两个实数都是 comparable（可比较）的，却并非所有 function 都是 asymptotically comparable（渐近可比较）的。也就是说，对两个函数 $f(n)$ 与 $g(n)$，有可能 $f(n) = O(g(n))$ 与 $f(n) = \Omega(g(n))$ 两者都不成立。例如，我们无法用 asymptotic notation 来比较 function $n$ 与 $n^{1+\sin n}$，因为 $n^{1+\sin n}$ 中的 exponent（指数）在 0 与 2 之间 oscillates（振荡），并取遍其间的所有值。
 
-**Exercises（习题）** <span style="color:#2471a3;">**[exercise]**</span>
+**Exercises（习题）** <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **3.1-1**
 Let $f(n)$ and $g(n)$ be asymptotically nonnegative functions. Using the basic definition of $\Theta$-notation, prove that $\max(f(n), g(n)) = \Theta(f(n) + g(n))$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这道习题背后藏着一组值得记住的 min/max 运算法则，而它的证明只是「常数对夹逼」模板的第二次演出：找一对常数，把 $\max(f,g)$ 从上下两边夹进 $f+g$ 的常数倍里，动作与注 2 完全一致。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这道习题背后藏着一组值得记住的 min/max 运算法则，而它的证明只是「常数对夹逼」模板的第二次演出：找一对常数，把 $\max(f,g)$ 从上下两边夹进 $f+g$ 的常数倍里，动作与注 2 完全一致。
 >
 > 先看两条不等式，它们逐点成立、与 $n$ 无关：因为 $f$、$g$ 渐近非负，所以 $f\le f+g$ 且 $g\le f+g$，取逐点最大得 $\max(f,g)\le f+g$，这是上界，$c_2=1$。下界要动一下手：$\max\ge f$ 与 $\max\ge g$ 两式相加得 $2\max\ge f+g$，于是 $\max\ge\frac12(f+g)$，$c_1=\frac12$。两条合起来就是 $\frac12(f+g)\le\max(f,g)\le f+g$，$n_0$ 取使非负成立的那个值即可。
 >
@@ -438,7 +438,7 @@ Show that for any real constants $a$ and $b$, where $b > 0$,
 
 ### Section 3.1 · Asymptotic Notation（渐近记号）（续）
 
-**Exercises（习题）**（续） <span style="color:#2471a3;">**[exercise]**</span>
+**Exercises（习题）**（续） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **3.1-3**
 Explain why the statement, "The running time of algorithm A is at least $O(n^2)$," is meaningless.
@@ -464,7 +464,7 @@ O(g(n,m)) = \{ f(n,m) : \text{there exist positive constants } c, n_0, \text{ an
 
 Give corresponding definitions for $\Omega(g(n, m))$ and $\Theta(g(n, m))$.
 
-### Section 3.2 · Standard Notations and Common Functions（标准记号与常用函数） <span style="color:#2471a3;">**[section]**</span>
+### Section 3.2 · Standard Notations and Common Functions（标准记号与常用函数） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本节 review（回顾）一些 standard mathematical functions（标准数学函数）与 notations（记号），并探讨它们之间的 relationships（关系）。本节还展示了 asymptotic notations 的使用方法。
 
@@ -513,7 +513,7 @@ x - 1 < \lfloor x \rfloor \le x \le \lceil x \rceil < x + 1 \tag{3.3}
 \left\lfloor \frac{a}{b} \right\rfloor \ge \frac{a - b + 1}{b} \tag{3.7}
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 恒等式 (3.4)--(3.7) 都能用同一个可复用的手法两行证掉，我叫它「区间夹逼展开法」：把取整表达式翻译成"$x$ 落在端点全为整数的哪个区间"，端点整数时取整被冻结，于是嵌套结构可以逐层剥开。它成立的全部秘密在于起手式 (3.3)：$x-1<\lfloor x\rfloor\le x\le\lceil x\rceil<x+1$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 恒等式 (3.4)--(3.7) 都能用同一个可复用的手法两行证掉，我叫它「区间夹逼展开法」：把取整表达式翻译成"$x$ 落在端点全为整数的哪个区间"，端点整数时取整被冻结，于是嵌套结构可以逐层剥开。它成立的全部秘密在于起手式 (3.3)：$x-1<\lfloor x\rfloor\le x\le\lceil x\rceil<x+1$。
 >
 > 以 (3.4) 为例走一遍。记 $k=\lceil x/a\rceil$，由定义得 $k-1<x/a\le k$；两边乘正数 $a$ 不改方向，得 $a(k-1)<x\le ak$；再除以正数 $ab$，得 $k-1<\frac{x}{ab}\le k$。而这条式子恰好就是"$\lceil x/(ab)\rceil=k$"的定义，证完。全过程的唯一动作是"乘正数、除正数"，这也是为什么要事先声明 $a$、$b$ 为正 —— 若 $a<0$，不等号翻转，第二步就废了。
 >
@@ -685,7 +685,7 @@ a^{\log_b c} &= c^{\log_b a},
 
 根据 equation (3.15)（式 (3.15)），把对数的 base（底）从一个常数换成另一个常数，只会让 logarithm（对数）的值改变一个 constant factor（常数因子）；因此当我们在意的是增长阶数、不关心常数因子时——例如在 O-notation（O 记号）中——我们常常直接使用记号 $\lg n$。Computer scientist（计算机科学家）觉得 2 是最自然的对数之底，因为太多的 algorithms（算法）与 data structures（数据结构）都涉及把一个问题 split（拆分）成两部分。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> "底数无关"的依据就是式 (3.15) 最后一条 $\log_b a=\frac{\log_c a}{\log_c b}$：换底只是除以一个常数 $\log_c b$，而 Θ 与 O 恰好对常数因子免疫。但这句结论有一个极易被套错的边界：它只对 logarithm（对数）成立，对 exponential（指数）完全不成立。分不清这两者，后面的比较就会一路错下去。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> "底数无关"的依据就是式 (3.15) 最后一条 $\log_b a=\frac{\log_c a}{\log_c b}$：换底只是除以一个常数 $\log_c b$，而 Θ 与 O 恰好对常数因子免疫。但这句结论有一个极易被套错的边界：它只对 logarithm（对数）成立，对 exponential（指数）完全不成立。分不清这两者，后面的比较就会一路错下去。
 >
 > 先把代数走一遍。$\log_b n=\frac{\ln n}{\ln b}$，于是 $\log_b n$ 与 $\ln n$ 相差因子 $1/\ln b$，与 $\lg n$ 相差 $1/\lg b$；三者互为常数倍，因此同属一个 equivalence class（等价类）。正因为如此，算法书干脆统一用 $\lg n$，省掉每次标注底数的麻烦 —— 这不是约定俗成的偷懒，而是等价性给了你选择的自由。
 >
@@ -731,7 +731,7 @@ $\ln(1+x)$ 有一个简单的 series expansion（级数展开），当 $|x| < 1$
 
 也就是说，任何正的 polynomial function（多项式函数）的增长都快于任何 polylogarithmic function（多项对数函数）。
 
-### Factorials（阶乘） <span style="color:#2471a3;">**[section]**</span>
+### Factorials（阶乘） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 记号 $n!$（读作 “$n$ factorial（阶乘）”）对所有整数 $n \ge 0$ 定义为：
 
@@ -749,7 +749,7 @@ n! = \sqrt{2\pi n}\left(\frac{n}{e}\right)^n \left(1 + \Theta\left(\frac{1}{n}\r
 
 其中 $e$ 是 natural logarithm（自然对数）的底。它给出了一个更紧的 upper bound（上界），同时也给出了一个 lower bound（下界）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 式 (3.18) 的来历可以接到你正在学的 100B：把 $\ln n!$ 写成求和，用积分把它夹住，只能得到 $n\ln n-n+O(\ln n)$；那个看起来"多余"的 $\sqrt{2\pi n}$ 拿不出来，必须靠 Wallis 型积分 $W_n=\int_0^{\pi}\sin^{n}x\,dx$ 的递推另开一条线，再从两条线合拢时把常数 $\sqrt{2\pi}$ 解出来。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 式 (3.18) 的来历可以接到你正在学的 100B：把 $\ln n!$ 写成求和，用积分把它夹住，只能得到 $n\ln n-n+O(\ln n)$；那个看起来"多余"的 $\sqrt{2\pi n}$ 拿不出来，必须靠 Wallis 型积分 $W_n=\int_0^{\pi}\sin^{n}x\,dx$ 的递推另开一条线，再从两条线合拢时把常数 $\sqrt{2\pi}$ 解出来。
 >
 > 机制分三段。第一段是求和换积分：$\ln n!=\sum_{k=1}^{n}\ln k$ 是 $\int_1^{n}\ln x\,dx$ 的右端点 Riemann 和，而 $\ln$ 是凹函数，右和偏大，偏差累积起来是 $\frac12\ln n$ 量级 —— 这一步只给得出"$n^{n}e^{-n}$ 乘上一个 $n$ 的幂"这个形状，说不清幂次是多少。第二段是 Wallis：$W_n$ 单调递减且 $W_{n}=\frac{n-1}{n}W_{n-2}$，把它与 $W_{n-1}$ 的比值夹住，就能反解出 $\lim \frac{(2n)!!^{2}}{(2n+1)!!^{2}}\cdot\frac{1}{n}=\pi$ 这类极限。第三段是把两段合起来：求和那边留下一个待定常数 $c$，Wallis 那边恰好把它钉成 $\sqrt{2\pi}$。
 >
@@ -794,7 +794,7 @@ n! = \sqrt{2\pi n}\left(\frac{n}{e}\right)^n e^{\alpha_n} \tag{3.20}
 \frac{1}{12n+1} < \alpha_n < \frac{1}{12n} \tag{3.21}
 ```
 
-### Functional Iteration（函数迭代） <span style="color:#2471a3;">**[section]**</span>
+### Functional Iteration（函数迭代） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们用记号 $f^{(i)}(n)$ 表示把 function（函数）$f(n)$ 对初始值 $n$ iteratively applied（迭代应用）$i$ 次。形式化地说，设 $f(n)$ 是定义在实数上的函数。对非负整数 $i$，我们 recursively define（递归定义）：
 
@@ -804,7 +804,7 @@ f^{(i)}(n) = \begin{cases} n & \text{if } i = 0, \\ f\left(f^{(i-1)}(n)\right) &
 
 例如，若 $f(n) = 2n$，则 $f^{(i)}(n) = 2^i n$。
 
-### The Iterated Logarithm Function（迭代对数函数） <span style="color:#2471a3;">**[section]**</span>
+### The Iterated Logarithm Function（迭代对数函数） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们用记号 $\lg^* n$（读作 “log star of $n$”）来表示 iterated logarithm（迭代对数），其定义如下。令 $\lg^{(i)} n$ 就是上文定义的 $f^{(i)}(n)$，其中 $f(n) = \lg n$。由于非正数的对数没有定义，$\lg^{(i)} n$ 仅在 $\lg^{(i-1)} n > 0$ 时才有定义。务必区分 $\lg^{(i)} n$（从 argument（自变量）$n$ 开始连续应用 $i$ 次对数函数）与 $\lg^i n$（$n$ 的对数的 $i$ 次幂）。然后我们把迭代对数函数定义为：
 
@@ -829,7 +829,7 @@ f^{(i)}(n) = \begin{cases} n & \text{if } i = 0, \\ f\left(f^{(i-1)}(n)\right) &
 
 由于可观测宇宙（observable universe）中的原子（atom）数量估计约为 $10^{80}$，远小于 $2^{65536}$，因此我们很少会遇到使 $\lg^* n > 5$ 的 input size（输入规模）$n$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> $\lg^{*}n$ 度量的是"要把一个数反复取对数压到不超过 $1$，需要压几轮"，也就是"2 的幂塔的高度"反过来读。塔每加一层，$\lg^{*}$ 只加 $1$；所以它的值不是"增长得慢"，而是"几乎不动"。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> $\lg^{*}n$ 度量的是"要把一个数反复取对数压到不超过 $1$，需要压几轮"，也就是"2 的幂塔的高度"反过来读。塔每加一层，$\lg^{*}$ 只加 $1$；所以它的值不是"增长得慢"，而是"几乎不动"。
 >
 > 定义摆一遍：$\lg^{(i)}n$ 表示对 $n$ 连取 $i$ 次对数，$\lg^{*}n=\min\{i\ge 0:\lg^{(i)}n\le 1\}$。注意区分 $\lg^{(i)}n$（复合 $i$ 次）与 $\lg^{i}n$（对数的 $i$ 次幂），这两个符号在排版上只差一点，含义差一个世界。用塔来读最直观：$2=2^{1}$ 时 $\lg^{*}=1$，$4=2^{2}$ 时是 $2$，$16=2^{2^{2}}$ 时是 $3$，$65536=2^{2^{2^{2}}}$ 时是 $4$ —— 每读一层塔加一。
 >
@@ -847,7 +847,7 @@ f^{(i)}(n) = \begin{cases} n & \text{if } i = 0, \\ f\left(f^{(i-1)}(n)\right) &
 >
 > 收束回正文：以后遇到"某个算法几乎线性、代价里带一个奇怪的小因子"的分析，先想是不是 $\lg^{*}$ 或 $\alpha$ 藏在里面；再想它为什么能这么小 —— 答案永远是"每轮指数式压缩"，而不是"算法特别聪明"。
 
-### Fibonacci Numbers（斐波那契数） <span style="color:#2471a3;">**[section]**</span>
+### Fibonacci Numbers（斐波那契数） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们用如下 recurrence（递归式）来 define（定义）Fibonacci numbers（斐波那契数）：
 
@@ -877,7 +877,7 @@ x^2 = x + 1 \tag{3.23}
 \widehat{\phi} = \frac{1-\sqrt{5}}{2} = -0.61803\ldots
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> golden ratio（黄金比率）的历史比一般人以为的更老，但历史只管它"长什么样"，真正管用它的是方程 $x^2=x+1$ —— 那一行代数才是 $\phi$ 的现代身份证，其余性质都能从它推出来。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> golden ratio（黄金比率）的历史比一般人以为的更老，但历史只管它"长什么样"，真正管用它的是方程 $x^2=x+1$ —— 那一行代数才是 $\phi$ 的现代身份证，其余性质都能从它推出来。
 >
 > 先把定义式当作起点。把线段按"整段比大段等于大段比小段"切开，设整段为 $1$、大段为 $x$，则小段是 $1-x$，条件写成 $\frac{1}{x}=\frac{x}{1-x}$，交叉相乘得 $x^{2}+x-1=0$ 的变形 $x^{2}=x+1$，正根就是 $\phi=\frac{1+\sqrt5}{2}=1.61803\ldots$。同一条二次方程还有负根 $\widehat{\phi}=\frac{1-\sqrt5}{2}=-0.61803\ldots$，书上叫它共轭数，不叫"另一个黄金比"是有道理的：两者都满足同一条方程，但只有正的那个是比值。
 >
@@ -922,7 +922,7 @@ F_i = \left\lfloor \frac{\phi^i}{\sqrt{5}} + \frac{1}{2} \right\rfloor \tag{3.25
 
 也就是说，第 $i$ 个 Fibonacci number（斐波那契数）$F_i$ 等于 $\phi^i/\sqrt{5}$ round（四舍五入）到 nearest integer（最近整数）的结果。因此，Fibonacci numbers（斐波那契数）是 exponentially（指数级）增长的。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 一个只含加法的递推为什么能藏出闭式？因为 $F_i=F_{i-1}+F_{i-2}$ 是一个线性递推，它的全体解在"序列相加与数乘"下封闭，构成一个向量空间；而指数序列 $x^{i}$ 恰好是这个空间里"最简单的方向"。这正是 Strang 线性代数与 18.065 的语言，闭式就是对角化的结果。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 一个只含加法的递推为什么能藏出闭式？因为 $F_i=F_{i-1}+F_{i-2}$ 是一个线性递推，它的全体解在"序列相加与数乘"下封闭，构成一个向量空间；而指数序列 $x^{i}$ 恰好是这个空间里"最简单的方向"。这正是 Strang 线性代数与 18.065 的语言，闭式就是对角化的结果。
 >
 > 为什么猜 $x^{i}$？因为递推的结构是"平移不变"的：把序列整体右移一位，关系式不变形。在这种结构里，指数序列是最自然的候选 —— 移位只让它乘一个常数 $x$，就像矩阵的特征向量让线性变换退化成数乘一样。把 $F_i=x^{i}$ 代进去得 $x^{i}=x^{i-1}+x^{i-2}$，约掉 $x^{i-2}$ 得特征方程 $x^{2}=x+1$，两根就是注 12 里的 $\phi$ 与 $\widehat{\phi}$。
 >
@@ -940,7 +940,7 @@ F_i = \left\lfloor \frac{\phi^i}{\sqrt{5}} + \frac{1}{2} \right\rfloor \tag{3.25
 >
 > 收束回正文：这套"特征方程 -- 特征向量 -- 对角化"的流程对任何常系数线性递推都原样适用，区别只在次数与初始条件个数。还有一个必须预备的例外：特征方程出现重根时 $x^{i}$ 不够用，要补上 $i\,x^{i}$ 这样的项，否则解空间维数凑不齐 —— 这与矩阵不可对角化、只能化成 Jordan 型是同一件事的两面。学会一次，后面遇到 $T(n)=2T(n/2)+n$ 这种线性递推（第 4 章的递归树就是它的展开）时，你会立刻知道"先找不变的方向"。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **3.2-1**
 
@@ -991,9 +991,9 @@ Show that $k\ln k = \Theta(n)$ implies $k = \Theta(n/\ln n)$.
 <!-- page 82: 书页 61, §3 Problems for Chapter 3（第 3 章的问题） -->
 > <span style="color:#7f8c8d;"> p 61 ｜ §3 Problems for Chapter 3（第 3 章的问题）</span>
 
-## Problems for Chapter 3（第 3 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 3（第 3 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 3-1 · Asymptotic behavior of polynomials（多项式的渐近行为） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 3-1 · Asymptotic behavior of polynomials（多项式的渐近行为） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Let
 
@@ -1013,7 +1013,7 @@ d. If $k > d$, then $p(n) = o(n^k)$.
 
 e. If $k < d$, then $p(n) = \omega(n^k)$.
 
-### Problem 3-2 · Relative asymptotic growths（相对渐近增长） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 3-2 · Relative asymptotic growths（相对渐近增长） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Indicate, for each pair of expressions $(A, B)$ in the table below, whether $A$ is $O$, $o$, $\Omega$, $\omega$, or $\Theta$ of $B$. Assume that $k \ge 1$, $\epsilon > 0$, and $c > 1$ are constants. Your answer should be in the form of the table with "yes" or "no" written in each box.
 
@@ -1026,7 +1026,7 @@ Indicate, for each pair of expressions $(A, B)$ in the table below, whether $A$ 
 | e. | $n^{\lg c}$ | $c^{\lg n}$ | | | | | |
 | f. | $\lg(n!)$ | $\lg(n^n)$ | | | | | |
 
-### Problem 3-3 · Ordering by asymptotic growth rates（按渐近增长率排序） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 3-3 · Ordering by asymptotic growth rates（按渐近增长率排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 a. Rank the following functions by order of growth; that is, find an arrangement $g_1, g_2, \ldots, g_{30}$ of the functions satisfying $g_1 = \Omega(g_2)$, $g_2 = \Omega(g_3)$, $\ldots$, $g_{29} = \Omega(g_{30})$. Partition your list into equivalence classes such that functions $f(n)$ and $g(n)$ are in the same class if and only if $f(n) = \Theta(g(n))$.
 
@@ -1037,13 +1037,13 @@ a. Rank the following functions by order of growth; that is, find an arrangement
 <!-- page 83: 书页 62, §3 Problems for Chapter 3（第 3 章的问题） -->
 > <span style="color:#7f8c8d;"> p 62 ｜ §3 Problems for Chapter 3（第 3 章的问题）</span>
 
-## Problems for Chapter 3（第 3 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 3（第 3 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 3-3 · Ordering by asymptotic growth rates（按渐近增长率排序） <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problem 3-3 · Ordering by asymptotic growth rates（按渐近增长率排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 a.
 
-> <span style="color:#1e8449;">**[note]**</span> 译者注：待排序的 30 个 functions（函数）如下表。
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> 译者注：待排序的 30 个 functions（函数）如下表。
 
 | $\lg(\lg^* n)$ | $2^{\lg^* n}$ | $(\sqrt{2})^{\lg n}$ | $n^2$ | $n!$ |
 |---|---|---|---|---|
@@ -1053,11 +1053,11 @@ a.
 | $e^n$ | $4^{\lg n}$ | $(n+1)!$ | $\sqrt{\lg n}$ | $\lg^*(\lg n)$ |
 | $2^{\sqrt{2\lg n}}$ | $n$ | $2^n$ | $n\lg n$ | $2^{2^{n+1}}$ |
 
-> <span style="color:#1e8449;">**[note]**</span> 译者注：表中共 30 个函数，恰为上题 (a) 中需要按 order of growth（增长阶数）排序的对象。
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> 译者注：表中共 30 个函数，恰为上题 (a) 中需要按 order of growth（增长阶数）排序的对象。
 
 b. Give an example of a single nonnegative function $f(n)$ such that for all functions $g_i(n)$ in part (a), $f(n)$ is neither $O(g_i(n))$ nor $\Omega(g_i(n))$.
 
-### Problem 3-4 · Asymptotic notation properties（渐近记号的性质） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 3-4 · Asymptotic notation properties（渐近记号的性质） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Let $f(n)$ and $g(n)$ be asymptotically positive functions. Prove or disprove each of the following conjectures.
 
@@ -1077,7 +1077,7 @@ g. $f(n) = \Theta(f(n/2))$.
 
 h. $f(n) + o(f(n)) = \Theta(f(n))$.
 
-### Problem 3-5 · Variations on O and Ω（O 与 Ω 的变体） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 3-5 · Variations on O and Ω（O 与 Ω 的变体） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Some authors define $\Omega$ in a slightly different way than we do; let's use $\Omega^{\infty}$ (read "omega infinity") for this alternative definition. We say that $f(n) = \Omega^{\infty}(g(n))$ if there exists a positive constant $c$ such that $f(n) \ge cg(n) \ge 0$ for infinitely many integers $n$.
 
@@ -1090,9 +1090,9 @@ a. Show that for any two functions $f(n)$ and $g(n)$ that are asymptotically non
 <!-- page 84: 书页 63, §3 Problems for Chapter 3（第 3 章的问题） -->
 > <span style="color:#7f8c8d;"> p 63 ｜ §3 Problems for Chapter 3（第 3 章的问题）</span>
 
-## Problems for Chapter 3（第 3 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 3（第 3 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 3-5 · Variations on O and Ω（O 与 Ω 的变体） <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problem 3-5 · Variations on O and Ω（O 与 Ω 的变体） <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 b. Describe the potential advantages and disadvantages of using $\Omega^{\infty}$ instead of $\Omega$ to characterize the running times of programs.
 
@@ -1108,7 +1108,7 @@ Some authors define $\widetilde{O}$ (read "soft-oh") to mean $O$ with logarithmi
 
 d. Define $\widetilde{\Omega}$ and $\widetilde{\Theta}$ in a similar manner. Prove the corresponding analog to Theorem 3.1.
 
-### Problem 3-6 · Iterated functions（迭代函数） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 3-6 · Iterated functions（迭代函数） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 We can apply the iteration operator $*$ used in the $\lg^*$ function to any monotonically increasing function $f(n)$ over the reals. For a given constant $c \in \mathbb{R}$, we define the iterated function $f_c^*$ by
 
@@ -1239,13 +1239,13 @@ T(n) = 2T(n/2) + \Theta(n), \tag{4.4}
 <!-- page 89: 书页 68, §4.1 The maximum-subarray problem（最大子数组问题） -->
 > <span style="color:#7f8c8d;"> p 68 ｜ §4.1 The maximum-subarray problem（最大子数组问题）</span>
 
-### Section 4.1 · The maximum-subarray problem（最大子数组问题） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.1 · The maximum-subarray problem（最大子数组问题） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 假设有人向你提供一个投资 Volatile Chemical Corporation（挥发性化学公司）的机会。正如该公司生产的 chemicals（化学品）一样，Volatile Chemical Corporation 的 stock price（股票价格）也相当 volatile（不稳定）。你只被允许一次性购买一个 unit（单位）的 stock（股票），然后在之后的某个日期卖出，且买卖都在当天交易结束（close of trading）之后进行。作为对这一限制的补偿，你可以预先得知未来该股票的价格。你的目标是使 profit（利润）最大化。图 4.1 展示了该股票在 17 天内的价格。你可以在 day 0（第 0 天）之后的任意时刻买入，第 0 天时的价格为每股 \$100。当然，你会想"低价买入，高价卖出"（buy low, sell high）——在尽可能低的价格买入，之后再在尽可能高的价格卖出——以使利润最大化。遗憾的是，在给定的时间段内，你可能未必能先在最低价买入、再在最高价卖出。在图 4.1 中，最低价出现在第 7 天之后，而它晚于出现在第 1 天之后的最高价。
 
 你可能认为：总能通过"在最低价买入"或"在最高价卖出"二者之一来使利润最大化。例如在图 4.1 中，我们通过在第 7 天之后（最低价处）买入即可使利润最大化。如果这个策略总是奏效，那么确定如何使利润最大化就很容易了：找出最高价和最低价，然后从最高价向左回溯找出此前出现的最低价，从最低价向右查找此后出现的最高价，并取差值更大的那一对。图 4.2 给出了一个简单的反例（接下页）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这个"买低卖高"的故事是一次纯正的 modeling（建模）训练：问题原本长着时间序列的样子，直接在价格上思考就会掉进"最低点必须在最高点之前"的时序陷阱；而把相邻两天的差排成一个数组之后，目标函数变得可分解，"何时买卖"就成了"哪一段之和最大"。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这个"买低卖高"的故事是一次纯正的 modeling（建模）训练：问题原本长着时间序列的样子，直接在价格上思考就会掉进"最低点必须在最高点之前"的时序陷阱；而把相邻两天的差排成一个数组之后，目标函数变得可分解，"何时买卖"就成了"哪一段之和最大"。
 >
 > 机制只有一行：把价格记作 $P_0,P_1,\ldots,P_n$，差分记作 $A_k=P_k-P_{k-1}$，则第 $i$ 天后买入、第 $j$ 天后卖出的利润是 $P_j-P_i=\sum_{k=i+1}^{j}A_k$。这叫望远镜求和：中间项两两抵消，只剩首尾。于是"最大化 $P_j-P_i$ 且 $i<j$"与"最大化某段连续 $A$ 的和"是同一件事 —— 一个约束在"两点"，一个约束在"一段"，后者有内在的合并结构，前者没有。
 >
@@ -1284,11 +1284,11 @@ T(n) = 2T(n/2) + \Theta(n), \tag{4.4}
 
 ……该反例表明：maximum profit 有时既不是靠在最低价买入得到的，也不是靠在最高价卖出得到的。
 
-### A brute-force solution（暴力求解） <span style="color:#2471a3;">**[section]**</span>
+### A brute-force solution（暴力求解） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们可以很容易地为这个问题设计出一个 brute-force solution（暴力法解）：只需尝试每一对可能的 buy and sell dates（买入日期与卖出日期），其中买入日期先于卖出日期。一个为期 $n$ 天的时间段共有 $\binom{n}{2}$ 个这样的日期对。由于 $\binom{n}{2}$ 是 $\Theta(n^2)$ 的，而我们最多只能指望在 constant time（常量时间）内评估每一对日期，因此这种方法需要 $\Omega(n^2)$ 时间。我们能做得更好吗？
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 暴力法的代价账本值得用 6.042J 的计数技术精算一遍，而这个账本其实只有两项：候选总量与单个候选的评估代价，两者相乘就是总代价。整套"枚举所有候选"的思路都是这两个乘数的游戏，谁能把其中一个小下来，谁就赢。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 暴力法的代价账本值得用 6.042J 的计数技术精算一遍，而这个账本其实只有两项：候选总量与单个候选的评估代价，两者相乘就是总代价。整套"枚举所有候选"的思路都是这两个乘数的游戏，谁能把其中一个小下来，谁就赢。
 >
 > 先数候选。买入日必须严格早于卖出日，所以是"从 $n$ 天里无序选 $2$ 天"，个数 $\binom{n}{2}=\frac{n(n-1)}{2}$，是 $\Theta(n^{2})$。若允许当天买当天卖，还要加上 $n$ 个退化对，总数变成 $\binom{n+1}{2}$，阶不变。这类"从 $n$ 个对象里选固定大小子集"的计数在本书无处不在：插入排序的双重循环遍历所有下标对、所有点对的距离计算、所有边的枚举，用的都是同一个数。
 >
@@ -1306,7 +1306,7 @@ T(n) = 2T(n/2) + \Theta(n), \tag{4.4}
 >
 > 收束回正文：暴力法的账本只有两行 —— 候选数 $\Theta(n^{2})$、单价 $O(1)$。后面所有改进都在动这两行中的一行：分治把单价保持在 $O(1)$ 但让"有效候选"变少，注 17 的增量法直接让候选数降到 $n$。
 
-### A transformation（一种变换） <span style="color:#2471a3;">**[section]**</span>
+### A transformation（一种变换） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为了设计出一个运行时间为 $o(n^2)$ 的 algorithm，我们将以一种略有不同的方式来看待 input（输入）。我们想找出这样一个由若干天组成的序列（days sequence）：从第一天到最后一天，其 net change（净变化）最大。我们不再逐日考察价格，而是转而考察每日的 change in price（价格变化），其中第 $i$ 天的变化是第 $i-1$ 天之后与第 $i$ 天之后这两个价格之差。图 4.1 中的表格在最下面一行给出了这些每日变化。如果我们把这一行当作一个 array（数组）$A$（如图 4.3 所示），那么现在我们要找的就是 $A$ 的那个非空、连续、且各值之和最大的 subarray（子数组）。我们把这个连续子数组称为 maximum subarray（最大子数组）。例如，在图 4.3 的数组中，$A[1..16]$ 的 maximum subarray 是 $A[8..11]$，其 sum（和）为 43。因此，你会希望在第 8 天之前（也就是第 7 天之后）买入股票，并在第 11 天之后卖出，从而获得每股 \$43 的利润。
 
@@ -1334,7 +1334,7 @@ T(n) = 2T(n/2) + \Theta(n), \tag{4.4}
 
 只有当数组包含一些 negative numbers（负数）时，maximum-subarray problem 才有意思。如果数组的所有 entries（元素）都是 nonnegative（非负的），那么 maximum-subarray problem 将毫无挑战性，因为整个数组本身就会给出最大的和。
 
-### A solution using divide-and-conquer（一种使用分治法的解决方案） <span style="color:#2471a3;">**[section]**</span>
+### A solution using divide-and-conquer（一种使用分治法的解决方案） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 让我们思考一下：如何用 divide-and-conquer technique（分治技术）来求解 maximum-subarray problem。假设我们想找出 subarray $\mathit{A}[\mathit{low}..\mathit{high}]$ 的一个 maximum subarray。divide-and-conquer 提示我们：把这个 subarray 分解成两个规模尽可能均等的 subarrays。也就是说，找出该 subarray 的 midpoint（中点），设为 $\mathit{mid}$，然后考虑 subarray $\mathit{A}[\mathit{low}..\mathit{mid}]$ 和 $\mathit{A}[\mathit{mid}+1..\mathit{high}]$。如图 4.4(a) 所示，$\mathit{A}[\mathit{low}..\mathit{high}]$ 的任何 contiguous subarray $\mathit{A}[i..j]$ 必定恰好位于以下三种位置之一：
 
@@ -1433,7 +1433,7 @@ FIND-MAXIMUM-SUBARRAY(A, low, high)
 
 与 FIND-MAX-CROSSING-SUBARRAY 类似，recursive procedure（递归过程）FIND-MAXIMUM-SUBARRAY 也返回一个 tuple（元组），其中包含划定最大子数组边界的下标，以及该最大子数组中各值之和。第 1 行测试 base case（基本情况），即子数组只含一个元素的情形。只含一个元素的子数组只有一个子数组——它自身——因此第 2 行返回一个元组，其中包含这个唯一元素的起始与结束下标以及它的值。第 3–11 行处理 recursive case（递归情形）。第 3 行完成 divide（分解）部分，计算出中点下标 `mid`。我们把子数组 $A[\mathit{low}..\mathit{mid}]$ 称为 left subarray（左子数组），把 $A[\mathit{mid}+1..\mathit{high}]$ 称为 right subarray（右子数组）。因为我们知道子数组 $A[\mathit{low}..\mathit{high}]$ 至少包含两个元素，所以左子数组与右子数组各自都至少含有一个元素。第 4–5 行通过递归地在左、右子数组中分别寻找最大子数组来完成 conquer（解决）步骤。第 6–11 行构成 combine（合并）部分。第 6 行寻找一个跨越中点的最大子数组。（回想一下，由于第 6 行求解的子问题并不是原问题的更小实例，我们把它归入合并部分。）第 7 行测试左子数组是否包含具有最大和的子数组，若是，则第 8 行返回该最大子数组。否则，第 9 行测试右子数组是否包含具有最大和的子数组，若是，则第 10 行返回该最大子数组。如果左、右子数组都不包含取得最大和的子数组，那么最大子数组必定跨越中点，第 11 行返回它。
 
-### Analyzing the divide-and-conquer algorithm（分析分治算法） <span style="color:#2471a3;">**[section]**</span>
+### Analyzing the divide-and-conquer algorithm（分析分治算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 接下来我们建立一个 recurrence（递归式），用它来描述递归过程 FIND-MAXIMUM-SUBARRAY 的 running time（运行时间）。与我们在 Section 2.3.2 中分析 merge sort（归并排序）时所做的一样，我们做一个简化假设：原问题的规模是 2 的幂，从而所有 subproblem（子问题）的规模都是整数。我们用 $T(n)$ 表示 FIND-MAXIMUM-SUBARRAY 在 $n$ 个元素的子数组上的运行时间。首先，第 1 行需要 constant time（常量时间）。当 $n = 1$ 时的基本情况很简单：第 2 行只需常量时间，因此
 
@@ -1473,7 +1473,7 @@ T(n) =
 
 于是我们看到，divide-and-conquer（分治法）方法得到的算法在渐近意义上快于 brute-force（暴力法）方法。通过 merge sort 以及现在的 maximum-subarray problem（最大子数组问题），我们开始体会到分治法的强大威力。有时它会给出某个问题渐近最快的算法，而有时我们还能做得更好。正如 Exercise 4.1-5 所表明的，事实上存在求解最大子数组问题的 linear-time（线性时间）算法，而且它并不使用分治法。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 给分治算法记"代价账本"是分析一切分治的通用模板，本题只有三笔：divide（分解）只算下标、$\Theta(1)$；conquer（解决）是两次递归、$2T(n/2)$；combine（合并）是跨中点扫描、$\Theta(n)$。三笔相加得 $T(n)=2T(n/2)+\Theta(n)$，与归并排序的账本逐项同构，所以答案也必然是 $\Theta(n\lg n)$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 给分治算法记"代价账本"是分析一切分治的通用模板，本题只有三笔：divide（分解）只算下标、$\Theta(1)$；conquer（解决）是两次递归、$2T(n/2)$；combine（合并）是跨中点扫描、$\Theta(n)$。三笔相加得 $T(n)=2T(n/2)+\Theta(n)$，与归并排序的账本逐项同构，所以答案也必然是 $\Theta(n\lg n)$。
 >
 > 为什么"跨中点"这一类能被单独拎出来算？因为任何连续段 $A[i..j]$ 与中点 $mid$ 的关系只有三种，且互斥又穷尽：完全在左半边、完全在右半边、跨越中点。前两种交给递归，第三种必须在本层解决 —— 这不是技巧，是划分的完备性要求。少了第三类，答案会漏；把第三类也丢给递归，就不是同一个子问题了。
 >
@@ -1489,7 +1489,7 @@ T(n) =
 >
 > 收束：任何分治题先问三个数 —— 一次分解花多少、递归几路、合并多贵。三个数一写，递归式自现，剩下的只是解它。本题的答案之所以与归并排序一字不差，正是因为三个数也一字不差。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **4.1-1**
 
@@ -1514,7 +1514,7 @@ Suppose we change the definition of the maximum-subarray problem to allow the re
 <!-- page 96: 书页 75, §4.1–4.2 The maximum-subarray problem（最大子数组问题）→ Strassen's algorithm（Strassen 矩阵乘法算法） -->
 > <span style="color:#7f8c8d;"> p 75 ｜ §4.1–4.2 The maximum-subarray problem（最大子数组问题）→ Strassen's algorithm（Strassen 矩阵乘法算法）</span>
 
-### Section 4.1 · Exercises（习题）（续） <span style="color:#2471a3;">**[exercise]**</span>
+### Section 4.1 · Exercises（习题）（续） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **4.1-4**（承上页）
 
@@ -1524,7 +1524,7 @@ ray is 0. How would you change any of the algorithms that do not allow empty sub
 
 Use the following ideas to develop a nonrecursive, linear-time algorithm for the maximum-subarray problem. Start at the left end of the array, and progress toward the right, keeping track of the maximum subarray seen so far. Knowing a maximum subarray of $A[1..j]$, extend the answer to find a maximum subarray ending at index $j + 1$ by using the following observation: a maximum subarray of $A[1..j+1]$ is either a maximum subarray of $A[1..j]$ or a subarray $A[i..j+1]$, for some $1 \le i \le j + 1$. Determine a maximum subarray of the form $A[i..j+1]$ in constant time based on knowing a maximum subarray ending at index $j$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这道习题指向的是后来被称为 Kadane 算法的线性解法：从左到右扫一遍，只维护一个量 —— "以当前位置结尾的最大子数组和"，每读一个元素要么接到前一个尾巴上，要么另起炉灶，全程 $O(n)$，额外空间 $O(1)$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这道习题指向的是后来被称为 Kadane 算法的线性解法：从左到右扫一遍，只维护一个量 —— "以当前位置结尾的最大子数组和"，每读一个元素要么接到前一个尾巴上，要么另起炉灶，全程 $O(n)$，额外空间 $O(1)$。
 >
 > 机制的关键是把子问题族设计对。定义 $E_{j}$ 为"所有以 $j$ 结尾的段的和的最大值"，则 $E_{j+1}=\max(A_{j+1},\ E_{j}+A_{j+1})$：以 $j+1$ 结尾的段要么只有它自己，要么是"某个以 $j$ 结尾的段"再接上 $A_{j+1}$，而接上同一个元素不改变"哪个段更好"的排序，所以只需保留最好的那个。这一步就是最优子结构的形式化：整个子问题族被压缩成了一个数。
 >
@@ -1542,7 +1542,7 @@ Use the following ideas to develop a nonrecursive, linear-time algorithm for the
 >
 > 收束回正文：这道习题真正教的是"子问题该怎么定义"。定义成"以 $j$ 结尾"这个带方向的族，才让状态只需一个数；若定义成"任意区间"，状态就爆炸回 $\Theta(n^{2})$。子问题的定义方式，决定了算法能不能线性。
 
-### Section 4.2 · Strassen's algorithm for matrix multiplication（Strassen 矩阵乘法算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.2 · Strassen's algorithm for matrix multiplication（Strassen 矩阵乘法算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 如果你以前见过 matrices（矩阵），那么你很可能知道如何将它们相乘。（否则，你应当阅读 Appendix D（附录 D）中的 Section D.1。）若 $A = (a_{ij})$ 与 $B = (b_{ij})$ 是 $n \times n$ 的 square matrix（方阵），那么在乘积 $C = A \cdot B$ 中，我们对每个 $i, j = 1, 2, \ldots, n$ 定义 entry（元素）$c_{ij}$ 为
 
@@ -1577,7 +1577,7 @@ SQUARE-MATRIX-MULTIPLY 过程的工作方式如下。第 3–7 行的 for 循环
 
 你也许一开始会认为，任何 matrix multiplication（矩阵乘法）算法都必须耗费 $\Omega(n^3)$ 时间，因为矩阵乘法的自然定义就需要这么多次 multiplications（乘法）。然而你错了：我们有一种办法可以在 $o(n^3)$ 时间内完成矩阵相乘。在本节中，我们将看到 Strassen 出色的递归算法，用于 $n \times n$ 矩阵相乘。它的运行时间为 $\Theta(n^{\lg 7})$，我们将在 Section 4.5 中加以证明。由于 $\lg 7$ 介于 2.80 与 2.81 之间，Strassen 算法的运行时间为 $O(n^{2.81})$，渐近优于简单的 SQUARE-MATRIX-MULTIPLY 过程。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Strassen 方法的意义不在"快了这么一点"，而在于它第一次证明了"矩阵乘法需要 $n^{3}$ 次标量乘法"这句话从来没有被证明过，只是被默认为天然下界。1969 年那篇论文的标题直白得刺人：《高斯消元不是最优的》，发表在 Numerische Mathematik 13 卷 4 期 354--356 页。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Strassen 方法的意义不在"快了这么一点"，而在于它第一次证明了"矩阵乘法需要 $n^{3}$ 次标量乘法"这句话从来没有被证明过，只是被默认为天然下界。1969 年那篇论文的标题直白得刺人：《高斯消元不是最优的》，发表在 Numerische Mathematik 13 卷 4 期 354--356 页。
 >
 > 机制一句话：用加减法换乘法。八次递归乘法砍成七次，指数从 $\lg 8=3$ 降到 $\lg 7\approx2.8074$；代价是多做常数次 $n/2\times n/2$ 矩阵加减（第 2 步十个 $S_{i}$、第 4 步八次组合，共十八次），而这些加减的代价是 $\Theta(n^{2})$，被 Θ 记号整个吞进 $f(n)$ 项。合法的前提是它只用到环公理（加法交换、乘法对加法分配），所以对任何环上的矩阵都成立 —— 这是"代数算法"的边界，浮点误差分析另有话说。
 >
@@ -1595,7 +1595,7 @@ SQUARE-MATRIX-MULTIPLY 过程的工作方式如下。第 3–7 行的 for 循环
 >
 > 收束回正文：Strassen 的贡献是概念性的 —— 它把"矩阵乘法的复杂度"从一个固定的数变成了一个待求的指数，此后所有 $O(n^{\omega})$ 的竞赛都从这里起跑，而 $\omega<3$ 这件事本身，就是这篇三页论文留下的。
 
-### A simple divide-and-conquer algorithm（一个简单的分治算法） <span style="color:#2471a3;">**[section]**</span>
+### A simple divide-and-conquer algorithm（一个简单的分治算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为简单起见，当我们用 divide-and-conquer（分治法）算法计算矩阵乘积 $C = A \cdot B$ 时，假设每个 $n \times n$ 矩阵中的 $n$ 都恰好是 2 的幂。之所以做这个假设，是因为在每个 divide（分解）步骤中，我们都要把 $n \times n$ 矩阵划分成四个 $n/2 \times n/2$ 矩阵；通过假设 $n$ 恰为 2 的幂，我们就能保证只要 $n \ge 2$，维数 $n/2$ 就是整数。
 
@@ -1720,7 +1720,7 @@ T(n) =
 
 Strassen 方法的关键在于让递归树稍微不那么"枝繁叶茂"。也就是说，它不再对 $n/2 \times n/2$ 矩阵执行 8 次 recursive multiplication（递归乘法），而是只执行 7 次。省去一次 matrix multiplication（矩阵乘法）的代价，是若干次新的 $n/2 \times n/2$ 矩阵加法，但加法的次数仍然只是常数次。与之前一样，当我们建立 recurrence equation（递归方程）来刻画 running time（运行时间）时，这个常数次数的矩阵加法会被 Θ-notation（Θ 记号）所涵盖。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Strassen 方法的本质一句话：用加减法换乘法。把 $8T(n/2)$ 砍成 $7T(n/2)$，指数从 $\lg 8=3$ 降到 $\lg 7\approx2.8074$，代价是多做常数次加减，好在矩阵加减只要 $\Theta(n^{2})$，渐近上被 Θ 记号吸收。这笔交易为什么划算，答案藏在"$a$ 出现在指数上"这件事里。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Strassen 方法的本质一句话：用加减法换乘法。把 $8T(n/2)$ 砍成 $7T(n/2)$，指数从 $\lg 8=3$ 降到 $\lg 7\approx2.8074$，代价是多做常数次加减，好在矩阵加减只要 $\Theta(n^{2})$，渐近上被 Θ 记号吸收。这笔交易为什么划算，答案藏在"$a$ 出现在指数上"这件事里。
 >
 > 先把指数关系推出来。递归树第 $\ell$ 层有 $a^{\ell}$ 个结点，规模降到 $1$ 需要 $\log_{b}n$ 层，于是叶子数（也就是标量乘法的次数）是 $a^{\log_{b}n}=n^{\log_{b}a}$。这个等式是本注的全部技术内容：$a$ 每变 $1$，指数变 $\log_{b}a$，所以 $a$ 是"铆在指数上的钉子"，动一次，整条曲线换一条。
 >
@@ -1888,7 +1888,7 @@ C_{22} = P_5 + P_1 - P_3 - P_7,
 
 于是我们看到，由第 1–4 步组成的 Strassen's algorithm（Strassen 算法）能产生正确的矩阵乘积，并且 recurrence（递归式）(4.18) 刻画了它的 running time（运行时间）。由于我们将在 Section 4.5 中看到该递归式的解为 $T(n) = \Theta(n^{\lg 7})$，所以 Strassen's method（Strassen 方法）在渐近意义上比直截了当的 SQUARE-MATRIX-MULTIPLY 过程更快。本章末尾的 notes（注释）会讨论 Strassen 算法的一些 practical aspects（实用方面）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> $\Theta(n^{\lg 7})$ 只是矩阵乘法"军备竞赛"的起点，而不是终点。把这件事看成一个待求的指数 $\omega$（使 $n\times n$ 矩阵乘法可在 $O(n^{\omega+\varepsilon})$ 内完成的最小值），整部历史就是从 $3$ 一路压向 $2$ 的过程，而每压一点都要换一套工具。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> $\Theta(n^{\lg 7})$ 只是矩阵乘法"军备竞赛"的起点，而不是终点。把这件事看成一个待求的指数 $\omega$（使 $n\times n$ 矩阵乘法可在 $O(n^{\omega+\varepsilon})$ 内完成的最小值），整部历史就是从 $3$ 一路压向 $2$ 的过程，而每压一点都要换一套工具。
 >
 > 下界为什么只有 $2$？因为输出有 $n^{2}$ 个元素，每个至少写一次，所以任何算法都逃不掉 $\Omega(n^{2})$。这条下界弱得可怜 —— 它只数了输出，没数必要的计算。已知的更强下界要么依赖模型限制，要么只对特定系数域成立，所以"$\omega$ 究竟是不是 $2$"至今是公开问题。
 >
@@ -1906,7 +1906,7 @@ C_{22} = P_5 + P_1 - P_3 - P_7,
 >
 > 收束回正文：把 $\lg 7\approx2.81$ 记作历史坐标 —— 1969 年之前人类以为答案是 $3$，此后的五十五年一直贴着 $2.37$ 附近压线，而理论上限仍是 $2$。这条曲线告诉你：指数上的一点点，值得几代人反复折腾；而"是否值得工程采用"是另一个完全独立的问题。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Note: Although Exercises 4.2-3, 4.2-4, and 4.2-5 are about variants on Strassen's algorithm, you should read Section 4.5 before trying to solve them.
 

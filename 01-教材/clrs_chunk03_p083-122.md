@@ -11,7 +11,7 @@
 
 **4.2-7** Show how to multiply the complex numbers $a + bi$ and $c + di$ using only three multiplications of real numbers. The algorithm should take $a$, $b$, $c$, and $d$ as input and produce the real component $ac - bd$ and the imaginary component $ad + bc$ separately.
 
-### Section 4.3 · The substitution method for solving recurrences（求解递归式的代换法） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.3 · The substitution method for solving recurrences（求解递归式的代换法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 既然我们已经看到 recurrence（递归式）如何刻画 divide-and-conquer algorithms（分治算法）的 running time（运行时间），接下来就要学习如何 solve（求解）递归式。本节我们从 "substitution" method（"代换"法）开始。
 
@@ -22,7 +22,7 @@ substitution method 求解递归式包含两个步骤：
 
 我们把猜测的解代入函数中，在对 smaller values（更小的值）应用 inductive hypothesis（归纳假设）时——"代换法"因此得名。这个方法功能强大，但我们必须能够猜出答案的形式，才能应用它。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> substitution method（代换法）这条注要回答的设计问题是：手上只有递归式、没有闭式解的人，凭什么能把「猜」变成「证」。答案是：把待证的不等式本身当成 inductive hypothesis（归纳假设），再检查它能否从规模 $m$ 传递到规模 $n$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> substitution method（代换法）这条注要回答的设计问题是：手上只有递归式、没有闭式解的人，凭什么能把「猜」变成「证」。答案是：把待证的不等式本身当成 inductive hypothesis（归纳假设），再检查它能否从规模 $m$ 传递到规模 $n$。
 >
 > 先把归纳结构讲清楚。数学归纳法要证的是「对所有 $m<n$ 有 $T(m)\le cm\lg m$」，而递归式右边恰好只出现规模 $\lfloor n/2\rfloor$ 与 $\lceil n/2\rceil$ 这类更小的自变量，所以代换这一步就是把假设当作已知条件使用。注意这里用的是 strong induction（强归纳）：假设对一切小于 $n$ 的规模都成立，而不只是对 $n-1$ 成立——递归式一次调用两个子问题，弱归纳根本不够用。归纳法的难点从来不在验证，而在提出命题；命题对不对，取决于你对递归式形状的判断。
 >
@@ -101,7 +101,7 @@ T(n) = 2T(\lfloor n/2 \rfloor + 17) + n,
 
 做出好猜测的另一种方法是：先证明递归式的 loose（宽松的）upper bound 与 lower bound，然后缩小不确定性的范围。例如，对于递归式 (4.19)，由于其中含有项 $n$，我们可以先取一个下界 $T(n) = \Omega(n)$，并证明一个初始上界 $T(n) = O(n^2)$。然后，我们可以逐步降低上界、抬高下界，直到收敛于正确的、asymptotically tight（渐近紧确）的解 $T(n) = \Theta(n \lg n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注回答的是：证明 $T(n)\le cn^2$ 时，为什么必须把 $(n-1)^2$ 老老实实展开，而不能凭「感觉差不多」收尾。代数放缩的纪律是：主项对齐之后，余项必须能被同一个常数压住，且符号必须与主项相反。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注回答的是：证明 $T(n)\le cn^2$ 时，为什么必须把 $(n-1)^2$ 老老实实展开，而不能凭「感觉差不多」收尾。代数放缩的纪律是：主项对齐之后，余项必须能被同一个常数压住，且符号必须与主项相反。
 >
 > 机制逐句拆。展开 $c(n-1)^2=cn^2-2cn+c$，加上 $n$ 得 $cn^2-(2c-1)n+c$。要求它不超过 $cn^2$，等价于 $(2c-1)n\ge c$。这条不等式给出两条信息：其一，$c\ge1$ 时左边系数非负，且 $n\ge1$ 时 $(2c-1)n\ge2c-1\ge c$，条件正好闭合；其二，若 $c<1$，系数 $2c-1$ 为负，$n$ 越大左边越小，界随 $n$ 发散。也就是说，余项不但要小，还要随 $n$ 单调朝有利方向走，这一步才叫「吸收」。
 >
@@ -186,7 +186,7 @@ T(n) &\le 2(c\lfloor n/2 \rfloor) + n \\
 
 理由是 $c$ 是一个常数。这里的错误在于：我们没有证明归纳假设的确切形式，也就是说，没有证明 $T(n) \le cn$。因此，当我们想要证明 $T(n) = O(n)$ 时，我们将明确地证明 $T(n) \le cn$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的是一个看起来矛盾的现象：猜测的渐近界明明是对的，归纳证明却卡住。病根几乎总在 inductive hypothesis（归纳假设）写得太弱，而不是猜测的量级错。修法也不神秘：给假设减去一个低阶项，让归纳步有可消耗的余量。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要回答的是一个看起来矛盾的现象：猜测的渐近界明明是对的，归纳证明却卡住。病根几乎总在 inductive hypothesis（归纳假设）写得太弱，而不是猜测的量级错。修法也不神秘：给假设减去一个低阶项，让归纳步有可消耗的余量。
 >
 > 先看死局怎么形成。递归式 $T(n)=T(\lfloor n/2\rfloor)+T(\lceil n/2\rceil)+1$，猜 $T(n)\le cn$，代换得 $c\lfloor n/2\rfloor+c\lceil n/2\rceil+1=cn+1$。多出来的 $1$ 与 $c$ 无关，把 $c$ 调多大都消不掉——放大常数只会同时放大等号两边。于是有人退而猜 $O(n^2)$ 蒙混过关，界虽然成立却丢掉了真实的阶。
 >
@@ -239,7 +239,7 @@ S(m) = 2S(m/2) + m\,,
 T(n) = T(2^m) = S(m) = O(m \lg m) = O(\lg n \lg \lg n)\,.
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注的核心是 variable substitution（变量替换）这一化归动作：把一个主方法不认识的递归式，通过换元变成已知的标准形。$T(n)=2T(\sqrt n)+\lg n$ 的关键观察只有一句：在 $n$ 的对数尺度上，开平方就是折半，因为 $\lg\sqrt n=(\lg n)/2$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注的核心是 variable substitution（变量替换）这一化归动作：把一个主方法不认识的递归式，通过换元变成已知的标准形。$T(n)=2T(\sqrt n)+\lg n$ 的关键观察只有一句：在 $n$ 的对数尺度上，开平方就是折半，因为 $\lg\sqrt n=(\lg n)/2$。
 >
 > 机制写清楚。令 $m=\lg n$，再令 $S(m)=T(2^m)$，则 $T(\sqrt n)=T(2^{m/2})=S(m/2)$，而 $\lg n=m$，于是递归式整体变成 $S(m)=2S(m/2)+m$。这个形状主方法认识：$a=2$、$b=2$、$f(m)=m$，且 $m^{\log_2 2}=m$ 与 $f$ 同级，落入情形 2，得 $S(m)=\Theta(m\lg m)$。
 >
@@ -257,7 +257,7 @@ T(n) = T(2^m) = S(m) = O(m \lg m) = O(\lg n \lg \lg n)\,.
 >
 > 收束：遇到参数里出现指数或开方结构，先取对数；换元选得对，问题就自己变成老朋友。
 
-**Exercises（习题）** <span style="color:#2471a3;">**[exercise]**</span>
+**Exercises（习题）** <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **4.3-1** Show that the solution of $T(n) = T(n - 1) + n$ is $O(n^2)$.
 
@@ -284,7 +284,7 @@ T(n) = T(2^m) = S(m) = O(m \lg m) = O(\lg n \lg \lg n)\,.
 
 **4.3-9** Solve the recurrence $T(n) = 3T(\sqrt{n}) + \log_2 n$ by making a change of variables. Your solution should be asymptotically tight. Do not worry about whether values are integral.
 
-### Section 4.4 · The recursion-tree method for solving recurrences（求解递归式的递归树法） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.4 · The recursion-tree method for solving recurrences（求解递归式的递归树法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 虽然你可以用 substitution method（代换法）来简洁地证明递归式的某个解是正确的，但要提出一个好的猜测可能并不容易。画出 recursion tree——正如我们在 Section 2.3.2 分析 merge sort（归并排序）递归式时所做的那样——是提出好猜测的一种直观方法。在递归树中，每个 node（结点）表示递归函数调用集合中某处单个 subproblem（子问题）的 cost（代价）。我们把树中每一层内部的代价求和，得到一组 per-level costs（每层代价），然后再把所有每层代价相加，从而确定递归所有层的总代价。
 
@@ -347,7 +347,7 @@ T(n) &= \sum_{i=0}^{\log_4 n - 1} \left(\tfrac{3}{16}\right)^{\!i} cn^2 + \Theta
 
 于是，对原递归式 $T(n) = 3T(\lfloor n/4 \rfloor) + \Theta(n^2)$，我们得出了猜测 $T(n) = O(n^2)$。在这个例子中，$cn^2$ 的系数构成一个递减等比级数，由 equation (A.6)，这些系数之和……（下页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注讲 recursion tree（递归树）这套记账法：把递归式按层摊开，每一层写清「结点数乘以单点代价」，再看这个乘积随深度是收缩、持平还是放大。它同时承担两个职责：给出猜测的形状，以及给出上界的核算过程。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注讲 recursion tree（递归树）这套记账法：把递归式按层摊开，每一层写清「结点数乘以单点代价」，再看这个乘积随深度是收缩、持平还是放大。它同时承担两个职责：给出猜测的形状，以及给出上界的核算过程。
 >
 > 机制分三步，每步都要算对乘法的次序。第一步展开：根结点代价 $cn^2$，第一层三个子问题各 $c(n/4)^2$，第二层九个各 $c(n/16)^2$，第 $i$ 层是 $3^i$ 个结点、单点代价 $c(n/4^i)^2$。第二步相乘：$3^i\cdot c(n/4^i)^2=(3/16)^i cn^2$。这一步是整棵树的支点，因为「结点数乘 $3$」与「单点代价除以 $16$」被合并成一个常数公比 $3/16=0.1875$，与深度 $i$ 无关。第三步封顶：公比严格小于 $1$，于是有限和不超过无穷和 $cn^2/(1-3/16)=16cn^2/13$，常数 $16/13\approx1.231$ 就是「用无穷和换闭式」的全部代价。
 >
@@ -428,7 +428,7 @@ T(n) &\le T(n/3) + T(2n/3) + cn \\
 
 只要 $d \ge c / (\lg 3 - 2/3)$，最后一步就成立。因此，我们并不需要在递归树中进行更精确的代价核算。
 
-**Exercises（习题）** <span style="color:#2471a3;">**[exercise]**</span>
+**Exercises（习题）** <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **4.4-1** Use a recursion tree to determine a good asymptotic upper bound on the recurrence $T(n) = 3T(\lfloor n/2 \rfloor) + n$. Use the substitution method to verify your answer.
 
@@ -455,7 +455,7 @@ T(n) &\le T(n/3) + T(2n/3) + cn \\
 
 **4.4-9** Use a recursion tree to give an asymptotically tight solution to the recurrence $T(n) = T(\alpha n) + T((1 - \alpha)n) + cn$, where $\alpha$ is a constant in the range $0 < \alpha < 1$ and $c > 0$ is also a constant.
 
-### Section 4.5 · The master method for solving recurrences（求解递归式的主方法） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.5 · The master method for solving recurrences（求解递归式的主方法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 master method（主方法）为求解形如下式的 recurrences（递归式）提供了一种"cookbook"（菜谱式的）方法：
 
@@ -476,11 +476,11 @@ T(n) = aT(n/b) + f(n)\,, \tag{4.20}
 
 从技术正确性（technical correctness）的角度看，这个递归式实际上并非 well defined（良定义的），因为 $n/b$ 可能不是 integer（整数）。然而，把 $a$ 项 $T(n/b)$ 中的每一项替换为 $T(\lfloor n/b \rfloor)$ 或 $T(\lceil n/b \rceil)$，都不会影响该递归式的渐近行为。（我们将在下一节证明这个 assertion（断言）。）因此，在书写这种形式的 divide-and-conquer recurrences（分治递归式）时，我们通常觉得省略 floor（下取整）与 ceiling（上取整）函数会更方便。
 
-#### The master theorem <span style="color:#2471a3;">**[section]**</span>
+#### The master theorem <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 master method 依赖于下面这个 theorem（定理）。
 
-**Theorem 4.1 (Master theorem)（定理 4.1：主定理）** <span style="color:#2471a3;">**[theorem]**</span>
+**Theorem 4.1 (Master theorem)（定理 4.1：主定理）** <span style="color:#2471a3;font-weight:bold;">[theorem]</span>
 
 设 $a \ge 1$ 与 $b > 1$ 为常数，$f(n)$ 为一个 function（函数），而 $T(n)$ 由如下递归式在非负整数上定义：
 
@@ -498,7 +498,7 @@ T(n) = aT(n/b) + f(n)\,,
 
 除了这个直觉之外，你还需要了解一些 technicalities（技术细节）。在第一种情形中，$f(n)$ 不仅必须小于 $n^{\log_b a}$，它还必须是 polynomially smaller（多项式意义上更小的）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注回答的是：master theorem（主定理）的三个情形到底在比较什么。答案是「每一层的总代价」与「叶子总代价」谁说了算——递归式的解就是这两股力量的胜负，胜者决定渐近阶，败者只贡献常数因子。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注回答的是：master theorem（主定理）的三个情形到底在比较什么。答案是「每一层的总代价」与「叶子总代价」谁说了算——递归式的解就是这两股力量的胜负，胜者决定渐近阶，败者只贡献常数因子。
 >
 > 机制先把账本摊开。第 $j$ 层有 $a^j$ 个结点、单点代价 $f(n/b^j)$，层代价为 $a^jf(n/b^j)$；树高 $\log_b n$，叶子总代价固定为 $\Theta(n^{\log_b a})$。三个情形分别对应层代价序列的三种走势：若 $f$ 比 $n^{\log_b a}$ 小一个 $n^{\varepsilon}$ 因子，层代价按 $b^{\varepsilon}$ 逐层衰减，总和被首项（叶子）压住，得 $\Theta(n^{\log_b a})$；若两者同级，层代价是常数列，$\log_b n$ 层相加，得 $\Theta(n^{\log_b a}\lg n)$；若 $f$ 大一个 $n^{\varepsilon}$ 因子且满足正则条件，层代价按 $b^{-\varepsilon}$ 逐层放大，总和被根压住，得 $\Theta(f(n))$。
 >
@@ -527,7 +527,7 @@ T(n) = aT(n/b) + f(n)\,,
 
 注意，这三种情形并未覆盖 $f(n)$ 的所有可能性。当 $f(n)$ 小于 $n^{\log_b a}$ 但不是多项式意义上更小时，在情形 1 与情形 2 之间存在一个 gap（间隙）。类似地，当 $f(n)$ 大于 $n^{\log_b a}$ 但不是多项式意义上更大时，在情形 2 与情形 3 之间也存在一个间隙。如果函数 $f(n)$ 落入这些间隙之一，或者如果情形 3 中的正则条件不成立，你就无法使用 master method 来求解该递归式。
 
-#### Using the master method（使用主方法） <span style="color:#2471a3;">**[section]**</span>
+#### Using the master method（使用主方法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 要使用主方法，我们只需判定主定理的哪种情形适用（如果有的话），然后写下答案即可。
 
@@ -555,7 +555,7 @@ T(n) = 3T(n/4) + n \lg n\,,
 
 我们有 $a = 3$、$b = 4$、$f(n) = n \lg n$，以及 $n^{\log_b a} = n^{\log_4 3} = O(n^{0.793})$。由于 $f(n) = \Omega(n^{\log_4 3 + \epsilon})$，其中 $\epsilon \approx 0.2$，只要我们能证明正则条件对 $f(n)$ 成立，情形 3 就适用。对充分大的 $n$，我们有 $af(n/b) = 3(n/4)\lg(n/4) \le (3/4)\,n \lg n = cf(n)$，其中 $c = 3/4$。因此，根据情形 3，该递归式的解为 $T(n) = \Theta(n \lg n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注把三道例题的解题动作压成一条可执行的工序：第一步只碰 $a$ 与 $b$，算出基准量 $n^{\log_b a}$；第二步把 $f(n)$ 与基准量相比，比的不是数值大小而是「是否差一个多项式因子」；第三步只在落进情形 3 时才查 regularity condition（正则条件）。顺序不能换，换了就会被直觉带偏。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注把三道例题的解题动作压成一条可执行的工序：第一步只碰 $a$ 与 $b$，算出基准量 $n^{\log_b a}$；第二步把 $f(n)$ 与基准量相比，比的不是数值大小而是「是否差一个多项式因子」；第三步只在落进情形 3 时才查 regularity condition（正则条件）。顺序不能换，换了就会被直觉带偏。
 >
 > 为什么第一步必须独立完成？因为 $n^{\log_b a}$ 是这道题的零点，$f$ 的意义只有相对它才成立。同一个 $f(n)=n$，在 $a=9$、$b=3$ 的题里是「比 $n^2$ 小得多」，在 $a=2$、$b=2$ 的题里是「与 $n$ 同级」，在 $a=1$、$b=2$ 的题里却是「比 $1$ 大得多」。先看 $f$ 再算基准量，等于在没有坐标系的情况下判断大小。
 >
@@ -592,7 +592,7 @@ T(n) = 2T(n/2) + n \lg n\,,
 
 （接上页）$f(n) = n \lg n$ 渐近地大于 $n^{\log_b a} = n$。问题在于它并不是多项式意义上更大。比值 $f(n)/n^{\log_b a} = (n \lg n)/n = \lg n$ 对任何正常数 $\epsilon$ 都渐近地小于 $n^{\epsilon}$。因此，该递归式落入情形 2 与情形 3 之间的 gap。（解参见 Exercise 4.6-2。）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注回答的是：为什么 $f(n)=n\lg n$ 对基准量 $n$ 恰好卡在缝里。把比值写出来就清楚了：$f(n)/n^{\log_b a}=\lg n$。它趋于无穷，所以不满足情形 2 的「同级」；但它比任何 $n^{\varepsilon}$ 都慢，所以也不满足情形 3 的「多项式更大」。一个只差对数因子的函数，正好落在几何级数判别法的分辨极限之外。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注回答的是：为什么 $f(n)=n\lg n$ 对基准量 $n$ 恰好卡在缝里。把比值写出来就清楚了：$f(n)/n^{\log_b a}=\lg n$。它趋于无穷，所以不满足情形 2 的「同级」；但它比任何 $n^{\varepsilon}$ 都慢，所以也不满足情形 3 的「多项式更大」。一个只差对数因子的函数，正好落在几何级数判别法的分辨极限之外。
 >
 > 机制用递归树看最直观。取 $T(n)=2T(n/2)+n\lg n$，第 $j$ 层的层代价是 $2^j\cdot(n/2^j)\lg(n/2^j)=n(\lg n-j)$，从 $n\lg n$ 开始，每深一层减少 $n$。把 $j=0$ 到 $\lg n-1$ 加起来得 $n\cdot(1+2+\cdots+\lg n)=n\cdot\lg n(\lg n+1)/2$，即 $\Theta(n\lg^2 n)$。层代价只按等差递减、不是等比，所以求和出来多一个对数因子。
 >
@@ -634,7 +634,7 @@ T(n) = 7T(n/2) + \Theta(n^2)\,, \tag{4.18}
 
 它描述的是 Strassen's algorithm（Strassen 算法）的运行时间。这里我们有 $a = 7$、$b = 2$、$f(n) = \Theta(n^2)$，于是 $n^{\log_b a} = n^{\log_2 7}$。把 $\log_2 7$ 改写为 $\lg 7$，并回忆起 $2.80 < \lg 7 < 2.81$，我们看到 $f(n) = O(n^{\lg 7 - \epsilon})$，其中 $\epsilon = 0.8$。同样，情形 1 适用，我们得到解 $T(n) = \Theta(n^{\lg 7})$。
 
-**Exercises（习题）** <span style="color:#2471a3;">**[exercise]**</span>
+**Exercises（习题）** <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **4.5-1** Use the master method to give tight asymptotic bounds for the following recurrences.
 
@@ -661,7 +661,7 @@ d. $T(n) = 2T(n/4) + n^2$.
 
 **4.5-5** <span style="color:#7f8c8d;">$\star$</span> Consider the regularity condition $af(n/b) \le cf(n)$ for some constant $c < 1$, which is part of case 3 of the master theorem. Give an example of constants $a \ge 1$ and $b > 1$ and a function $f(n)$ that satisfies all the conditions in case 3 of the master theorem except the regularity condition.
 
-### Section 4.6 · Proof of the master theorem（主定理的证明） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.6 · Proof of the master theorem（主定理的证明） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本节包含 master theorem（Theorem 4.1）的一个 proof（证明）。你不需要理解这个证明，也能够应用 master method。
 
@@ -684,7 +684,7 @@ T(n) = \begin{cases} n & \text{if } n = 1, 2, 4, 8, \ldots\,, \\ n^2 & \text{oth
 
 在这种情况下，适用于所有 $n$ 值的最好的 upper bound（上界）是 $T(n) = O(n^2)$。正因为这种 drastic consequence（严重的后果），我们绝不会在一个有限的定义域上使用渐近记号，除非从上下文中可以绝对清楚地看出我们正在这样做。
 
-### Section 4.6.1 · The proof for exact powers（精确幂情形的证明） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.6.1 · The proof for exact powers（精确幂情形的证明） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 主定理证明的第一部分在 $n$ 是 $b > 1$ 的精确幂（$b$ 不必是 integer（整数））的假设下，分析主方法的递归式 (4.20)
 
@@ -694,7 +694,7 @@ T(n) = aT(n/b) + f(n)\,.
 
 我们把这一分析拆解成三个 lemma（引理）。第一个引理把求解主递归式的问题归约为对一个包含 summation（求和式）的表达式求值的问题。第二个引理确定这个求和式的 bounds（界）。第三个引理把前两个合在一起，证明一个适用于 $n$ 是 $b$ 的精确幂情形的主定理版本。
 
-**Lemma 4.2（引理 4.2）** <span style="color:#2471a3;">**[lemma]**</span>
+**Lemma 4.2（引理 4.2）** <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 设 $a \ge 1$ 与 $b > 1$ 为常数，$f(n)$ 是定义在 $b$ 的精确幂上的一个 nonnegative function（非负函数）。用如下递归式在 $b$ 的精确幂上定义 $T(n)$：
 
@@ -708,7 +708,7 @@ T(n) = \begin{cases} \Theta(1) & \text{if } n = 1\,, \\ aT(n/b) + f(n) & \text{i
 T(n) = \Theta(n^{\log_b a}) + \sum_{j=0}^{\log_b n - 1} a^j f(n/b^j)\,. \tag{4.21}
 ```
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>
 >
 > 我们使用 Figure 4.7 中的 recursion tree（递归树）。树的 root（根）的 cost（代价）为 $f(n)$，它有 $a$ 个 children（孩子），每个孩子的代价为 $f(n/b)$。（把 $a$ 看作
 
@@ -736,7 +736,7 @@ T(n) = \Theta(n^{\log_b a}) + \sum_{j=0}^{\log_b n - 1} a^j f(n/b^j)\,. \tag{4.2
 >
 > 在底层的 divide-and-conquer（分治）算法中，这个和表示的是把 problem（问题）分解为 subproblems（子问题）、随后再把各子问题 recombine（重新合并）的代价。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 整棵主定理只靠一行等式支撑：$a^{\log_b n}=n^{\log_b a}$。它看起来像记号的巧合，其实是「沿树数结点」与「按规模数子问题」这两种计数方式必须给出同一个数；而这两种计数一致的唯一理由，是乘法交换律。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 整棵主定理只靠一行等式支撑：$a^{\log_b n}=n^{\log_b a}$。它看起来像记号的巧合，其实是「沿树数结点」与「按规模数子问题」这两种计数方式必须给出同一个数；而这两种计数一致的唯一理由，是乘法交换律。
 >
 > 证明只有两行。两边取以 $b$ 为底的对数：左边得 $\log_b n\cdot\log_b a$，右边得 $\log_b a\cdot\log_b n$，两个数相乘与次序无关，故相等。这同时是换底公式 $\log_a n=\log_b n/\log_b a$ 的直接推论：把「$a$ 的多少次方等于 $n$」换成「$b$ 的多少次方等于 $n$」，只差一个固定比例。
 >
@@ -767,7 +767,7 @@ T(n) = \Theta(n^{\log_b a}) + \sum_{j=0}^{\log_b n - 1} a^j f(n/b^j)\,. \tag{4.2
 
 式 (4.21) 中的 summation 描述的是底层 divide-and-conquer 算法中 divide（分解）与 combine（合并）步骤的代价。接下来的这个 lemma（引理）为该求和式的增长提供 asymptotic bounds。
 
-**Lemma 4.3（引理 4.3）** <span style="color:#2471a3;">**[lemma]**</span>
+**Lemma 4.3（引理 4.3）** <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 设 $a \ge 1$ 与 $b > 1$ 为常数，$f(n)$ 是定义在 $b$ 的 exact powers 上的一个 nonnegative function。由下式定义在 $b$ 的精确幂上的函数 $g(n)$：
 
@@ -781,7 +781,7 @@ g(n) = \sum_{j=0}^{\log_b n - 1} a^j f(n/b^j) \tag{4.22}
 2. 若 $f(n) = \Theta(n^{\log_b a})$，则 $g(n) = \Theta(n^{\log_b a} \lg n)$。
 3. 若对某个常数 $c < 1$ 以及所有 sufficiently large $n$ 有 $af(n/b) \le cf(n)$，则 $g(n) = \Theta(f(n))$。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>
 >
 > 对于 case 1，我们有 $f(n) = O(n^{\log_b a - \epsilon})$，这蕴含 $f(n/b^j) = O\bigl((n/b^j)^{\log_b a - \epsilon}\bigr)$。把它代入 equation (4.22) 得到
 >
@@ -874,7 +874,7 @@ g(n) &= \sum_{j=0}^{\log_b n - 1} a^j f(n/b^j) \\
 
 由于 $c$ 是一个 constant。因此，对 $b$ 的 exact powers，我们可以断言 $g(n) = \Theta(f(n))$。随着 case 3 得证，这个 lemma 的 proof 宣告完成。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 三个情形的证明并排看，会发现同一个模板：用 $\varepsilon$ 制造一个严格的几何公比，再用闭式求和封顶。$\varepsilon$ 不是装饰，它是把「缓慢变化的比值」变成「与深度无关的常数倍」的那只旋钮。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 三个情形的证明并排看，会发现同一个模板：用 $\varepsilon$ 制造一个严格的几何公比，再用闭式求和封顶。$\varepsilon$ 不是装饰，它是把「缓慢变化的比值」变成「与深度无关的常数倍」的那只旋钮。
 >
 > 情形 1 的机制。设 $f(n)=O(n^{\log_b a-\varepsilon})$，代进求和式得 $n^{\log_b a-\varepsilon}\sum_j(b^{\varepsilon})^j$。公比 $b^{\varepsilon}>1$ 是递增等比，前 $D$ 项和为 $(b^{\varepsilon D}-1)/(b^{\varepsilon}-1)$，而 $b^{\varepsilon D}=b^{\varepsilon\log_b n}=n^{\varepsilon}$，于是整个和不超过 $n^{\log_b a}/(b^{\varepsilon}-1)$。注意分母是个常数，但它可以很大：$\varepsilon=0.5$、$b=2$ 时为 $1/(\sqrt2-1)\approx2.414$；$\varepsilon=0.1$ 时 $b^{\varepsilon}\approx1.0718$，常数涨到 $13.93$。常数再大也不影响渐近阶，这正是 O 记号允许的宽松。
 >
@@ -896,7 +896,7 @@ g(n) &= \sum_{j=0}^{\log_b n - 1} a^j f(n/b^j) \\
 
 我们现在可以证明一个适用于 $n$ 是 $b$ 的精确幂情形的 master theorem 版本。
 
-**Lemma 4.4（引理 4.4）** <span style="color:#2471a3;">**[lemma]**</span>
+**Lemma 4.4（引理 4.4）** <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 设 $a \ge 1$ 与 $b > 1$ 为常数，$f(n)$ 是定义在 $b$ 的精确幂上的一个 nonnegative function。用如下递归式在 $b$ 的精确幂上定义 $T(n)$：
 
@@ -910,7 +910,7 @@ T(n) = \begin{cases} \Theta(1) & \text{if } n = 1\,, \\ aT(n/b) + f(n) & \text{i
 2. 若 $f(n) = \Theta(n^{\log_b a})$，则 $T(n) = \Theta(n^{\log_b a} \lg n)$。
 3. 若对某个常数 $\epsilon > 0$ 有 $f(n) = \Omega(n^{\log_b a + \epsilon})$，并且若对某个常数 $c < 1$ 以及所有 sufficiently large $n$ 有 $af(n/b) \le cf(n)$，则 $T(n) = \Theta(f(n))$。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>
 >
 > 我们使用 Lemma 4.3 中的界来求值 Lemma 4.2 中的 summation (4.21)。对于 case 1，我们有
 >
@@ -950,7 +950,7 @@ T(n) = \begin{cases} \Theta(1) & \text{if } n = 1\,, \\ aT(n/b) + f(n) & \text{i
 >
 > 因为 $f(n) = \Omega(n^{\log_b a + \epsilon})$。
 
-### Section 4.6.2 · Floors and ceilings（下取整与上取整） <span style="color:#2471a3;">**[section]**</span>
+### Section 4.6.2 · Floors and ceilings（下取整与上取整） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为了完成 master theorem（主定理）的 proof，我们现在必须把分析推广到 master recurrence（主递归式）中出现 floor（下取整）与 ceiling（上取整）的情形，使该 recurrence 对所有 integers（整数）都有定义，而不只是对 $b$ 的 exact powers（精确幂）才有定义。对
 
@@ -1036,7 +1036,7 @@ n_3 &\le n/b^3 + 1/b^2 + 1/b + 1\,, \\
 >
 > 从而我们看到，在 depth（深度）$\lfloor \log_b n \rfloor$ 处，problem size（问题规模）至多是一个 constant（常数）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的是：为什么 $\lfloor n/b\rfloor$、$\lceil n/b\rceil$、$n/b$ 三种写法可以互换。答案不是「差别很小」，而是「差别累积不起来」——取整误差每层只加一，但每往深一层就被再除一次 $b$，累积总和是一个公比 $1/b$ 的几何级数，其和与深度无关。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要回答的是：为什么 $\lfloor n/b\rfloor$、$\lceil n/b\rceil$、$n/b$ 三种写法可以互换。答案不是「差别很小」，而是「差别累积不起来」——取整误差每层只加一，但每往深一层就被再除一次 $b$，累积总和是一个公比 $1/b$ 的几何级数，其和与深度无关。
 >
 > 机制逐层展开。设 $n_j$ 是第 $j$ 层的规模，由 $\lceil x\rceil\le x+1$ 得 $n_j\le n_{j-1}/b+1$。连续代入：$n_1\le n/b+1$，$n_2\le n/b^2+1/b+1$，一般地 $n_j\le n/b^j+\sum_{i=0}^{j-1}b^{-i}<n/b^j+b/(b-1)$。关键在最后一步：误差项里那个「$1$」在第 $i$ 层引入、到第 $j$ 层已经被除了 $j-i$ 次，于是总和是一个无穷等比级数，上界 $b/(b-1)$ 只与 $b$ 有关。$b=2$ 时界为 $2$，$b=3$ 时为 $1.5$，$b$ 越大误差越无处藏身。
 >
@@ -1095,7 +1095,7 @@ g(n) = \sum_{j=0}^{\lfloor \log_b n \rfloor - 1} a^j f(n_j)\,.
 
 至此，我们已经对所有的 integers（整数）$n$ 证明了 master theorem（主定理）中的 upper bounds（上界）。lower bounds（下界）的证明与之类似。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **4.6-1** $\star$
 
@@ -1116,9 +1116,9 @@ Show that case 3 of the master theorem is overstated, in the sense that the regu
 <!-- page 128: 书页 107, §— Problems for Chapter 4（第 4 章的问题） -->
 > <span style="color:#7f8c8d;"> p 107 ｜ §— Problems for Chapter 4（第 4 章的问题）</span>
 
-## Problems for Chapter 4（第 4 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 4（第 4 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 4-1 · Recurrence examples（递归式例题） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 4-1 · Recurrence examples（递归式例题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Give asymptotic upper and lower bounds for $T(n)$ in each of the following recurrences. Assume that $T(n)$ is constant for $n \le 2$. Make your bounds as tight as possible, and justify your answers.
 
@@ -1136,7 +1136,7 @@ f. $T(n) = 2T(n/4) + \sqrt{n}$.
 
 g. $T(n) = T(n-2) + n^2$.
 
-### Problem 4-2 · Parameter-passing costs（参数传递的代价） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 4-2 · Parameter-passing costs（参数传递的代价） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Throughout this book, we assume that parameter passing during procedure calls takes constant time, even if an $N$-element array is being passed. This assumption is valid in most systems because a pointer to the array is passed, not the array itself. This problem examines the implications of three parameter-passing strategies:
 
@@ -1155,7 +1155,7 @@ b. Redo part (a) for the MERGE-SORT algorithm from Section 2.3.1.
 <!-- page 129: 书页 108, §— Problems for Chapter 4（第 4 章的问题） -->
 > <span style="color:#7f8c8d;"> p 108 ｜ §— Problems for Chapter 4（第 4 章的问题）</span>
 
-### Problem 4-3 · More recurrence examples（更多递归式例题） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 4-3 · More recurrence examples（更多递归式例题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Give asymptotic upper and lower bounds for $T(n)$ in each of the following recurrences. Assume that $T(n)$ is constant for sufficiently small $n$. Make your bounds as tight as possible, and justify your answers.
 
@@ -1179,7 +1179,7 @@ i. $T(n) = T(n-2) + 1/\lg n$.
 
 j. $T(n) = \sqrt{n}\, T(\sqrt{n}) + n$.
 
-### Problem 4-4 · Fibonacci numbers（斐波那契数） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 4-4 · Fibonacci numbers（斐波那契数） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 This problem develops properties of the Fibonacci numbers, which are defined by recurrence (3.22). We shall use the technique of generating functions to solve the Fibonacci recurrence. Define the generating function (or formal power series) $F$ as
 
@@ -1198,7 +1198,7 @@ a. Show that $F(z) = z + z F(z) + z^2 F(z)$.
 <!-- page 130: 书页 109, §— Problems for Chapter 4（第 4 章的问题） -->
 > <span style="color:#7f8c8d;"> p 109 ｜ §— Problems for Chapter 4（第 4 章的问题）</span>
 
-### Problem 4-4 · Fibonacci numbers（斐波那契数） <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problem 4-4 · Fibonacci numbers（斐波那契数） <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 b. Show that
 
@@ -1220,7 +1220,7 @@ F(z) = \sum_{i=0}^{\infty} \frac{1}{\sqrt{5}}\left(\phi^i - \widehat{\phi}^{\,i}
 
 d. Use part (c) to prove that $F_i = \phi^i/\sqrt{5}$ for $i > 0$, rounded to the nearest integer. (Hint: Observe that $\left|\widehat{\phi}\right| < 1$.)
 
-### Problem 4-5 · Chip testing（芯片测试） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 4-5 · Chip testing（芯片测试） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Professor Diogenes has $n$ supposedly identical integrated-circuit chips that in principle are capable of testing each other. The professor's test jig accommodates two chips at a time. When the jig is loaded, each chip tests the other and reports whether it is good or bad. A good chip always reports accurately whether the other chip is good or bad, but the professor cannot trust the answer of a bad chip. Thus, the four possible outcomes of a test are as follows:
 
@@ -1240,13 +1240,13 @@ a. Show that if at least $n/2$ chips are bad, the professor cannot necessarily d
 <!-- page 131: 书页 110, §— Problems for Chapter 4（第 4 章的问题） -->
 > <span style="color:#7f8c8d;"> p 110 ｜ §— Problems for Chapter 4（第 4 章的问题）</span>
 
-### Problem 4-5 · Chip testing（芯片测试） <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problem 4-5 · Chip testing（芯片测试） <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 b. Consider the problem of finding a single good chip from among $n$ chips, assuming that more than $n/2$ of the chips are good. Show that $\lfloor n/2 \rfloor$ pairwise tests are sufficient to reduce the problem to one of nearly half the size.
 
 c. Show that the good chips can be identified with $\Theta(n)$ pairwise tests, assuming that more than $n/2$ of the chips are good. Give and solve the recurrence that describes the number of tests.
 
-### Problem 4-6 · Monge arrays（蒙日阵列） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 4-6 · Monge arrays（蒙日阵列） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 An $m \times n$ array $A$ of real numbers is a **Monge array（蒙日阵列）** if for all $i$, $j$, $k$, and $l$ such that $1 \le i < k \le m$ and $1 \le j < l \le n$, we have
 
@@ -1295,7 +1295,7 @@ b. The following array is not Monge. Change one element in order to make it Mong
 <!-- page 132: 书页 111, §— Notes for Chapter 4（第 4 章注释） -->
 > <span style="color:#7f8c8d;"> p 111 ｜ §— Notes for Chapter 4（第 4 章注释）</span>
 
-### Problem 4-6 · Monge arrays（蒙日阵列） <span style="color:#2471a3;">**[problem]**</span>（续）
+### Problem 4-6 · Monge arrays（蒙日阵列） <span style="color:#2471a3;font-weight:bold;">[problem]</span>（续）
 
 c. Let $f(i)$ be the index of the column containing the leftmost minimum element of row $i$. Prove that $f(1) \le f(2) \le \cdots \le f(m)$ for any $m \times n$ Monge array.
 
@@ -1307,7 +1307,7 @@ Explain how to compute the leftmost minimum in the odd-numbered rows of $A$ (giv
 
 e. Write the recurrence describing the running time of the algorithm described in part (d). Show that its solution is $O(m + n \log m)$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Monge array（蒙日阵列）这条注处理的是一个结构性问题：一个 $m\times n$ 的矩阵如果满足任意两行两列的四点不等式，就能保证「每行最左最小值的位置随行号不减」。这条性质把逐格搜索的 $O(mn)$ 压到近线性，而它的来源是两百多年前的运输问题。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Monge array（蒙日阵列）这条注处理的是一个结构性问题：一个 $m\times n$ 的矩阵如果满足任意两行两列的四点不等式，就能保证「每行最左最小值的位置随行号不减」。这条性质把逐格搜索的 $O(mn)$ 压到近线性，而它的来源是两百多年前的运输问题。
 >
 > 历史与人物：Gaspard Monge（1746–1818）在 1781 年的《Mémoire sur la théorie des déblais et des remblais》里研究土方运输——把挖出来的土运到填方处，怎样最省。他要求「运输路线不相交」，这个几何直觉翻译成矩阵语言就是 $A[i,j]+A[k,l]\le A[i,l]+A[k,j]$：对角两项之和不超过交叉两项之和（此出处一手核实于 1781 年论文标题与内容，卷页细节未能一手核实）。Monge 也是画法几何的奠基人、巴黎综合理工学院的创办者之一，但这条注只需要记住他要解决的具体问题：把「不相交」变成一个可检验的不等式。
 >
@@ -1323,7 +1323,7 @@ e. Write the recurrence describing the running time of the algorithm described i
 >
 > 收束：蒙日性质的价值不在定义式本身，而在它把「全局最优」翻译成「局部不等式」，再翻译成「位置单调」——三步翻译，每一步都可以手算验证。
 
-### Chapter notes（章末注释） <span style="color:#2471a3;">**[reference]**</span>
+### Chapter notes（章末注释） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 Divide-and-conquer as a technique for designing algorithms dates back to at least 1962 in an article by Karatsuba and Ofman [194]. It might have been used well before then, however; according to Heideman, Johnson, and Burrus [163], C. F. Gauss devised the first fast Fourier transform algorithm in 1805, and Gauss's formulation breaks the problem into smaller subproblems whose solutions are combined.
 
@@ -1344,7 +1344,7 @@ From a practical point of view, Strassen's algorithm is often not the method of 
 <!-- page 133: 书页 112, §— Notes for Chapter 4（第 4 章注释） -->
 > <span style="color:#7f8c8d;"> p 112 ｜ §— Notes for Chapter 4（第 4 章注释）</span>
 
-### Chapter notes（章末注释） <span style="color:#2471a3;">**[reference]**</span>（续）
+### Chapter notes（章末注释） <span style="color:#2471a3;font-weight:bold;">[reference]</span>（续）
 
 （接上页）
 
@@ -1378,7 +1378,7 @@ where
 <!-- page 134: 书页 113, §— Notes for Chapter 4（第 4 章注释） -->
 > <span style="color:#7f8c8d;"> p 113 ｜ §— Notes for Chapter 4（第 4 章注释）</span>
 
-## Chapter 4（第 4 章）· Notes for Chapter 4（第 4 章注释） <span style="color:#2471a3;">**[reference]**</span>
+## Chapter 4（第 4 章）· Notes for Chapter 4（第 4 章注释） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 （章末 Notes 按规范保留英文原文）
 
@@ -1400,7 +1400,7 @@ T(n) = \Theta\left(x^p \left(1 + \int_1^x \frac{f(u)}{u^{p+1}}\,du\right)\right)
 
 The Akra-Bazzi method can be somewhat difficult to use, but it serves in solving recurrences that model division of the problem into substantially unequally sized subproblems. The master method is simpler to use, but it applies only when subproblem sizes are equal.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Akra–Bazzi method（Akra–Bazzi 方法）要解决的问题很具体：master theorem（主定理）要求所有子问题规模相同，都是 $n/b$；但快速排序按任意比例切分、中位数选择算法一次切成 $n/5$ 与 $7n/10$，这些递归式的子问题规模各不相同，主定理直接失效。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Akra–Bazzi method（Akra–Bazzi 方法）要解决的问题很具体：master theorem（主定理）要求所有子问题规模相同，都是 $n/b$；但快速排序按任意比例切分、中位数选择算法一次切成 $n/5$ 与 $7n/10$，这些递归式的子问题规模各不相同，主定理直接失效。
 >
 > 历史与出处：该方法由 Mohamad Akra 与 Louay Bazzi 在 1998 年提出，论文题为《On the solution of linear recurrence equations》，刊于 Computational Optimization and Applications 第 10 卷第 2 期 195–210 页（此条一手核实）。CLRS 章末注释采用的是一个更易讲的表述，通常归给 Leighton；具体引用编号未能一手核实。记住作者与年份的意义在于：这不是某个习题的技巧，而是把主定理真正推广到非均衡分治的一次完整工作。
 >
@@ -1427,15 +1427,15 @@ The Akra-Bazzi method can be somewhat difficult to use, but it serves in solving
 <!-- page 135: 书页 114, §5.1 The hiring problem（雇用问题） -->
 > <span style="color:#7f8c8d;"> p 114 ｜ §5.1 The hiring problem（雇用问题）</span>
 
-## Chapter 5（第 5 章）· Probabilistic Analysis and Randomized Algorithms（概率分析与随机化算法） <span style="color:#2471a3;">**[section]**</span>
+## Chapter 5（第 5 章）· Probabilistic Analysis and Randomized Algorithms（概率分析与随机化算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本章介绍 probabilistic analysis（概率分析）与 randomized algorithms（随机化算法）。如果你对 probability theory（概率论）的基础知识还不熟悉，应当先阅读 Appendix C（附录 C），其中复习了这些内容。在本书中，我们还会多次重新讨论概率分析与随机化算法。
 
-### Section 5.1 · The hiring problem（雇用问题） <span style="color:#2471a3;">**[section]**</span>
+### Section 5.1 · The hiring problem（雇用问题） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 假设你需要雇用一名新的 office assistant（办公室助理）。你之前的几次雇用尝试都不成功，于是决定借助一家 employment agency（职业介绍所）。职业介绍所每天给你送来一名 candidate（候选人），你面试这个人，然后决定是否雇用他。你必须向职业介绍所支付一小笔费用才能面试一名 applicant（申请者）；然而，真正雇用一名申请者的代价要高得多，因为你必须解雇当前的办公室助理，并向职业介绍所支付一笔数额可观的 hiring fee（雇用费）。你承诺在任何时刻都要为这个职位保留最合适的人选。因此你决定：每面试完一名申请者，如果这名申请者比当前的办公室助理更胜任，就解雇当前的助理并雇用这名新申请者。你愿意为这一策略付出相应的代价，但你希望事先估计出这个代价会有多大。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要回答的是：为什么值得把「招一个助理」郑重其事地抽象成算法问题。剥掉面试、简历这些细节，剩下的是一个纯粹的 online（在线）结构：输入逐个到达，每到一个就必须立刻做不可撤销的决定，而后面还有多少、长什么样，你永远不知道。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要回答的是：为什么值得把「招一个助理」郑重其事地抽象成算法问题。剥掉面试、简历这些细节，剩下的是一个纯粹的 online（在线）结构：输入逐个到达，每到一个就必须立刻做不可撤销的决定，而后面还有多少、长什么样，你永远不知道。
 >
 > 成本模型也值得单独说。这里统计的不是指令条数，而是两种现实成本：每次面试花 $c_i$，每次雇用花 $c_h$，总代价是 $c_in+c_h\cdot k$，其中 $k$ 是雇用次数。这与第 2 章分析运行时间是同一套方法——都在数「某个基本操作发生了多少次」，只是把「操作」换成了「花钱的动作」。建模的第一步永远是选定成本模型，模型选错，后面算得再准也没用。
 >
@@ -1526,7 +1526,7 @@ Section 5.2（第 5.2 节）将给出雇用问题的一个概率分析。
 
 在分析 randomized algorithm 的 running time 时，我们是对运行时间关于随机数生成器所返回值的分布取 expectation（期望）。为了把这些算法与输入为随机的算法区分开，我们将随机化算法的运行时间称为 expected running time（期望运行时间）。一般地，当 probability distribution（概率分布）是定义在算法的输入之上时，我们讨论 average-case running time（平均情况运行时间）；而当算法自身做出随机选择时，我们讨论 expected running time（期望运行时间）。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **5.1-1** Show that the assumption that we are always able to determine which candidate is best, in line 4 of procedure HIRE-ASSISTANT, implies that we know a total order on the ranks of the candidates.
 
@@ -1543,7 +1543,7 @@ Section 5.2（第 5.2 节）将给出雇用问题的一个概率分析。
 
 > <span style="color:#7f8c8d;">（注：习题 5.1-3 跨页，其末句"and 1 with probability 1/2. What is the expected running time of your algorithm as a function of p?"已并入上页该题中。）</span>
 
-### Section 5.2 · Indicator random variables（指示器随机变量） <span style="color:#2471a3;">**[section]**</span>
+### Section 5.2 · Indicator random variables（指示器随机变量） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为了分析包括雇用问题在内的许多算法，我们使用 indicator random variable（指示器随机变量）。指示器随机变量提供了一种在 probability（概率）与 expectation（期望）之间进行转换的便捷方法。假设给定一个 sample space（样本空间）$S$ 和一个 event（事件）$A$，那么与事件 $A$ 相关联的 indicator random variable（指示器随机变量）$I\{A\}$ 定义为
 
@@ -1572,7 +1572,7 @@ X_H = I\{H\} = \begin{cases} 1 & \text{if } H \text{ occurs} \\ 0 & \text{if } T
 
 因此，掷一次均匀硬币得到正面的期望次数是 $1/2$。正如下面这条 lemma（引理）所表明的，与事件 $A$ 相关联的指示器随机变量的期望值等于事件 $A$ 发生的概率。
 
-#### Lemma 5.1（引理 5.1） <span style="color:#2471a3;">**[lemma]**</span>
+#### Lemma 5.1（引理 5.1） <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 给定一个样本空间 $S$ 和样本空间 $S$ 中的一个事件 $A$，令 $X_A = I\{A\}$，则 $\mathrm{E}[X_A] = \Pr\{A\}$。
 
@@ -1585,7 +1585,7 @@ X_H = I\{H\} = \begin{cases} 1 & \text{if } H \text{ occurs} \\ 0 & \text{if } T
 
 ### Section 5.2 · Indicator random variables（指示器随机变量）（续）
 
-> <span style="color:#2471a3;">**[proof]**</span> **Proof（证明）**  由式 (5.1) 给出的指示器随机变量定义以及期望值的定义，我们有
+> <span style="color:#2471a3;font-weight:bold;">[proof]</span> **Proof（证明）**  由式 (5.1) 给出的指示器随机变量定义以及期望值的定义，我们有
 >
 > ```math
 > \begin{aligned}
@@ -1611,7 +1611,7 @@ X = \sum_{i=1}^{n} X_i.
 
 上式给出的是 $n$ 个指示器随机变量之和的期望。根据 Lemma 5.1（引理 5.1），我们可以轻松算出每个随机变量的期望；再根据式 (C.21)——linearity of expectation（期望的线性性），就容易算出和的期望：它等于这 $n$ 个随机变量的期望之和。期望的线性性使得指示器随机变量成为一种强大的分析技术；即使各随机变量之间存在 dependence（依赖性），它也依然适用。现在我们就可以轻松算出正面的期望次数了。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注要钉死一句最容易传错的话：期望的线性性不需要独立性。很多人把「独立」当成了期望可加的前提，于是在明明相关的随机变量面前不敢拆项，白绕一大圈。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注要钉死一句最容易传错的话：期望的线性性不需要独立性。很多人把「独立」当成了期望可加的前提，于是在明明相关的随机变量面前不敢拆项，白绕一大圈。
 >
 > 机制回到定义。期望是 $\mathrm{E}[X]=\sum_x x\Pr\{X=x\}$，二元情形是对联合分布求和：$\mathrm{E}[X+Y]=\sum_x\sum_y(x+y)p(x,y)$。把求和拆成两部分，先对 $y$ 求和得 $\sum_x x\sum_y p(x,y)=\sum_x x\Pr\{X=x\}$，另一部分同理。整个过程只用到「有限和可以交换次序」和实数加法，与 $X$、$Y$ 是否互相依赖毫无关系。独立性第一次真正被需要，是在 $\mathrm{E}[XY]=\mathrm{E}[X]\mathrm{E}[Y]$ 这一步：乘积的期望要拆成期望的乘积，才必须知道联合分布等于边际之积。
 >
@@ -1659,7 +1659,7 @@ X = \sum_{i=1}^{n} X_i.
 
 但这个计算会相当繁琐。我们改用指示器随机变量来大大简化计算。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注定名全书最重要的概率分析模板：indicator random variable（指示器随机变量）求和法。它的四步是固定的：把「某类事件发生了多少次」写成一个整数随机变量 $X$；把 $X$ 拆成 $n$ 个取值 $0$ 或 $1$ 的指示器之和；用 $\mathrm{E}[X_i]=\Pr\{A_i\}$（$A_i$ 表示第 $i$ 个对象身上发生目标事件） 一步算出每一项；再用期望线性性把 $n$ 项相加。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注定名全书最重要的概率分析模板：indicator random variable（指示器随机变量）求和法。它的四步是固定的：把「某类事件发生了多少次」写成一个整数随机变量 $X$；把 $X$ 拆成 $n$ 个取值 $0$ 或 $1$ 的指示器之和；用 $\mathrm{E}[X_i]=\Pr\{A_i\}$（$A_i$ 表示第 $i$ 个对象身上发生目标事件） 一步算出每一项；再用期望线性性把 $n$ 项相加。
 >
 > 为什么不能直接求分布？以雇用问题为例，$\Pr\{X=k\}$ 等于「排列中恰有 $k$ 个记录」的概率，其计数是第一类 Stirling 数，写出来是一长串乘积之和，$n=100$ 时根本没法手算。指示器把这个「整体的分布」问题换成 $n$ 个「局部的边际概率」问题，每个边际概率往往一句话就能说清（第 $i$ 个比前面都强，概率 $1/i$）。这是典型的「换一个坐标系」，不是技巧堆叠。
 >
@@ -1728,7 +1728,7 @@ X = X_1 + X_2 + \cdots + X_n. \tag{5.2}
 
 尽管我们面试了 $n$ 个人，但平均而言实际只雇用了大约 $\ln n$ 个人。我们把这一结果总结为下面的 lemma（引理）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 式 (5.5) 里那个 $\ln n$ 不是新符号，它就是 harmonic series（调和级数）$H_n=\sum_{i=1}^n1/i=\ln n+O(1)$；本书附录式 (A.7) 复述了这一结果。真正值得咀嚼的是每个 $1/i$ 从哪来：第 $i$ 名候选人被雇用，当且仅当他比前面 $i-1$ 名都强，而「前 $i$ 名里最强的恰是最后一位」的概率是 $1/i$，与他们的具体能力值无关。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 式 (5.5) 里那个 $\ln n$ 不是新符号，它就是 harmonic series（调和级数）$H_n=\sum_{i=1}^n1/i=\ln n+O(1)$；本书附录式 (A.7) 复述了这一结果。真正值得咀嚼的是每个 $1/i$ 从哪来：第 $i$ 名候选人被雇用，当且仅当他比前面 $i-1$ 名都强，而「前 $i$ 名里最强的恰是最后一位」的概率是 $1/i$，与他们的具体能力值无关。
 >
 > 机制据此完全确定：期望雇用次数是 $\sum_i\Pr\{A_i\}=\sum_i1/i$，其中 $A_i$ 表示第 $i$ 人被雇用，天然长成调和级数的形状。这不是「碰巧用了对数」，而是「随机排列的步长在缩小」的直接后果：越往后，要打破已有记录越难，第 $i$ 步的成功率是 $1/i$，于是总期望是这些小概率的累加。
 >
@@ -1744,11 +1744,11 @@ X = X_1 + X_2 + \cdots + X_n. \tag{5.2}
 >
 > 收束：$\ln n$ 的来源是「第 $i$ 步成功概率 $1/i$」这一条概率事实；记住概率，公式会自己长出来。
 
-#### Lemma 5.2（引理 5.2） <span style="color:#2471a3;">**[lemma]**</span>
+#### Lemma 5.2（引理 5.2） <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 假设候选人以随机顺序出现，则算法 HIRE-ASSISTANT 的 average-case total hiring cost（平均情况总雇用成本）为 $O(c_h \ln n)$。
 
-> <span style="color:#2471a3;">**[proof]**</span> **Proof（证明）**  该界直接由雇用成本的定义以及式 (5.5) 得出：式 (5.5) 表明雇用的期望次数约为 $\ln n$。
+> <span style="color:#2471a3;font-weight:bold;">[proof]</span> **Proof（证明）**  该界直接由雇用成本的定义以及式 (5.5) 得出：式 (5.5) 表明雇用的期望次数约为 $\ln n$。
 
 平均情况雇用成本相对 $O(c_h n)$ 的 worst-case hiring cost（最坏情况雇用成本）是一个显著的改进。
 
@@ -1759,7 +1759,7 @@ X = X_1 + X_2 + \cdots + X_n. \tag{5.2}
 <!-- page 143: 书页 122, §5.3 Randomized algorithms（随机化算法） -->
 > <span style="color:#7f8c8d;"> p 122 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **5.2-1** In HIRE-ASSISTANT, assuming that the candidates are presented in a random order, what is the probability that you hire exactly one time? What is the probability that you hire exactly $n$ times?
 
@@ -1771,7 +1771,7 @@ X = X_1 + X_2 + \cdots + X_n. \tag{5.2}
 
 **5.2-5** Let A[1 .. n] be an array of $n$ distinct numbers. If $i < j$ and A[i] > A[j], then the pair $(i, j)$ is called an inversion of A. (See Problem 2-4 for more on inversions.) Suppose that the elements of A form a uniform random permutation of $\langle 1, 2, \ldots, n \rangle$. Use indicator random variables to compute the expected number of inversions.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 习题 5.2-4 的帽子核对是组合数学里的 derangement（错排）问题，习题 5.2-5 的逆序对在 chunk01 的 Problem 2-4 出现过。两题表面无关，实际共用同一台机器：把待求的整数拆成逐对、逐人的指示器之和。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 习题 5.2-4 的帽子核对是组合数学里的 derangement（错排）问题，习题 5.2-5 的逆序对在 chunk01 的 Problem 2-4 出现过。两题表面无关，实际共用同一台机器：把待求的整数拆成逐对、逐人的指示器之和。
 >
 > 先看帽子。把帽子随机发还，固定一位顾客，他拿回自己帽子的概率是 $1/n$（他的帽子等可能地落在 $n$ 个位置之一），于是拿回自己帽子的人数期望是 $n\cdot(1/n)=1$。这个 $1$ 与 $n$ 完全无关：$n=4$ 时错排数 $9$、总排列 $24$，概率 $0.375$；$n=5$ 时 $44/120\approx0.3667$；随 $n$ 增大逼近 $1/e\approx0.3679$。期望恒为 $1$ 而概率趋于 $0.368$，两件事并不矛盾——期望小，是因为大多数时候一个人都不撞对，少数时候会有两个、三个甚至更多，把平均值拉回 $1$。
 >
@@ -1787,7 +1787,7 @@ X = X_1 + X_2 + \cdots + X_n. \tag{5.2}
 >
 > 收束：两题都说明同一件事——把「总数」拆成「每个对象是否贡献一」，再用对称性或 $1/n$ 这类一眼可见的概率求和；拆得对，答案往往是个位数。
 
-### Section 5.3 · Randomized algorithms（随机化算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 5.3 · Randomized algorithms（随机化算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在上一节中，我们展示了"知道输入上的一个 distribution（分布）"如何帮助我们分析算法的 average-case behavior（平均情况行为）。但很多时候我们并不具备这样的知识，这就排除了 average-case analysis（平均情况分析）的可能。如 Section 5.1 所述，此时我们或许可以使用 randomized algorithm（随机化算法）。
 

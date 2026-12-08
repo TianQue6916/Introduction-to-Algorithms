@@ -7,7 +7,7 @@
 
 > <span style="color:#7f8c8d;">CLRS §13.4 Deletion（删除）, p.323</span>
 
-## Section 13.4 · Deletion（删除） <span style="color:#2471a3;">**[section]**</span>
+## Section 13.4 · Deletion（删除） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 与 red-black tree（红黑树）上的其他基本操作一样，在一个含有 $n$ 个 node（结点）的 red-black tree（红黑树）上执行一次 deletion（删除），所花的时间是 $O(\lg n)$。不过，从一个 red-black tree（红黑树）中删掉一个 node（结点），要比往其中插入一个 node（结点）稍微麻烦一点：被摘走、或者被迫在树内移动的那个 node（结点）如果原来是黑色的，它带走的那一份黑色就会让经过它的 simple path（简单路径）少计一个黑 node（结点），于是 black-height（黑高）在局部失衡，必须另外记账并加以修补。换个角度说，插入时出问题的是「新来的红 node（结点）挨上了一个红 node（结点）」，而删除时出问题的是「某条路径上一份黑色的账被抹掉了」；前一种局面只需要改 color（颜色）与常数次 rotation（旋转）就能收场，后一种局面则要在树里追着一个「多带一份黑色」的 node（结点）一路往上走，这正是本节比上一节麻烦的地方。
 
@@ -73,7 +73,7 @@ RB-DELETE(T, z)
 
 这里有一处容易看漏的细节：第 9 行取的是 TREE-MINIMUM(z.right)，也就是 $z$ 的 successor（后继）。按 binary search tree（二叉搜索树）的次序性质，一个 node（结点）的 successor（后继）不可能有左孩子——倘若它有左孩子，那个左孩子比它更小，它就不是右 subtree（子树）里的最小 node（结点）了。正因为「$y$ 没有左孩子」这条性质，搬动 $y$ 时才只需要处理它的右 subtree（子树），第 11 行把 $x$ 定成 $y.right$ 才够用；否则代码还要多写一段「把 $y$ 的左孩子也接过去」的处理。同一段里第 16 行的 $y.right.p = y$ 也不能省：$y$ 的右 subtree（子树）原本挂在 $y$ 的父结点下面，现在父结点换成了 $y$ 自己，若不改这条 pointer（指针），那棵 subtree（子树）在向上回指时就断了。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 这一节的设计问题是：**删除为什么比插入难一个量级**。插入时新增的结点是红的，最坏情况只是破坏「红结点的父必须黑」这一条，沿着一条路径向上调色、最多两次 rotation（旋转）就能收尾；删除时被摘掉的结点可能是黑的，一摘就把某条路径上的 black-height（黑高）减一，于是整棵树所有经过该位置的路径都得补一个黑——课本用一个记号把这件事写成「$x$ 带着一层额外的黑」，也就是所谓 double-black（双黑）。
 
 > 双黑不是一个真实存在的颜色，而是一个**记账凭证**：它记的是「这棵子树比兄弟们少了一层黑」。有了这张凭证，四种情形就是在问同一个问题——这层多出来的黑该由谁吸收。Case 1 是兄弟 $w$ 为红：把 $w$ 染黑、父染红、绕父左旋，双黑就被换到一个「兄弟为黑」的局面上（旋转 1 次，循环继续）。Case 2 是兄弟黑、兄弟两个儿子也黑：把兄弟染红，等于让兄弟那侧也少一层黑，于是整棵子树「平了」，双黑上交给父结点（0 次旋转，循环继续）。Case 3 是兄弟黑、兄弟的左儿子红：绕兄弟右旋，把「红侄子」搬到外侧（旋转 1 次），转成 Case 4。Case 4 是兄弟黑、兄弟的右儿子红：调色后绕父左旋，双黑被彻底吸收（旋转 1 次），循环结束。
@@ -256,7 +256,7 @@ RB-DELETE-FIXUP(T, x)
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 13（第 13 章问题）, p.331</span>
 
-## Problems for Chapter 13（第 13 章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 13（第 13 章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 ### 13-1 Persistent dynamic sets（持久动态集合）
 
@@ -358,7 +358,7 @@ Let us see how to insert a new node into an existing treap. The first thing we d
 
 ---
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 这一节的设计问题是：**能不能不写平衡代码，就得到一棵期望平衡的 BST**。treap（树堆）的回答是：把「形状」交给随机数。每个结点除了 key（键）还带一个 priority（优先级），要求同时满足两条：按 key 看是中序有序的 BST，按 priority 看是 min-heap（课本取小根堆：父的优先级小于两个儿子）。课本接着证明了一件很漂亮的事：**给定 key 与 priority，满足这两条性质的树唯一存在**——因为优先级最小的结点必须是根（堆性质），而根一旦确定，比它小的 key 全在左子树、大的全在右子树，递归下去形状就被钉死了。
 
 > 这条唯一性把「随机」搬到了正确的位置上。如果优先级是独立均匀随机抽取的，那么「优先级最小的那个 key 当根」等价于「先随机挑一个 key 当根」——正是随机 BST 的构造过程。于是 treap（树堆） 的期望高度就是随机 BST 的期望高度，课本引用的结论是 $\Theta(\lg n)$；更精确的经典结果是 Devroye (1986) 给出的 $\mathrm{E}[h] \approx 4.31\ln n \approx 2.99\lg n$。我实测过这个量级（同一台机器、Python 随机 BST）：$n=100$ 时 $\max$ 深度 17（$2.56\lg n$）、$n=1000$ 时 26（$2.61\lg n$）、$n=10000$ 时 32（$2.41\lg n$），与「约 3 倍 $\lg n$」一致。所以 treap（树堆） 的 $O(\lg n)$ 是**期望**意义下的，不含最坏情况保证——这是它和红黑树最本质的差别。
@@ -434,7 +434,7 @@ i. Use a symmetry argument to show that
 
 j. Conclude that the expected number of rotations performed when inserting a node into a treap is less than 2.
 
-## Notes for Chapter 13（第 13 章注记） <span style="color:#2471a3;">**[notes]**</span>
+## Notes for Chapter 13（第 13 章注记） <span style="color:#2471a3;font-weight:bold;">[notes]</span>
 
 把一棵 search tree（搜索树）加以 balancing（平衡），指的是通过调整结构，让它在不断插入、删除 node（结点）之后依然保持高度上的平衡；这个想法出自 Adel'son-Vel'skiĭ 与 Landis [2] 的工作。具体地说，正是这两位作者在 1962 年引入了这样一类 balanced search tree（平衡搜索树），并把它命名为 AVL tree（AVL 树）。这一类 balanced search tree（平衡搜索树）的构造细节，在 Problem 13-3（问题 13-3）里作了专门的描述。
 
@@ -444,7 +444,7 @@ j. Conclude that the expected number of rotations performed when inserting a nod
 
 ---
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 第 13 章的注记里藏着一个容易被跳过的结构：**红黑树只是「平衡 BST」这一族里的一种实现**，课本在这一节把同族的其他成员（AVL 树、treap（树堆））、以及「持久化」这个正交维度放在一起交代。读这一节的价值不在于记住人名与年份，而在于看清三条正交的选择轴。
 
 > 第一条轴是**不变量用哪种语言写**。红黑树把「平衡」翻译成「黑高一致 + 红不连父子」，好处是插入最多 2 次 rotation（旋转）、删除最多 3 次 rotation（旋转），且每次 rotation（旋转） 只改常数个指针；坏处是它的高度上界常数不小（$2\lg(n+1)$）。AVL 树把平衡翻译成「每个结点左右子树高度差不超过 1」，好处是高度上界更紧（约 $1.44\lg n$），坏处是删除时可能沿路径连续旋转 $O(\lg n)$ 次。treap（树堆） 干脆不写不变量，改用随机优先级把「形状」变成随机变量，只保证期望高度。三者对「删除多还是插入多」的偏好正来自这里：删除多选红黑（修复代价常数次旋转），查询多且插入少选 AVL（更矮），实现省事选 treap（树堆）。
@@ -469,7 +469,7 @@ j. Conclude that the expected number of rotations performed when inserting a nod
 
 最后，skip list（跳跃表）[286] 为 balanced binary tree（平衡二叉树）提供了一种 alternative（替代方案）。所谓 skip list（跳跃表），是一条 linked list（链表），只不过在它上面又增添了若干个额外的 pointer（指针），这些 pointer（指针）让一次查找可以跳过若干个 node（结点）。在一张含有 $n$ 个 item（项）的 skip list（跳跃表）上，每一种 dictionary operation（字典操作）都以 expected time（期望时间）$O(\lg n)$ 运行完毕。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 第 13 章注记提到红黑树在 1972 年由 Bayer 提出（当时叫 symmetric binary B-tree）、1978 年 Guibas 与 Sedgewick 给出红黑这套着色写法，1979 年 Guibas 与 Sedgewick 又推出弱平衡的 BB[α] 树。这段历史的用法不是背年份，而是看清一个事实：**同一种「平衡 BST」被独立发明过至少三次，每一次都是为了解决当时那台机器上的某个具体瓶颈**。
 
 > 落到今天的工程里，红黑树最著名的两个落点是这样的（来源等级 B：实现文档与源码，非标准条文）。其一在 Linux 内核：`lib/rbtree.c` 提供了一套可嵌入的通用红黑树，调用者把 `struct rb_node` 塞进自己的结构体；它被用在虚拟内存区域的排序（`mm/mmap.c` 里的 VMA 树）、高精度定时器、以及 CFS 调度器的「按虚拟运行时间排序」结构上。其二在语言标准库：Java 的 `TreeMap` / `TreeSet` 明确用红黑树（Javadoc 写明 "Red-Black tree based"），C++ 的 `std::map` / `std::set` 只规定「查找/插入/删除是 $O(\lg n)$」而不规定实现，主流实现（libstdc++、libc++）选的都是红黑树。
@@ -492,7 +492,7 @@ j. Conclude that the expected number of rotations performed when inserting a nod
 
 > <span style="color:#7f8c8d;">CLRS Chapter 14 Augmenting Data Structures（数据结构的扩张）, p.339</span>
 
-## Chapter 14 · Augmenting Data Structures（数据结构的扩张） <span style="color:#2471a3;">**[chapter]**</span>
+## Chapter 14 · Augmenting Data Structures（数据结构的扩张） <span style="color:#2471a3;font-weight:bold;">[chapter]</span>
 
 有些 engineering situation（工程情境）所需要的，不过是一个「textbook（教科书）」上就摆着的那种 data structure（数据结构）——比如 doubly linked list（双向链表）、hash table（哈希表）或者 binary search tree（二叉搜索树）。可是另外还有许多 engineering situation（工程情境），它们所需要的则是那么一点 creativity（创造力）。
 
@@ -510,7 +510,7 @@ j. Conclude that the expected number of rotations performed when inserting a nod
 
 §14.3 用这个 Theorem（定理）来帮助设计一个 data structure（数据结构），它 maintain（维护）一个由 interval（区间）——例如 time interval（时间区间）——构成的 dynamic set（动态集合）。给定一个 query interval（查询区间），我们便能很快在这个 set（集合）中找出一个与这个 query interval（查询区间）overlap（重叠）的 interval（区间）。
 
-## Section 14.1 · Dynamic order statistics（动态顺序统计） <span style="color:#2471a3;">**[section]**</span>
+## Section 14.1 · Dynamic order statistics（动态顺序统计） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 第 9 章引入了 order statistic（顺序统计量）这个概念。
 
@@ -565,7 +565,7 @@ x.size = x.left.size + x.right.size + 1 .
 
 要在一棵 order-statistic tree（顺序统计树）$T$ 中找出装有第 $i$ 小 key（键）的那个 node（结点），我们调用 OS-SELECT($T.root$, $i$)。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 这一节开头值得停一下，因为课本在这里做了一个不太显眼但很关键的抽象：**把「第 $i$ 小」和「排名」定义成两个接口**——OS-SELECT$(T, i)$ 返回第 $i$ 小的结点，OS-RANK$(T, x)$ 返回 $x$ 在 $T$ 中的秩。这两个接口的输入输出全是「结点 / 整数」，没有暴露任何关于树的细节，所以后面换底层结构（红黑树、AVL、B 树）时接口不变。
 
 > 为什么不能像数组那样直接维护「全局下标」：数组的下标是位置的函数，插入一个元素会让它后面所有元素的下标整体加一，这是 $O(n)$ 个值的更新；树里结点的位置由 key 的相对顺序决定，插入只改变 $O(\lg n)$ 个祖先的子树规模。换句话说，**树把「全局量」拆成了「沿路径可累加的一串局部量」**，这是它能做到 $O(\lg n)$ 的全部原因。同样的技巧在别处反复出现：并查集的 size、线段树的区间和、Fenwick 树的前缀和，都是「把全局统计拆到结点上」。
@@ -648,7 +648,7 @@ $x.left.size$ 的值，就是 以 $x$ 为根的 subtree（子树）的 inorder t
 
 给定一个 pointer（指针），指向 order-statistic tree（顺序统计树）$T$ 中的 node（结点）$x$，过程 OS-RANK 返回 $x$ 在由 $T$ 的 inorder tree walk（中序遍历）所确定的 linear order（线性序）中的位置。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 这一节的设计问题是：**静态排序数组能 $O(1)$ 取第 $i$ 小，为什么换成动态集合就做不到**。排序数组的秩是「下标」，插入一个元素会把后面所有下标整体挪位（$O(n)$）；而 BST 里结点的位置由 key 的相对大小决定，插一个结点只改变它祖先的「子树规模」，祖先只有 $O(\lg n)$ 个。于是课本的想法非常直接：**在每个结点上多记一个数 size（以该结点为根的子树结点数）**，把「下标」这件全局信息换成「沿路径可累加的局部信息」。
 
 > 机制摊开就是三行：$x$ 的秩 = `size[x.left] + 1`（它自己在这棵子树里的名次）加上「所有比它小的祖先贡献的部分」。OS-SELECT 反过来用这三行：设要找秩 $i$，令 $k = \mathrm{size}[x.\mathit{left}] + 1$；若 $i = k$ 就是 $x$，若 $i < k$ 往左走（$i$ 不变），若 $i > k$ 往右走并把 $i$ 改成 $i - k$。每一步丢掉一棵子树，所以 $O(\lg n)$。
@@ -805,7 +805,7 @@ OS-RANK(T, x)
 
 于是，对一棵含 $n$ 个 node（结点）的 order-statistic tree（顺序统计树），insertion（插入）与 deletion（删除）连同 maintain（维护）size（大小）attribute（属性）在内，都花 $O(\lg n)$ 时间。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **14.1-1**
 Show how OS-SELECT(T.root, 10) operates on the red-black tree T of Figure 14.1.
@@ -835,7 +835,7 @@ Show how to use an order-statistic tree to count the number of inversions (see P
 **14.1-8**
 Consider n chords on a circle, each defined by its endpoints. Describe an $O(n \lg n)$-time algorithm to determine the number of pairs of chords that intersect inside the circle. (For example, if the n chords are all diameters that meet at the center, then the correct answer is $\binom{n}{2}$.) Assume that no two chords share an endpoint.
 
-## Section 14.2 · How to augment a data structure（如何扩张数据结构） <span style="color:#2471a3;">**[section]**</span>
+## Section 14.2 · How to augment a data structure（如何扩张数据结构） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 把一个 basic data structure（基本数据结构）augment（扩张）起来、使它支持 additional functionality（额外功能），这个做法在 algorithm design（算法设计）中出现得相当频繁。
 
@@ -860,7 +860,7 @@ Consider n chords on a circle, each defined by its endpoints. Describe an $O(n \
 
 尽管如此，这套 four-step method（四步法）为你 augmenting（扩张）一个 data structure（数据结构）时的努力提供了一个好的着力点，它同时也是把一组 augmented data structure（扩张后的数据结构）的 documentation（文档）组织起来的好办法。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 这一节的设计问题是：**「扩展现有数据结构」能不能变成一套可复用的流程，而不是每次凭灵感**。课本给的答案是一张四步清单：① 选出一种底层的「教科书」结构；② 决定要往结点里加什么信息；③ 验证这些信息能在原有操作（插入、删除、rotation（旋转））下被维护；④ 用新信息开发新操作。四步里最容易跳过的是第 ③ 步，而它恰恰是判定「这个扩张可行不可行」的闸门。
 
 > 第 ③ 步的判据可以写得很硬：**新信息必须是「可由子结点信息算出」的函数**。区间树的 max 满足它（父的 max 是三个量的最大），size 也满足它（父的 size 是两子之和加一）；而「整棵树里第 5 小的 key」不满足——它不是局部函数，任何一次插入都可能改变它，却没有任何结点能只用孩子算出它。定理 14.1 把这句直觉写成了命题：若 $f$ 满足「$x.f$ 只依赖 $x$、$x.\mathit{left}.f$、$x.\mathit{right}.f$」，那么插入/删除时只有被修改的 $O(\lg n)$ 个结点的 $f$ 需要重算，总代价 $O(\lg n)$。
@@ -913,7 +913,7 @@ Consider n chords on a circle, each defined by its endpoints. Describe an $O(n \
 
 下面这个 Theorem（定理）的证明，与 §14.1 中「我们能为 order-statistic tree（顺序统计树）maintain（维护）size（大小）attribute（属性）」的论证相似。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 14.1（定理 14.1）· Augmenting a red-black tree（扩张红黑树）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 14.1（定理 14.1）· Augmenting a red-black tree（扩张红黑树）</span>
 
 设 $f$ 是一个用来 augmenting（扩张）含 $n$ 个 node（结点）的 red-black tree（红黑树）$T$ 的 attribute（属性），并假定每个 node（结点）$x$ 的 $f$ 值只依赖于 node（结点）$x$、$x.left$ 与 $x.right$ 中的 information（信息），其中可以包含 $x.left.f$ 与 $x.right.f$。
 
@@ -965,7 +965,7 @@ Consider n chords on a circle, each defined by its endpoints. Describe an $O(n \
 
 练习 14.2-3 给出了这样一个例子。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **14.2-1**
 Show, by adding pointers to the nodes, how to support each of the dynamic-set queries MINIMUM, MAXIMUM, SUCCESSOR, and PREDECESSOR in $O(1)$ worst-case time on an augmented order-statistic tree. The asymptotic performance of other operations on order-statistic trees should not be affected.
@@ -983,7 +983,7 @@ Let $\otimes$ be an associative binary operator, and let $a$ be an attribute mai
 **14.2-4**
 We wish to augment red-black trees with an operation RB-ENUMERATE($x$, $a$, $b$) that outputs all the keys $k$ such that $a \le k \le b$ in a red-black tree rooted at $x$. Describe how to implement RB-ENUMERATE in $\Theta(m + \lg n)$ time, where $m$ is the number of keys that are output and $n$ is the number of internal nodes in the tree. (Hint: You do not need to add new attributes to the red-black tree.)
 
-## Section 14.3 · Interval trees（区间树） <span style="color:#2471a3;">**[section]**</span>
+## Section 14.3 · Interval trees（区间树） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本节中，我们要 augmenting（扩张）red-black tree（红黑树），以支持在由 interval（区间）构成的 dynamic set（动态集合）上的 operation（操作）。
 
@@ -1058,7 +1058,7 @@ x.max = \max(x.int.high,\; x.left.max,\; x.right.max) .
 
 ---
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 这一节的设计问题是：**「找出与查询区间重叠的某个区间」看起来是二维问题，为什么能压回一维的 $O(\lg n)$**。先把「重叠」翻译成算术：两个闭区间 $i = [i.\mathit{low}, i.\mathit{high}]$ 与 $i'$ 不相交，当且仅当 $i.\mathit{high} < i'.\mathit{low}$ 或 $i'.\mathit{high} < i.\mathit{low}$——这就是 Figure 14.3 的 interval trichotomy（区间三分律）：要么 $i$ 在左、要么 $i'$ 在左、要么重叠，三种情形互斥且穷尽。
 
 > 难点在这里：**按低端点排好序，只能回答「谁在左」这一半问题**。你若按 low 排序做二分，找到的是「低端点最接近查询左端的那个区间」，但它可能整个落在查询区间左边（high 太小）。要判断「有没有重叠」还必须知道「这棵子树里最大的 high 是多少」——否则你无法排除「左边的区间虽然 low 小、但 high 很大，可能伸进查询区间」这种情形。课本的 max 字段正是为这个问题量身定做的：它是「子树里所有区间 right endpoint 的最大值」，也是唯一能剪枝的量。
@@ -1132,7 +1132,7 @@ INTERVAL-SEARCH(T, i)
 
 要看清 INTERVAL-SEARCH 为什么正确，必须先明白为什么只查从 root（根）出发的一条 path（路径）就够。基本想法是：在任何一个 node（结点）$x$ 上，只要 $x.int$ 与 $i$ 不重叠，搜索就总是朝着一个 safe direction（安全方向）前进 —— 只要树中确实存在与 $i$ 重叠的 interval（区间），这个走法必定不会把它漏在身后。下面这条 Theorem 14.2（定理 14.2）把这条性质说得更准确。
 
-### <span style="color:#2471a3;">**[theorem]**</span> <span style="color:#c0392b">Theorem 14.2（定理 14.2）</span>
+### <span style="color:#2471a3;font-weight:bold;">[theorem]</span> <span style="color:#c0392b">Theorem 14.2（定理 14.2）</span>
 
 过程 INTERVAL-SEARCH($T, i$) 的任何一次执行，要么返回一个其 interval（区间）与 $i$ 重叠的 node（结点），要么返回 $T.nil$，且此时树 $T$ 中不存在其 interval（区间）与 $i$ 重叠的 node（结点）。
 
@@ -1209,7 +1209,7 @@ i.high < i'.low \le i''.low .
 
 把两半合起来看，这个证明堵住的是两个方向：向右走的那一步证明了「被丢掉的左 subtree（子树）确实没有解」，向左走的那一步证明了「留下的右 subtree（子树）不可能藏着解」，于是无论走哪一边都不漏解；等到 $x = T.nil$，局部无解就合法地升级为全局无解，此时返回 sentinel（哨兵）才是正确的。整套论证没有用到任何关于 $i$ 如何分布的概率假设，也没有用到 key（键）之间除相对次序之外的算术性质；能剪枝全靠 $max$ 这一个数与 search-tree property（搜索树性质）配合。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **14.3-1**
 Write pseudocode for LEFT-ROTATE that operates on nodes in an interval tree and updates the max attributes in $O(1)$ time.
@@ -1235,9 +1235,9 @@ Show how to maintain a dynamic set $Q$ of numbers that supports the operation MI
 **14.3-7**
 $\star$ VLSI databases commonly represent an integrated circuit as a list of rectangles. Assume that each rectangle is rectilinearly oriented (sides parallel to the $x$- and $y$-axes), so that we represent a rectangle by its minimum and maximum $x$- and $y$-coordinates. Give an $O(n \lg n)$-time algorithm to decide whether or not a set of $n$ rectangles so represented contains two rectangles that overlap. Your algorithm need not report all intersecting pairs, but it must report that an overlap exists if one rectangle entirely covers another, even if the boundary lines do not intersect. (Hint: Move a "sweep" line across the set of rectangles.)
 
-## Problems for Chapter 14（第 14 章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 14（第 14 章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 把定理 14.2 的证明与上一注的剪枝规则对照着看，会发现它只用了一个不等号：$x.\mathit{left}.\mathit{max} \ge i.\mathit{low}$。这一注把这条不等号为什么「必须」写成这样讲清楚，因为它是整章唯一一处「方向的正确性决定算法正确性」的地方。
 
 > 先看反方向（写成 $> i.\mathit{high}$ 或 $\le i.\mathit{low}$）会怎样。若判据写成「左子树 max $< i.\mathit{high}$ 就往左走」，那么当左子树里存在一个 high 很大、但 low 也很大的区间（它整个在 $i$ 右边）时，你会白白钻进左子树，最坏情况退化成 $O(n)$——剪枝失效，正确性还在。若判据写成「把 max $\ge i.\mathit{low}$ 的子树也扔掉」，那么真正的答案可能被跳过——正确性崩掉。所以这条不等号的位置是**正确性与复杂度的分界线**：写宽了只是慢，写窄了就是错。
@@ -1259,7 +1259,7 @@ $\star$ VLSI databases commonly represent an integrated circuit as a list of rec
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 14（第 14 章问题）, p.354</span>
 
-### Problem 14-1 · Point of maximum overlap（最大重叠点） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 14-1 · Point of maximum overlap（最大重叠点） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Suppose that we wish to keep track of a point of maximum overlap in a set of intervals—a point with the largest number of intervals in the set that overlap it.
 
@@ -1270,7 +1270,7 @@ a. Show that there will always be a point of maximum overlap that is an endpoint
 
 b. Design a data structure that efficiently supports the operations INTERVAL-INSERT, INTERVAL-DELETE, and FIND-POM, which returns a point of maximum overlap. (Hint: Keep a red-black tree of all the endpoints. Associate a value of $+1$ with each left endpoint, and associate a value of $-1$ with each right endpoint. Augment each node of the tree with some extra information to maintain the point of maximum overlap.)
 
-### Problem 14-2 · Josephus permutation（约瑟夫排列） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 14-2 · Josephus permutation（约瑟夫排列） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 We define the Josephus problem as follows. Suppose that $n$ people form a circle and that we are given a positive integer $m \le n$. Beginning with a designated first person, we proceed around the circle, removing every $m$th person. After each person is removed, counting continues around the circle that remains. This process continues until we have removed all $n$ people. The order in which the people are removed from the circle defines the $(n, m)$-Josephus permutation of the integers $1, 2, \ldots, n$. For example, the $(7, 3)$-Josephus permutation is $\langle 3, 6, 2, 7, 5, 1, 4 \rangle$.
 
@@ -1281,7 +1281,7 @@ b. Suppose that $m$ is not a constant. Describe an $O(n \lg n)$-time algorithm t
 ---
 > <span style="color:#7f8c8d;">CLRS Notes for Chapter 14（第 14 章注记）, p.355</span>
 
-## Notes for Chapter 14（第 14 章注记） <span style="color:#2471a3;">**[notes]**</span>
+## Notes for Chapter 14（第 14 章注记） <span style="color:#2471a3;font-weight:bold;">[notes]</span>
 
 在 Preparata 与 Shamos 的著作 [282] 中，两位作者介绍了文献里出现过的若干种 interval tree（区间树），并引用了 H. Edelsbrunner（1980）与 E. M. McCreight（1981）的工作。该书详细给出了一种 interval tree（区间树）：给定由 $n$ 个 interval（区间）组成的 static database（静态数据库），它允许我们在 $O(k + \lg n)$ 时间内枚举出全部 $k$ 个与给定 query interval（查询区间）重叠的 interval（区间）。
 
@@ -1305,7 +1305,7 @@ dynamic programming（动态规划）通常适用于这样一类 optimization pr
 
 与 dynamic-programming algorithm（动态规划算法）一样，greedy algorithm（贪心算法）通常也适用于这样一类 optimization problem（最优化问题）：我们做出一系列选择，以到达一个 optimal solution（最优解）。greedy algorithm（贪心算法）的想法是让每一次选择都按局部最优的方式进行。一个简单的例子是 coin-changing（找零钱）：要使凑出给定金额所需的 U.S. coin（美分硬币）枚数最少，我们可以反复选出面额最大、但不超过剩余金额的那枚硬币。对许多这样的问题，greedy approach（贪心方法）给出的 optimal solution（最优解）比 dynamic-programming approach（动态规划方法）快得多。然而，我们并不总能轻易判断一个 greedy approach（贪心方法）是否有效。第 16 章会引入
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 第四部分的导言只有两页，但它给三种技术（dynamic programming（动态规划） / greedy algorithm（贪心算法） / amortized analysis（摊还分析））划了一条共同的界线，这条界线值得单独讲：**三者都在回答「同一个子问题被反复遇到时该怎么办」，区别只在「重复从哪来」**。
 
 > dynamic programming（动态规划）面对的重复来自**结构本身**：同一个子问题会被不同的决策序列到达。rod cutting（钢条切割） 里 $r_5$ 既可以是 $2+3$ 也要在算 $r_{10}$ 时被用到，于是递归树里同一个子问题出现了多次，指数级的叶子大多在算同一件事。解法是「记住答案」，把递归树的重复结点折叠成一张表。greedy algorithm（贪心算法）面对的重复来自**选择序列**：每一步都要在剩余候选里挑一个，如果每步都重新扫描全部候选就是 $O(n^2)$，靠排序 / 堆把「挑最好」降成 $O(\lg n)$。amortized analysis（摊还分析）面对的重复来自**操作序列**：单次操作可能很贵（动态表扩容要搬 $n$ 个元素），但贵操作之后必然跟着一长串便宜操作，于是「平均到每次」的界比「最坏情况界」紧得多。
@@ -1330,7 +1330,7 @@ matroid theory（拟阵理论），它提供了一个数学基础，帮助我们
 
 > <span style="color:#7f8c8d;">CLRS Chapter 15 Dynamic Programming（动态规划）, p.359</span>
 
-## Chapter 15 · Dynamic Programming（动态规划） <span style="color:#2471a3;">**[chapter]**</span>
+## Chapter 15 · Dynamic Programming（动态规划） <span style="color:#2471a3;font-weight:bold;">[chapter]</span>
 
 dynamic programming（动态规划）与 divide-and-conquer method（分治方法）一样，都是通过组合 subproblem（子问题）的解来解决问题。（这里的 “programming” 指的是 tabular method（表格法），而不是写计算机代码。）正如我们在第 2 章与第 4 章看到的，divide-and-conquer algorithm（分治算法）把问题划分成互不相交的 subproblem（子问题），递归地求解这些 subproblem（子问题），再把它们的解组合起来解决原问题。相比之下，dynamic programming（动态规划）适用于 subproblem（子问题）彼此重叠的场合——也就是说，subproblem（子问题）共享 subsubproblem（子子问题）。在这种场合下，divide-and-conquer algorithm（分治算法）做了超出必要的工作，反复求解那些共同的 subsubproblem（子子问题）。dynamic-programming algorithm（动态规划算法）则把每个 subsubproblem（子子问题）只求解一次，然后把答案存进一张表里，从而避免每求解一个 subsubproblem（子子问题）就重算一次答案。
 
@@ -1353,7 +1353,7 @@ dynamic programming（动态规划）与 divide-and-conquer method（分治方�
 
 若干更短的钢条，使它们的总价值最大。第 15.2 节问：怎样才能在总共做最少次 scalar multiplication（标量乘法）的前提下，把一串 matrix（矩阵）乘起来。在给出这些 dynamic programming（动态规划）的例子之后，第 15.3 节讨论一个问题必须具备的两个关键特征，dynamic programming（动态规划）才是可行的求解技术。第 15.4 节随后展示如何用 dynamic programming（动态规划）求两个 sequence（序列）的 longest common subsequence（最长公共子序列）。最后，第 15.5 节用 dynamic programming（动态规划）构造 optimal（最优的）binary search tree（二叉搜索树）——在待查找的 key（键）的分布已知的前提下。
 
-## Section 15.1 · Rod cutting（钢条切割） <span style="color:#2471a3;">**[section]**</span>
+## Section 15.1 · Rod cutting（钢条切割） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们的第一个例子用 dynamic programming（动态规划）解决一个决定在何处切割 steel rod（钢条）的简单问题。Serling Enterprises 买进长钢条，把它们切成较短的钢条再卖出去。每次切割都是免费的。Serling Enterprises 的管理层想知道切割钢条的最佳方式。
 
@@ -1394,7 +1394,7 @@ r_n = p_{i_1} + p_{i_2} + \cdots + p_{i_k}.
 
 对我们的样例问题，我们可以通过观察直接确定 $i = 1, 2, \ldots, 10$ 时的最优收益 $r_i$，与之对应的最优分解为（见下页）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > rod cutting（钢条切割） 是全书第一个 DP 例子，它值得写一条注，不是因为问题简单，而是因为**它同时展示了「最优子结构」的正例与「子问题重叠」的量化方式**，而这两件事在后面的矩阵链乘、LCS、最优 BST 里会反复出现。
 
 > 先看式 (15.1) 与式 (15.2) 的差别，这是本节最容易被读过去的一处。式 (15.1) 枚举的是「第一刀切在哪里」，把钢条分成 $i$ 与 $n-i$ 两段，两段各自最优，于是有 $n-1$ 个候选加一个「不切」的候选 $p_n$。式 (15.2) 换了个视角：只把**左边第一段**固定为长度 $i$（收益 $p_i$），右边剩下的 $n-i$ 继续按最优切，于是候选变成 $n$ 个、且不需要单独写「不切」（取 $i=n$ 就退化成不切）。两个式子等价，但式 (15.2) 的枚举规模从 $n$ 个「两段都最优」变成了 $n$ 个「一段固定、一段最优」——后者才是 DP 表的自然递推形式，因为每个子问题只依赖比自己小的那一个子问题族。
@@ -1446,7 +1446,7 @@ r_n = \max_{1 \le i \le n}\left(p_i + r_{n-i}\right).
 ```
 （15.2）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span>
 > 课本在式 (15.2) 之后紧接着给出 CUT-ROD 的朴素递归与它的指数复杂度，这一注补上「从递归到表」这一步到底改了什么，因为它是后面所有 DP 实现的模板。
 
 > 朴素递归的问题不在「算错了」，而在「算重了」。以 $n=4$ 为例：$r_4$ 要枚举 $i=1,2,3,4$，分别需要 $r_3, r_2, r_1, r_0$；而 $r_3$ 自己又要 $r_2, r_1, r_0$——$r_2$ 被算了两遍、$r_1$ 被算了四遍。递归树的叶子数正是 $2^{n-1}$（$n=4$ 时 8），而不同的子问题只有 5 个（$r_0$ 到 $r_4$）。**重复率随 $n$ 指数增长，唯一子问题数却是线性的**，这就是 DP 能赢的全部原因。

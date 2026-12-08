@@ -7,7 +7,7 @@
 
 > <span style="color:#7f8c8d;">CLRS §8.4 Bucket sort（桶排序）· 续, p.203</span>
 
-## Section 8.4 · Bucket sort（桶排序）· 续 <span style="color:#2471a3;">**[section]**</span>
+## Section 8.4 · Bucket sort（桶排序）· 续 <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 ```math
 \mathrm{E}[n_i^2] = \mathrm{E}\left[\left(\sum_{j=1}^{n} X_{ij}\right)^{2}\right] = \mathrm{E}\left[\sum_{j=1}^{n}\sum_{k=1}^{n} X_{ij}X_{ik}\right] = \mathrm{E}\left[\sum_{j=1}^{n} X_{ij}^{2} + \sum_{1 \le j \le n} \sum_{\substack{1 \le k \le n \\ k \ne j}} X_{ij}X_{ik}\right] = \sum_{j=1}^{n}\mathrm{E}\left[X_{ij}^{2}\right] + \sum_{1 \le j \le n} \sum_{\substack{1 \le k \le n \\ k \ne j}} \mathrm{E}\left[X_{ij}X_{ik}\right], \tag{8.3}
@@ -36,13 +36,13 @@ $\mathrm{E}\left[X_{ij}X_{ik}\right] = \mathrm{E}\left[X_{ij}\right]\,\mathrm{E}
 
 > <span style="color:#7f8c8d;">CLRS §8.4 Bucket sort（桶排序）· 续 / Exercises, p.204</span>
 
-## Section 8.4 · Bucket sort（桶排序）· 续 <span style="color:#2471a3;">**[section]**</span>
+## Section 8.4 · Bucket sort（桶排序）· 续 <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在 equation (8.1)（式 (8.1)）中使用这个 expected value（期望值），我们得出 bucket sort（桶排序）的 average-case running time（平均情况运行时间）为 $\Theta(n) + n \cdot O(2 - 1/n) = \Theta(n)$。
 
 即使 input（输入）并非取自 uniform distribution（均匀分布），bucket sort 仍可能以 linear time（线性时间）运行。只要输入具有这样的性质——各个 bucket sizes（桶的大小）的平方之和关于元素总数是 linear（线性的），equation (8.1) 就告诉我们 bucket sort 将以线性时间运行。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页要回答的不是 bucket sort（桶排序）有多快，而是凭什么快：把式 (8.2) 的 $\mathrm{E}[n_i^2] = 2 - 1/n$ 算出来，等于给“输入足够接近 uniform distribution（均匀分布）”造一把可读数的尺子，linear time（线性时间）的承诺挂在信息源上，而不挂在算法是否聪明上。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页要回答的不是 bucket sort（桶排序）有多快，而是凭什么快：把式 (8.2) 的 $\mathrm{E}[n_i^2] = 2 - 1/n$ 算出来，等于给“输入足够接近 uniform distribution（均匀分布）”造一把可读数的尺子，linear time（线性时间）的承诺挂在信息源上，而不挂在算法是否聪明上。
 >
 > 先把 indicator random variable（指示器随机变量）的二阶矩拆开。$X_{ij}$ 只在第 $j$ 个元素落进第 $i$ 个 bucket（桶）时取 1，概率 $1/n$。关键一步是 $X_{ij}^2 = X_{ij}$：0/1 变量平方后自身不变，于是 $\mathrm{E}[X_{ij}^2] = \mathrm{E}[X_{ij}] = 1/n$；少了这一步，后面要处理的四阶量会失控。$k \ne j$ 时两个元素是否落进同一个 bucket（桶）互不相关，independent（独立）让乘积的 expectation（期望）拆成 $1/n^2$。
 >
@@ -64,7 +64,7 @@ $\mathrm{E}\left[X_{ij}X_{ik}\right] = \mathrm{E}\left[X_{ij}\right]\,\mathrm{E}
 >
 > 所以 $2 - 1/n$ 不是凑出来的常数，它是“均匀性”的读数：只要 $\sum_i \mathrm{E}[n_i^2]$ 关于元素总数线性，bucket sort（桶排序）的 expectation（期望）就线性，这正是习题 8.4-5 用 cumulative distribution function（累积分布函数）当分桶函数的依据。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **8.4-1**
 Using Figure 8.4 as a model, illustrate the operation of BUCKET-SORT on the array $A = \langle .79, .13, .16, .64, .39, .20, .89, .53, .71, .42 \rangle$.
@@ -88,9 +88,9 @@ A probability distribution function $P(x)$ for a random variable $X$ is defined 
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8, p.205</span>
 
-## Problems（本章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-1 · Probabilistic lower bounds on comparison sorting（比较排序的概率下界） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-1 · Probabilistic lower bounds on comparison sorting（比较排序的概率下界） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 In this problem, we prove a probabilistic $\Omega(n \lg n)$ lower bound on the running time of any deterministic or randomized comparison sort on $n$ distinct input elements. We begin by examining a deterministic comparison sort $A$ with decision tree $T_A$. We assume that every permutation of $A$'s inputs is equally likely.
 
@@ -108,7 +108,7 @@ Now, consider a randomized comparison sort $B$. We can extend the decision-tree 
 
 f. Show that for any randomized comparison sort $B$, there exists a deterministic comparison sort $A$ whose expected number of comparisons is no more than those made by $B$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这道题真正给出的是一套证明模板：把“平均比较次数”换成 decision tree（决策树）的 leaf（叶结点）深度之和，再用一次凸性论证把它压到 $\Omega(n \lg n)$。它值得记，是因为同一套记账同时覆盖 deterministic（确定性）与 randomized（随机化）两种模型。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这道题真正给出的是一套证明模板：把“平均比较次数”换成 decision tree（决策树）的 leaf（叶结点）深度之和，再用一次凸性论证把它压到 $\Omega(n \lg n)$。它值得记，是因为同一套记账同时覆盖 deterministic（确定性）与 randomized（随机化）两种模型。
 >
 > 第一步是恒等式：$D(T) = D(L_T) + D(R_T) + k$。理由只有一句 —— 子树挂到根下面之后每个 leaf（叶结点）的 depth（深度）都多 1，而子树共有 $k$ 个 leaf（叶结点），所以整棵树的外部路径长度比两棵子树之和多出 $k$。这是 6.042J 里 structural induction（结构归纳）的标准形态：整棵树的量等于左子树量加右子树量再加根的贡献。
 >
@@ -135,9 +135,9 @@ f. Show that for any randomized comparison sort $B$, there exists a deterministi
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8, p.206</span>
 
-## Problems（本章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-2 · Sorting in place in linear time（线性时间原地排序） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-2 · Sorting in place in linear time（线性时间原地排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Suppose that we have an array of $n$ data records to sort and that the key of each record has the value 0 or 1. An algorithm for sorting such a set of records might possess some subset of the following three desirable characteristics:
 
@@ -155,7 +155,7 @@ d. Can you use any of your sorting algorithms from parts (a)–(c) as the sortin
 
 e. Suppose that the $n$ records have keys in the range from 1 to $k$. Show how to modify counting sort so that it sorts the records in place in $O(n + k)$ time. You may use $O(k)$ storage outside the input array. Is your algorithm stable? (Hint: How would you do it for $k = 3$?)
 
-### Problem 8-3 · Sorting variable-length items（变长项的排序） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-3 · Sorting variable-length items（变长项的排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 a. You are given an array of integers, where different integers may have different numbers of digits, but the total number of digits over all the integers in the array is $n$. Show how to sort the array in $O(n)$ time.
 
@@ -163,7 +163,7 @@ b. You are given an array of strings, where different strings may have different
 
 (Note that the desired order here is the standard alphabetical order; for example, $a < ab < b$.)
 
-### Problem 8-4 · Water jugs（水罐问题） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-4 · Water jugs（水罐问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Suppose that you are given $n$ red and $n$ blue water jugs, all of different shapes and sizes. All red jugs hold different amounts of water, as do the blue ones. Moreover, for every red jug, there is a blue jug that holds the same amount of water, and vice versa.
 
@@ -174,9 +174,9 @@ Suppose that you are given $n$ red and $n$ blue water jugs, all of different sha
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8, p.207</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-4 · Water jugs（水罐问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-4 · Water jugs（水罐问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Your task is to find a grouping of the jugs into pairs of red and blue jugs that hold the same amount of water. To do so, you may perform the following operation: pick a pair of jugs in which one is red and one is blue, fill the red jug with water, and then pour the water into the blue jug. This operation will tell you whether the red or the blue jug can hold more water, or that they have the same volume. Assume that such a comparison takes one time unit. Your goal is to find an algorithm that makes a minimum number of comparisons to determine the grouping. Remember that you may not directly compare two red jugs or two blue jugs.
 
@@ -186,7 +186,7 @@ b. Prove a lower bound of $\Omega(n \lg n)$ for the number of comparisons that a
 
 c. Give a randomized algorithm whose expected number of comparisons is $O(n \lg n)$, and prove that this bound is correct. What is the worst-case number of comparisons for your algorithm?
 
-### Problem 8-5 · Average sorting（平均排序） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-5 · Average sorting（平均排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Suppose that, instead of sorting an array, we just require that the elements increase on average. More precisely, we call an $n$-element array $A$ $k$-sorted if, for all $i = 1, 2, \ldots, n - k$, the following holds:
 
@@ -215,9 +215,9 @@ f. Show that when $k$ is a constant, $k$-sorting an $n$-element array requires $
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8, p.208</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-6 · Lower bound on merging sorted lists（合并有序链表的下界） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-6 · Lower bound on merging sorted lists（合并有序链表的下界） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 The problem of merging two sorted lists arises frequently. We have seen a procedure for it as the subroutine MERGE in Section 2.3.1. In this problem, we will prove a lower bound of $2n - 1$ on the worst-case number of comparisons required to merge two sorted lists, each containing $n$ items.
 
@@ -233,7 +233,7 @@ c. Show that if two elements are consecutive in the sorted order and from differ
 
 d. Use your answer to the previous part to show a lower bound of $2n - 1$ comparisons for merging two sorted lists.
 
-### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 A compare-exchange operation on two array elements $A[i]$ and $A[j]$, where $i < j$, has the form
 
@@ -261,13 +261,13 @@ INSERTION-SORT(A)
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8 · Problem 8-7 续, p.209</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort）· 续 <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 The 0-1 sorting lemma provides a powerful way to prove that an oblivious compare-exchange algorithm produces a sorted result. It states that if an oblivious compare-exchange algorithm correctly sorts all input sequences consisting of only 0s and 1s, then it correctly sorts all inputs containing arbitrary values.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 0-1 sorting lemma（0-1 排序引理）是一个把 $n!$ 个输入压到 $2^n$ 个输入的测试削减定理，它成立全靠 oblivious（不敏于值）这个前提：比较序列不依赖取值，于是可以把取值折成 0/1 而不改动任何一步动作。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 0-1 sorting lemma（0-1 排序引理）是一个把 $n!$ 个输入压到 $2^n$ 个输入的测试削减定理，它成立全靠 oblivious（不敏于值）这个前提：比较序列不依赖取值，于是可以把取值折成 0/1 而不改动任何一步动作。
 >
 > 机制的关键是 compare-exchange（比较交换）与单调映射可交换。取阈值 $t$，定义 $\phi_t(x) = 1$ 当 $x > t$、否则为 0；$\phi_t$ 单调不减，而 $\min$、$\max$ 与单调不减映射满足 $\phi(\min(a,b)) = \min(\phi(a),\phi(b))$，$\max$ 同理。compare-exchange（比较交换）不过是“低线放 min、高线放 max”，所以先把输入逐元素过一遍 $\phi_t$ 再跑网络，输出等于把原输出过一遍 $\phi_t$ —— 这一步把“两种输入”接上了同一根线。
 >
@@ -319,9 +319,9 @@ Columnsort operates in eight steps, regardless of the value of $n$. The odd step
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8 · Problem 8-7 续 / Figure 8.5, p.210</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort）· 续 <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 ```
         (a)         (b)         (c)         (d)         (e)         (f)         (g)         (h)         (i)
@@ -356,9 +356,9 @@ Although it might seem hard to believe that columnsort actually sorts, you will 
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 8 · Problem 8-7 续 / Chapter notes, p.211</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort）· 续 <span style="color:#2471a3;">**[problem]**</span>
+### Problem 8-7 · The 0-1 sorting lemma and columnsort（0-1 排序引理与 columnsort）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 A couple of definitions will help you apply the 0-1 sorting lemma. We say that an area of an array is clean if we know that it contains either all 0s or all 1s. Otherwise, the area might contain mixed 0s and 1s, and it is dirty. From here on, assume that the input array contains only 0s and 1s, and that we can treat it as an array with $r$ rows and $s$ columns.
 
@@ -372,7 +372,7 @@ g. Now suppose that $s$ does not divide $r$. Prove that after steps 1–3, the a
 
 h. Suggest a simple change to step 1 that allows us to maintain the requirement that $r \ge 2s^2$ even when $s$ does not divide $r$, and prove that with your change, columnsort correctly sorts.
 
-### Chapter notes（本章注记） <span style="color:#2471a3;">**[reference]**</span>
+### Chapter notes（本章注记） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 The decision-tree model for studying comparison sorts was introduced by Ford and Johnson [110]. Knuth's comprehensive treatise on sorting [211] covers many variations on the sorting problem, including the information-theoretic lower bound on the complexity of sorting given here. Ben-Or [39] studied lower bounds for sorting using generalizations of the decision-tree model.
 
@@ -387,7 +387,7 @@ Munro and Raman [263] give a stable sorting algorithm that performs $O(n^{1+\eps
 
 > <span style="color:#7f8c8d;">CLRS Chapter notes for Chapter 8（本章注记）, p.212</span>
 
-### Chapter notes（本章注记）· 续 <span style="color:#2471a3;">**[reference]**</span>
+### Chapter notes（本章注记）· 续 <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 any of the $O(n \lg n)$-time algorithms make fewer comparisons, the algorithm by Munro and Raman moves data only $O(n)$ times and operates in place.
 
@@ -423,7 +423,7 @@ The columnsort algorithm in Problem 8-7 is by Leighton [227].
 
 > <span style="color:#7f8c8d;">CLRS §9.1, p.214</span>
 
-### Section 9.1 · Minimum and maximum（最小值与最大值） <span style="color:#2471a3;">**[section]**</span>
+### Section 9.1 · Minimum and maximum（最小值与最大值） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 确定一个包含 $n$ 个元素的集合的 minimum（最小值）需要多少次 comparison（比较）？我们可以容易地得到一个 $n - 1$ 次比较的 upper bound（上界）：依次检查集合中的每个元素，并持续记录目前为止见过的最小元素。在下面的 procedure（过程）中，我们假设该集合存放在 array（数组）$A$ 中，且 $A.length = n$。
 
@@ -440,7 +440,7 @@ MINIMUM(A)
 
 这就是我们所能做到的最好结果吗？是的，因为对确定最小值这一问题，我们可以得到 $n - 1$ 次比较的 lower bound（下界）。可以把任何确定最小值的算法看作元素之间的一场 tournament（锦标赛），其中每次比较就是一场比赛，两个元素中较小者获胜。注意到除冠军之外的每个元素都必定至少输掉一场比赛，我们得出结论：确定最小值至少需要 $n - 1$ 次比较。因此，就所执行的比较次数而言，算法 MINIMUM 是 optimal（最优的）。
 
-#### Simultaneous minimum and maximum（同时求最小值与最大值） <span style="color:#2471a3;">**[section]**</span>
+#### Simultaneous minimum and maximum（同时求最小值与最大值） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在某些应用中，我们必须同时求出一个 $n$ 元素集合的最小值和最大值。例如，一个 graphics program（图形程序）可能需要把一组 $(x, y)$ 数据进行 scale（缩放），使其适合一个矩形显示屏（rectangular display screen）或其他图形输出设备。为此，程序必须先确定每个坐标的最小值和最大值。
 
@@ -448,7 +448,7 @@ MINIMUM(A)
 
 事实上，我们可以至多用 $3\lfloor n/2 \rfloor$ 次比较同时找到最小值和最大值。做法是：同时维护到目前为止所见的最小元素和最大元素。我们不是把输入的每个元素与当前最小值和最大值各比较一次（每个元素要付出 2 次比较的代价），而是成对（in pairs）处理元素：先将输入中成对的元素彼此比较，再将较小者与当前最小值比较、较大者与当前最大值比较，即每 2 个元素付出 3 次比较的代价。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一小节解决的是：同时求 minimum（最小值）与 maximum（最大值）时，朴素做法为什么天然浪费一半信息，以及成对打包如何把每次 comparison（比较）的淘汰效率顶到上限。要点在 candidate（候选者）计数 —— 粗版本只给出 $n-1$ 的弱下界，细版本给出 $\lceil 3n/2 \rceil - 2$ 的紧下界。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一小节解决的是：同时求 minimum（最小值）与 maximum（最大值）时，朴素做法为什么天然浪费一半信息，以及成对打包如何把每次 comparison（比较）的淘汰效率顶到上限。要点在 candidate（候选者）计数 —— 粗版本只给出 $n-1$ 的弱下界，细版本给出 $\lceil 3n/2 \rceil - 2$ 的紧下界。
 >
 > 先看浪费在哪里：把每个元素与当前 min、当前 max 各比一次，共 $2n-2$ 次。信息上亏在一次 comparison（比较）只淘汰一个资格，而“两个新元素互比”能一次淘汰两个 —— 败者从此不可能是 max，胜者从此不可能是 min。朴素做法的每一次比较都只服务一条赛道，另一半信息被扔掉。
 >
@@ -479,17 +479,17 @@ MINIMUM(A)
 
 让我们来分析比较的总次数。若 $n$ 是奇数，则我们执行 $3\lfloor n/2 \rfloor$ 次比较。若 $n$ 是偶数，则先执行 1 次初始比较，再执行 $3(n-2)/2$ 次比较，总计 $3n/2 - 2$ 次。因此，无论哪种情况，比较总次数都至多为 $3\lfloor n/2 \rfloor$。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
-### Exercise 9.1-1 <span style="color:#2471a3;">**[exercise]**</span>
+### Exercise 9.1-1 <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Show that the second smallest of $n$ elements can be found with $n + \lceil \lg n \rceil - 2$ comparisons in the worst case. (Hint: Also find the smallest element.)
 
-### Exercise 9.1-2 ★ <span style="color:#2471a3;">**[exercise]**</span>
+### Exercise 9.1-2 ★ <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Prove the lower bound of $\lceil 3n/2 \rceil - 2$ comparisons in the worst case to find both the maximum and minimum of $n$ numbers. (Hint: Consider how many numbers are potentially either the maximum or minimum, and investigate how a comparison affects these counts.)
 
-### Section 9.2 · Selection in expected linear time（期望线性时间的选择） <span style="color:#2471a3;">**[section]**</span>
+### Section 9.2 · Selection in expected linear time（期望线性时间的选择） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 一般的选择问题看起来比求最小值这个简单问题更困难。然而，令人惊讶的是，这两个问题的 asymptotic running time（渐近运行时间）却是相同的：$\Theta(n)$。本节给出求解选择问题的一个 divide-and-conquer（分治）算法。算法 RANDOMIZED-SELECT 以第 7 章的 quicksort（快速排序）算法为模型。与快速排序一样，我们递归地对输入数组进行 partition（划分）；但与对划分两侧都递归处理的快速排序不同，RANDOMIZED-SELECT 只处理划分的一侧。这一差别体现在分析中：quicksort 的 expected running time（期望运行时间）为 $\Theta(n \lg n)$，而 RANDOMIZED-SELECT 的期望运行时间为 $\Theta(n)$（假设元素互异）。
 
@@ -519,7 +519,7 @@ RANDOMIZED-SELECT 过程的工作方式如下。第 1 行检查递归的 base ca
 
 RANDOMIZED-SELECT 的 worst-case running time（最坏情况运行时间）为 $\Theta(n^2)$，即使求最小值也是如此，因为我们可能极其不走运，总是围绕剩余的最大元素进行划分，而每次划分需要 $\Theta(n)$ 时间。不过我们将会看到，该算法具有线性的期望运行时间；并且由于它是随机化的，没有任何特定输入会必然引发其最坏情况行为。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这里的核心是递归式的形状：branching（分叉）变成 chain（链），$\lg$ 就消失。quicksort（快速排序）两侧都递归，$T(n) = T(k) + T(n-k-1) + \Theta(n)$，recursion tree（递归树）有 $\lg n$ 层、每层总代价 $\Theta(n)$，乘起来 $\Theta(n \lg n)$；RANDOMIZED-SELECT（随机化选择）只进入一侧，$T(n) \le T(\max(k-1, n-k)) + \Theta(n)$，递归树退化成一条链。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这里的核心是递归式的形状：branching（分叉）变成 chain（链），$\lg$ 就消失。quicksort（快速排序）两侧都递归，$T(n) = T(k) + T(n-k-1) + \Theta(n)$，recursion tree（递归树）有 $\lg n$ 层、每层总代价 $\Theta(n)$，乘起来 $\Theta(n \lg n)$；RANDOMIZED-SELECT（随机化选择）只进入一侧，$T(n) \le T(\max(k-1, n-k)) + \Theta(n)$，递归树退化成一条链。
 >
 > 链为什么给出线性：每层代价 $\Theta(n)$，但规模按固定比例缩小，总代价是几何级数，由首项支配。主元均匀随机时，划分落在“坏”区间（小于 $1/4$ 或大于 $3/4$）的概率是 $1/2$；连续两轮都坏的 chance（机会）只有 $1/4$，所以规模每两轮至少缩到 $3/4$，两轮代价合计不超过 $2n$，总代价上界 $2n(1 + 3/4 + (3/4)^2 + \cdots) = 8n$；若只按“每轮期望折半”粗估，则是 $n(1 + 1/2 + 1/4 + \cdots) = 2n$。两个估计都是常数倍，差别只在乐观程度。
 >
@@ -601,7 +601,7 @@ n-k & \text{若 } k \le \lceil n/2 \rceil.
 \mathrm{E}[T(n)] \le \frac{2}{n} \sum_{k=\lfloor n/2 \rfloor}^{n-1} \mathrm{E}[T(k)] + O(n)\,.
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页的难点不是代换法，而是 $2/n$ 这个系数：它由两次“折叠”叠加而成，一次折自变量，一次折路径。看懂这个系数，第 7 章 quicksort（快速排序）期望分析里的同类操作也就通了。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页的难点不是代换法，而是 $2/n$ 这个系数：它由两次“折叠”叠加而成，一次折自变量，一次折路径。看懂这个系数，第 7 章 quicksort（快速排序）期望分析里的同类操作也就通了。
 >
 > 第一次折叠是取值：$\max(k-1, n-k)$ 把 $n$ 个可能的 $k$ 压到 $\lfloor n/2 \rfloor$ 到 $n-1$ 这一半上，因为对每个 $k$，较大的那一侧至少有 $\lfloor n/2 \rfloor$ 个元素。第二次折叠是路径：$k \mapsto k-1$ 与 $k \mapsto n-k$ 是两条不同的 $k$ 走到同一个自变量；$n$ 为偶数时每个 $m \in [n/2, n-1]$ 恰好被两条路径命中，系数由 $1/n$ 翻成 $2/n$；$n$ 为奇数时 $m = \lfloor n/2 \rfloor$ 只被命中一次，所以书里写成不等式上界而不是等式。
 >
@@ -661,17 +661,17 @@ n \ge \frac{c/2}{c/4 - a} = \frac{2c}{c - 4a}\,.
 
 我们的结论是：在元素互异的假设下，我们可以在 expected linear time（期望线性时间）内找到任何 order statistic（顺序统计量），特别是 median（中位数）。
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
-### Exercise 9.2-1 <span style="color:#2471a3;">**[exercise]**</span>
+### Exercise 9.2-1 <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Show that RANDOMIZED-SELECT never makes a recursive call to a 0-length array.
 
-### Exercise 9.2-2 <span style="color:#2471a3;">**[exercise]**</span>
+### Exercise 9.2-2 <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Argue that the indicator random variable $X_k$ and the value $T(\max(k-1, n-k))$ are independent.
 
-### Exercise 9.2-3 <span style="color:#2471a3;">**[exercise]**</span>
+### Exercise 9.2-3 <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Write an iterative version of RANDOMIZED-SELECT.
 
@@ -682,11 +682,11 @@ Write an iterative version of RANDOMIZED-SELECT.
 
 > <span style="color:#7f8c8d;">CLRS §9.2–9.3, p.220</span>
 
-### Exercise 9.2-4 <span style="color:#2471a3;">**[exercise]**</span>
+### Exercise 9.2-4 <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 Suppose we use RANDOMIZED-SELECT to select the minimum element of the array $A = \langle 3, 2, 9, 0, 7, 5, 4, 8, 6, 1 \rangle$. Describe a sequence of partitions that results in a worst-case performance of RANDOMIZED-SELECT.
 
-### Section 9.3 · Selection in worst-case linear time（最坏情况线性时间的选择） <span style="color:#2471a3;">**[section]**</span>
+### Section 9.3 · Selection in worst-case linear time（最坏情况线性时间的选择） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 现在我们考察一个最坏情况下运行时间为 $O(n)$ 的选择算法。与 RANDOMIZED-SELECT 类似，算法 SELECT 也是通过对输入数组递归地进行划分来找到目标元素的。但在这里，我们保证 partition（划分）时能得到一次好的切分（good split）。SELECT 使用快速排序中确定性的划分算法 PARTITION（见 Section 7.1，第 7.1 节），只是做了修改，将用作划分基准的元素作为一个输入参数传入。
 
@@ -724,7 +724,7 @@ SELECT 算法通过执行以下步骤来确定一个包含 $n > 1$ 个互异元�
 
 类似地，至少有 $3n/10 - 6$ 个元素小于 $x$。因此，在最坏情况下，第 5 步至多对 $7n/10 + 6$ 个元素递归调用 SELECT。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 为什么组大小取 5：整条线性性证明只悬在一个不等式上 —— 两个递归子问题的规模之和必须严格小于 $n$，并且要留出余量吸收分组与划分的 $\Theta(n)$ 开销。这个不等式一旦取等号，$\lg$ 就回来了。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 为什么组大小取 5：整条线性性证明只悬在一个不等式上 —— 两个递归子问题的规模之和必须严格小于 $n$，并且要留出余量吸收分组与划分的 $\Theta(n)$ 开销。这个不等式一旦取等号，$\lg$ 就回来了。
 >
 > 机制：$x$ 是各组中位数的中位数，于是至少一半的组各自有 3 个元素落在同一侧（$g = 5$ 时每组 5 个，含该组中位数在内有 3 个不小于它）。把这些保证加起来：$3(\frac{1}{2}\lfloor n/5 \rfloor - 2) \ge \frac{3n}{10} - 6$，其中减 2 是扣掉“不足 5 个元素的尾组”与“含 $x$ 的那一组”。于是递归的两个规模是 $n/5$（找中位数的中位数）与 $7n/10 + 6$（坏侧），相加 $0.9n + 6$，留下 $0.1n - 6$ 的空隙。
 >
@@ -801,9 +801,9 @@ T(n) &\le c\lceil n/5 \rceil + c(7n/10 + 6) + an\\
 
 > <span style="color:#7f8c8d;">CLRS §9.3 Selection in worst-case linear time（最坏情况线性时间的选择）· Exercises, p.223</span>
 
-## Section 9.3 · Selection in worst-case linear time（最坏情况线性时间的选择）· 续 <span style="color:#2471a3;">**[section]**</span>
+## Section 9.3 · Selection in worst-case linear time（最坏情况线性时间的选择）· 续 <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
-### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **9.3-1**
 In the algorithm SELECT, the input elements are divided into groups of 5. Will the algorithm work in linear time if they are divided into groups of 7? Argue that SELECT does not run in linear time if groups of 3 are used.
@@ -847,9 +847,9 @@ Professor Olay is consulting for an oil company, which is planning a large pipel
 **9.3-9 · 续**
 a spur pipeline from each well directly to the main pipeline along a shortest route (either north or south), as shown in Figure 9.2. Given the $x$- and $y$-coordinates of the wells, how should the professor pick the optimal location of the main pipeline, which would be the one that minimizes the total length of the spurs? Show how to determine the optimal location in linear time.
 
-## Problems（本章问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 9-1 · Largest i numbers in sorted order（按已排序顺序找出最大的 i 个数） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 9-1 · Largest i numbers in sorted order（按已排序顺序找出最大的 i 个数） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Given a set of $n$ numbers, we wish to find the $i$ largest in sorted order using a comparison-based algorithm. Find the algorithm that implements each of the following methods with the best asymptotic worst-case running time, and analyze the running times of the algorithms in terms of $n$ and $i$.
 
@@ -866,9 +866,9 @@ c. Use an order-statistic algorithm to find the $i$th largest number, partition 
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 9, p.225</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 9-2 · Weighted median（加权中位数） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 9-2 · Weighted median（加权中位数） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 For $n$ distinct elements $x_1, x_2, \ldots, x_n$ with positive weights $w_1, w_2, \ldots, w_n$ such that $\sum_{i=1}^{n} w_i = 1$, the weighted (lower) median is the element $x_k$ satisfying
 
@@ -886,7 +886,7 @@ c. Show how to compute the weighted median in $\Theta(n)$ worst-case time using 
 
 The post-office location problem is defined as follows. We are given $n$ points $p_1, p_2, \ldots, p_n$ with associated weights $w_1, w_2, \ldots, w_n$. We wish to find a point $p$ (not necessarily one of the input points) that minimizes the sum $\sum_{i=1}^{n} w_i \, d(p, p_i)$, where $d(a, b)$ is the distance between points $a$ and $b$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> weighted median（加权中位数）不是中位数的升级版，而是它的原形：把权当概率质量，它就是该分布的 $1/2$ quantile（分位点），普通中位数只是均匀权重下的特例。这个视角一换，邮局问题就从技巧题变成凸函数求最小。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> weighted median（加权中位数）不是中位数的升级版，而是它的原形：把权当概率质量，它就是该分布的 $1/2$ quantile（分位点），普通中位数只是均匀权重下的特例。这个视角一换，邮局问题就从技巧题变成凸函数求最小。
 >
 > 机制从目标函数出发：$F(p) = \sum_i w_i |p - p_i|$，$\sum_i w_i = 1$。在两个相邻输入点之间，左侧元素贡献斜率 $+W_L$、右侧贡献 $-W_R = -(1 - W_L)$，合计 $2W_L - 1$。$W_L$ 随 $p$ 右移单调不减，所以斜率单调不减 —— $F$ 是 piecewise-linear（分段线性）的 convex function（凸函数），最小值落在斜率由负转正处，也就是累计权刚越过 $1/2$ 的那个输入点。
 >
@@ -912,7 +912,7 @@ d. Argue that the weighted median is a best solution for the 1-dimensional post-
 
 e. Find the best solution for the 2-dimensional post-office location problem, in which the points are $(x, y)$ coordinate pairs and the distance between points $a = (x_1, y_1)$ and $b = (x_2, y_2)$ is the Manhattan distance given by $d(a, b) = |x_1 - x_2| + |y_1 - y_2|$.
 
-### Problem 9-3 · Small order statistics（小顺序统计量） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 9-3 · Small order statistics（小顺序统计量） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 We showed that the worst-case number $T(n)$ of comparisons used by SELECT to select the $i$th order statistic from $n$ numbers satisfies $T(n) = \Theta(n)$, but the constant hidden by the $\Theta$-notation is rather large. When $i$ is small relative to $n$, we can implement a different procedure that uses SELECT as a subroutine but makes fewer comparisons in the worst case.
 
@@ -923,9 +923,9 @@ We showed that the worst-case number $T(n)$ of comparisons used by SELECT to sel
 
 > <span style="color:#7f8c8d;">CLRS Problems for Chapter 9 · 续, p.226</span>
 
-## Problems（本章问题）· 续 <span style="color:#2471a3;">**[problem]**</span>
+## Problems（本章问题）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 9-3 · Small order statistics（小顺序统计量）· 续 <span style="color:#2471a3;">**[problem]**</span>
+### Problem 9-3 · Small order statistics（小顺序统计量）· 续 <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 a. Describe an algorithm that uses $U_i(n)$ comparisons to find the $i$th smallest of $n$ elements, where
 
@@ -945,7 +945,7 @@ c. Show that if $i$ is a constant less than $n/2$, then $U_i(n) = n + O(\lg n)$.
 
 d. Show that if $i = n/k$ for $k \ge 2$, then $U_i(n) = n + O(T(2n/k) \lg k)$.
 
-### Problem 9-4 · Alternative analysis of randomized selection（随机化选择的另一种分析） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 9-4 · Alternative analysis of randomized selection（随机化选择的另一种分析） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 In this problem, we use indicator random variables to analyze the RANDOMIZED-SELECT procedure in a manner akin to our analysis of RANDOMIZED-QUICKSORT in Section 7.4.2.
 
@@ -980,13 +980,13 @@ d. Conclude that, assuming all elements of array $A$ are distinct, RANDOMIZED-SE
 
 > <span style="color:#7f8c8d;">CLRS Notes for Chapter 9, p.227</span>
 
-## Chapter notes（第 9 章注释） <span style="color:#2471a3;">**[reference]**</span>
+## Chapter notes（第 9 章注释） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 > <span style="color:#7f8c8d;">[note] 按规范，本章 notes（注释/参考文献）保留英文原文，不作翻译；文中受损的数学记号已按原书恢复。</span>
 
 The worst-case linear-time median-finding algorithm was devised by Blum, Floyd, Pratt, Rivest, and Tarjan [50]. The fast randomized version is due to Hoare [169]. Floyd and Rivest [108] have developed an improved randomized version that partitions around an element recursively selected from a small sample of the elements. It is still unknown exactly how many comparisons are needed to determine the median. Bent and John [41] gave a lower bound of $2n$ comparisons for median finding, and Schönhage, Paterson, and Pippenger [302] gave an upper bound of $3n$. Dor and Zwick have improved on both of these bounds. Their upper bound [93] is slightly less than $2.95n$, and their lower bound [94] is $(2 + \epsilon)n$, for a small positive constant $\epsilon$, thereby improving slightly on related work by Dor et al. [92]. Paterson [272] describes some of these results along with other related work.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这段 chapter notes（本章注记）其实是一张“一个数字的成绩单”：求 median（中位数）到底需要多少次 comparison（比较）。值得读的不是人名，而是下界与上界为什么迟迟不相遇。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段 chapter notes（本章注记）其实是一张“一个数字的成绩单”：求 median（中位数）到底需要多少次 comparison（比较）。值得读的不是人名，而是下界与上界为什么迟迟不相遇。
 >
 > 四条线要分清：确定性最坏情况线性算法由 Blum、Floyd、Pratt、Rivest、Tarjan 于 1973 年给出，刊于 J. Comput. Syst. Sci. 7(4):448–461，1972 年 11 月 14 日收稿，也就是第 9.3 节的 SELECT（选择算法）；随机化版本出自 Hoare 的 quickselect（快速选择）；Floyd 与 Rivest 的改进版先在小样本上递归选 pivot（主元），期望比较次数约 $1.5n$；下界一侧 Bent 与 John 给 $2n - o(n)$，上界一侧 Schönhage、Paterson、Pippenger 给 $3n + o(n)$。
 >
@@ -1017,7 +1017,7 @@ The worst-case linear-time median-finding algorithm was devised by Blum, Floyd, 
 
 > <span style="color:#7f8c8d;">[note] 本页为篇章分隔页（part-opening page），原文仅含篇章编号与篇章标题，无正文内容，故不作正文翻译。</span>
 
-## Part III（第三部分）· Data Structures（数据结构） <span style="color:#2471a3;">**[section]**</span>
+## Part III（第三部分）· Data Structures（数据结构） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 ---
 
@@ -1034,7 +1034,7 @@ Sets（集合）对 computer science（计算机科学）的重要性，正如�
 
 算法可能需要在集合上执行若干种不同类型的 operations（操作）。例如，许多算法只需要三种能力：向集合中 insert（插入）元素、从集合中 delete（删除）元素，以及 test membership（测试成员资格，即判断某元素是否属于集合）。我们把支持这些操作的动态集合称为 dictionary（字典）。另一些算法则需要更复杂的操作。例如，min-priority queue（最小优先队列）——第 6 章在 heap data structure（堆数据结构）的语境中介绍过它——支持向集合中插入元素以及从集合中抽取最小元素这两种操作。实现 dynamic set 的最佳方式，取决于它必须支持哪些操作。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这半页在为整个 Part III（第三部分）立规矩：dynamic set（动态集合）先被当成 abstract data type（抽象数据类型），也就是“操作清单 + 每个操作的行为规约”，实现被推迟到后面五章。核心判断是：数据结构的选择不是审美，而是“操作集合 + 频次分布”的函数。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这半页在为整个 Part III（第三部分）立规矩：dynamic set（动态集合）先被当成 abstract data type（抽象数据类型），也就是“操作清单 + 每个操作的行为规约”，实现被推迟到后面五章。核心判断是：数据结构的选择不是审美，而是“操作集合 + 频次分布”的函数。
 >
 > 机制拆开：ADT（抽象数据类型）只说支持哪几个操作、各操作是什么语义。三类典型：dictionary（字典）只要求 INSERT（插入）、DELETE（删除）、MEMBER（成员测试）；min-priority queue（最小优先队列）换成 INSERT 与 EXTRACT-MIN（抽取最小）；再往后还有要求全序查询的结构。同一个逻辑集合，换一组操作，最优实现就换一个 —— 这就是接口与实现分离的收益：上层算法只依赖契约，实现可以整体替换。
 >
@@ -1134,7 +1134,7 @@ Chapter 13 介绍 red-black trees（红黑树），它是 binary search trees �
 
 本章将考察用使用 pointer（指针）的 simple data structures（简单数据结构）来表示 dynamic sets（动态集合）的方法。虽然我们可以用指针构造出许多 complex data structures（复杂数据结构），但本章只介绍其中最 rudimentary（基础）的几种：stacks（栈）、queues（队列）、linked lists（链表）和 rooted trees（有根树）。我们还会展示如何从 arrays（数组）中 synthesize（合成）出 objects（对象）与 pointers。
 
-### Section 10.1 · Stacks and queues（栈与队列） <span style="color:#2471a3;">**[section]**</span>
+### Section 10.1 · Stacks and queues（栈与队列） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 Stacks（栈）与 queues（队列）是这样一类 dynamic sets：由 DELETE 操作从集合中移除哪个 element 是 prespecified（预先规定）的。在 stack 中，被删除的元素是最近插入（inserted）的那个：stack 实现的是 last-in, first-out（后进先出）策略，简称 LIFO。类似地，在 queue 中，被删除的元素总是集合中存在时间最长的那个：queue 实现的是 first-in, first-out（先进先出）策略，简称 FIFO。在计算机上实现 stacks 与 queues 有几种 efficient（高效）的方式。本节将展示如何用一个 simple array（简单数组）来实现它们中的每一种。
 
@@ -1207,7 +1207,7 @@ POP(S)
 
 图 10.2 展示了用数组 $Q[1..n]$ 实现一个至多包含 $n - 1$ 个元素的队列的一种方法。该队列有一个 attribute（属性）$Q.head$，它 index（索引）——或者说指向——队列的队头。属性 $Q.tail$ 索引新到来的元素将被插入的下一个位置。队列中的元素位于位置 $Q.head, Q.head + 1, \ldots, Q.tail - 1$ 上，其中位置 1 紧随位置 $n$ 之后，构成一种 circular order（环形次序）意义上的 "wrap around"（环绕）。当 $Q.head = Q.tail$ 时，队列为空。初始时，我们有 $Q.head = Q.tail = 1$。如果试图对一个空队列执行 dequeue 操作，则队列发生 underflow（下溢）。（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 第一性原理追问：$S.top$、$Q.head$、$Q.tail$ 到底是什么？答案很朴素 —— 它们不是 pointer（指针），只是普通整数下标，所以 stack（栈）与 queue（队列）的全部状态就是“一个 array（数组）加一两个整数”。把状态压到这么小，才能让每个操作都做到 $O(1)$：push 是自增后写一格，pop 是自减后读一格。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 第一性原理追问：$S.top$、$Q.head$、$Q.tail$ 到底是什么？答案很朴素 —— 它们不是 pointer（指针），只是普通整数下标，所以 stack（栈）与 queue（队列）的全部状态就是“一个 array（数组）加一两个整数”。把状态压到这么小，才能让每个操作都做到 $O(1)$：push 是自增后写一格，pop 是自减后读一格。
 >
 > 机制：queue（队列）的元素占据位置 $Q.head, \ldots, Q.tail-1$，下标按 $n$ 取模循环。用 $\text{tail} \leftarrow (Q.tail \bmod n) + 1$ 而不是“先加一再取模”，是因为它把 $n$ 映射回 1 且只做一次取模；enqueue（入队）先写下标再推进 tail，dequeue（出队）先读再推进 head，两个顺序都不能换，否则会读到刚被覆盖的槽。
 >
@@ -1257,7 +1257,7 @@ DEQUEUE(Q)
 
 图 10.2 展示了 ENQUEUE 与 DEQUEUE 操作的效果。每个操作都只花费 $O(1)$ 的时间。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **10.1-1**
 
@@ -1294,7 +1294,7 @@ Show how to implement a queue using two stacks. Analyze the running time of the 
 
 Show how to implement a stack using two queues. Analyze the running time of the stack operations.
 
-### Section 10.2 · Linked lists（链表） <span style="color:#2471a3;">**[section]**</span>
+### Section 10.2 · Linked lists（链表） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 linked list（链表）是一种其中的 objects（对象）按 linear order（线性次序）排列的数据结构。然而，与数组不同——数组的线性次序由 array indices（数组下标）决定——链表中的次序由每个对象中的一个 pointer（指针）决定。链表为 dynamic sets（动态集合）提供了一种简单、灵活的 representation（表示），支持（尽管不一定高效）page 230 上列出的所有 operations（操作）。
 
@@ -1383,7 +1383,7 @@ LIST-DELETE′(L, x)
 
 sentinel（哨兵）是一个 dummy object（哑对象），它使我们能够简化边界条件。例如，假设我们为链表 $L$ 提供一个对象 $L.nil$，它表示 NIL（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> sentinel（哨兵）的价值要用对照才看得清：它不是在代码里多写一层判断，而是把“边界”改造成“普通元素”，让边界分支根本不存在。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> sentinel（哨兵）的价值要用对照才看得清：它不是在代码里多写一层判断，而是把“边界”改造成“普通元素”，让边界分支根本不存在。
 >
 > 机制：把 doubly linked list（双向链表）首尾相接成环，置一个哑对象 $L.nil$（哨兵），$L.nil.next$ 指向 head（表头），$L.nil.prev$ 指向 tail（表尾）。于是“表头没有前驱”这句话失效 —— 表头的前驱是 $L.nil$，表尾的后继也是 $L.nil$。LIST-DELETE′（带哨兵的删除）只剩两行：$x.prev.next = x.next$ 与 $x.next.prev = x.prev$；删表头时更新 $L.nil.next$ 顺带完成表头切换。空表也有表示：$L.nil.next = L.nil$，判空只要一个等号。
 >
@@ -1456,7 +1456,7 @@ LIST-INSERT′(L, x)
 
 我们应当 judiciously（审慎地）使用哨兵。当存在许多小链表时，它们的哨兵所占用的额外存储可能意味着相当可观的内存浪费。在本书中，我们只在哨兵确实能简化代码时才使用它。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **10.2-1**
 
@@ -1499,7 +1499,7 @@ Give a $\Theta(n)$-time nonrecursive procedure that reverses a singly linked lis
 
 Explain how to implement doubly linked lists using only one pointer value x.np per item instead of the usual two (next and prev). Assume that all pointer values can be interpreted as $k$-bit integers, and define x.np to be x.np = x.next XOR x.prev, the $k$-bit "exclusive-or" of x.next and x.prev. (The value NIL is represented by 0.) Be sure to describe what information you need to access the head of the list. Show how to implement the SEARCH, INSERT, and DELETE operations on such a list. Also show how to reverse such a list in $O(1)$ time.
 
-### Section 10.3 · Implementing pointers and objects（指针与对象的实现） <span style="color:#2471a3;">**[section]**</span>
+### Section 10.3 · Implementing pointers and objects（指针与对象的实现） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在不提供 pointer（指针）与 object（对象）的语言中，我们该如何实现它们？在本节中，我们将看到两种无需显式的 pointer data type（指针数据类型）来实现 linked data structures（链接式数据结构）的方法。我们将从 arrays（数组）与 array indices（数组下标）合成（synthesize）出对象与指针。
 
@@ -1533,7 +1533,7 @@ Explain how to implement doubly linked lists using only one pointer value x.np p
 
 single-array representation（单数组表示）的灵活之处在于，它允许把不同长度的对象存储在同一个数组中。不过，管理这样一个 heterogeneous（异构）对象集合的问题，要比管理 homogeneous（同构）集合——其中所有对象具有相同的属性——的问题更困难。由于我们将考虑的大多数 data structures（数据结构）都由同构的 elements（元素）组成，因此对本书的目的而言，使用对象的 multiple-array representation（多数组表示）就足够了。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页在回答一个很工程的问题：没有 pointer（指针）类型时，怎么用 array（数组）造出 object（对象）与 pointer（指针）？答案是“下标即指针”；一旦这样解释，布局就变成了性能的主变量。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页在回答一个很工程的问题：没有 pointer（指针）类型时，怎么用 array（数组）造出 object（对象）与 pointer（指针）？答案是“下标即指针”；一旦这样解释，布局就变成了性能的主变量。
 >
 > 机制：multiple-array representation（多数组表示）用三支平行数组 key、next、prev，同一属性连续存放，第 $x$ 个对象由 $key[x]$、$next[x]$、$prev[x]$ 共同表示；pointer（指针）只是三个数组的公共下标，$next[5] = 2$ 表示“下标 5 的对象其后继在下标 2”。single-array representation（单数组表示）让一个对象占一段连续 subarray（子数组），字段用 offset（偏移量）访问，$i.prev$ 读 $A[i+2]$ —— 这就是 C 的 struct（结构体）布局。
 >

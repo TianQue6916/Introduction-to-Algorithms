@@ -9,13 +9,13 @@
 
 （接上页）……我们预期对任意 input（输入）都是如此，而不只是对取自某个特定 distribution（分布）的输入。
 
-### Section 5.3 · Randomized algorithms（随机化算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 5.3 · Randomized algorithms（随机化算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 让我们进一步考察 probabilistic analysis（概率分析）与 randomized algorithm（随机化算法）之间的区别。在 §5.2 中我们曾断言：假设候选人以随机顺序到来，雇用一位新办公室助理的 expected number（期望次数）约为 $\ln n$。注意，这里的 algorithm（算法）是 deterministic（确定性的）：对任何一个特定输入，雇用新办公室助理的次数总是相同的。此外，雇用新办公室助理的次数随输入不同而不同，它取决于各位候选人的 rank（名次）。由于这个次数只取决于候选人的名次，我们可以按顺序列出各位候选人的名次来表示一个特定输入，即 $\langle rank(1), rank(2), \ldots, rank(n) \rangle$。给定名次表 $A_1 = \langle 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 \rangle$，新办公室助理总会被雇用 10 次，因为每位后继候选人都比前一位更好，于是第 5–6 行在每次 iteration（迭代）中都会被执行。给定名次表 $A_2 = \langle 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 \rangle$，新办公室助理只在第一次迭代时被雇用一次。给定名次表 $A_3 = \langle 5, 2, 1, 8, 4, 7, 10, 9, 3, 6 \rangle$，新办公室助理被雇用三次，分别是在面试名次为 5、8 和 10 的候选人时。回想我们的算法成本取决于雇用新办公室助理的次数，可以看到：既有像 $A_1$ 这样的 expensive inputs（昂贵输入），也有像 $A_2$ 这样的 inexpensive inputs（廉价输入），还有像 $A_3$ 这样的 moderately expensive inputs（成本中等的输入）。
 
 另一方面，考虑这样一个随机化算法：先对候选人做 permutation（排列），然后再确定最佳候选人。在这种情况下，我们在算法中进行 randomize（随机化），而不是在输入分布中随机化。给定一个特定输入，比如上面的 $A_3$，我们无法说出最大值会被更新多少次，因为这个量随算法的每次运行而不同。第一次在 $A_3$ 上运行该算法时，可能产生排列 $A_1$ 并执行 10 次更新；而第二次运行时，可能产生排列 $A_2$ 并只执行一次更新。第三次运行时，执行的更新次数又可能是别的某个数。每运行一次该算法，其执行过程都取决于所做的随机选择，并很可能与上一次的执行不同。对于这个算法以及许多其他随机化算法而言，没有任何特定输入能诱发其 worst-case behavior（最坏情况行为）。即使是你最坏的敌人，也无法构造出一个坏的输入数组，因为随机排列使输入顺序变得无关紧要。只有当 random-number generator（随机数生成器）产生一个"不走运"的排列时，随机化算法才会表现糟糕。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一段要抓的是一件"控制权移交"的事：deterministic algorithm（确定性算法）的成本由 input（输入）唯一决定，因此只要存在一个坏输入，最坏情况就必然可达；randomized algorithm（随机化算法）把成本变成 random variable（随机变量），于是最坏情况从"某个输入"降格为"某条随机数轨迹"。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一段要抓的是一件"控制权移交"的事：deterministic algorithm（确定性算法）的成本由 input（输入）唯一决定，因此只要存在一个坏输入，最坏情况就必然可达；randomized algorithm（随机化算法）把成本变成 random variable（随机变量），于是最坏情况从"某个输入"降格为"某条随机数轨迹"。
 >
 > 机制分两层。第一层是量纲的替换：确定性分析问的是 $\max_{x} T(x)$，随机化分析问的是 $\mathrm{E}[T]$ 与尾部 $\Pr\{T > t\}$。这两个量不在同一个坐标系里，所以"期望好"并不自动等于"不会坏"——随机化算法给你的是 tail bound（尾部界），不是 worst-case（最坏情况）为零。第二层是为什么这样可行：对手只能选择输入，不能选择你的 random bits（随机比特）；输入顺序被 permutation（排列）抹平之后，任意固定输入在算法眼里的分布都退化成"随机输入"，对手精心构造的结构被洗掉了。注意这里没有任何关于输入分布的 assumption（假设），被随机化的是算法自己。
 >
@@ -49,15 +49,15 @@ RANDOMIZED-HIRE-ASSISTANT(n)
 
 有了这个简单的改动，我们就创建了一个 randomized algorithm（随机化算法），其性能与"假设候选人以随机顺序出现"时所得到的性能相匹配。
 
-**Lemma 5.3（引理 5.3）** <span style="color:#2471a3;">**[lemma]**</span>
+**Lemma 5.3（引理 5.3）** <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 过程 RANDOMIZED-HIRE-ASSISTANT（随机化雇用助手）的 expected hiring cost（期望雇用成本）为 $O(c \ln n)$。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  在对输入数组进行排列之后，我们所达成的局面与对 HIRE-ASSISTANT 进行概率分析时的局面完全相同。
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  在对输入数组进行排列之后，我们所达成的局面与对 HIRE-ASSISTANT 进行概率分析时的局面完全相同。
 
 对比 Lemma 5.2（引理 5.2）与 Lemma 5.3（引理 5.3），可以凸显 probabilistic analysis（概率分析）与 randomized algorithm（随机化算法）之间的差异。在引理 5.2 中，我们对 input（输入）做了一个 assumption（假设）。在引理 5.3 中，我们不做这样的假设，尽管对输入进行随机化会额外耗费一些时间。为了与我们的术语保持一致，我们把引理 5.2 表述为 average-case hiring cost（平均情况雇用成本），而把引理 5.3 表述为 expected hiring cost（期望雇用成本）。在本节的余下部分，我们将讨论 randomly permuting inputs（随机化排列输入）所涉及的一些问题。
 
-#### Randomly permuting arrays（随机排列数组） <span style="color:#2471a3;">**[section]**</span>
+#### Randomly permuting arrays（随机排列数组） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 许多 randomized algorithm（随机化算法）通过排列给定的输入数组来 randomize（随机化）输入。（使用随机化还有其他方式。）这里我们将讨论实现这一点的两种方法。我们假设给定一个数组 $A$，不失一般性（without loss of generality），它包含元素 1 到 $n$。我们的目标是产生该数组的一个 random permutation（随机排列）。
 
@@ -81,7 +81,7 @@ PERMUTE-BY-SORTING(A)
 
 第 4 行在 1 到 $n^3$ 之间选择一个随机数。我们使用 1 到 $n^3$ 的范围，是为了使 $P$ 中所有 priority（优先级）都互不相同这件事 likelihood（可能性）很大。（Exercise 5.3-5（习题 5.3-5）要求你证明所有元素互不相同的概率至少为 $1 - 1/n$，而 Exercise 5.3-6（习题 5.3-6）则问：即使两个或多个优先级相同，应如何实现该算法。）我们假设所有优先级都是 unique（唯一的）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 第 4 行取 $1$ 到 $n^3$ 这个范围，本质上是在买一份"碰撞保险"：priority（优先级）不唯一会破坏均匀性，而编号空间每放大一个因子，碰撞概率就掉一个量级。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 第 4 行取 $1$ 到 $n^3$ 这个范围，本质上是在买一份"碰撞保险"：priority（优先级）不唯一会破坏均匀性，而编号空间每放大一个因子，碰撞概率就掉一个量级。
 >
 > 先把机制拆开。目标是 uniform random permutation（均匀随机排列），也就是在 $n!$ 个结果上各给 $1/n!$ 概率。直接在 $n!$ 个排列上均匀抽样很麻烦（$n!$ 随 $n$ 爆炸，没法用一次取模搞定），于是换一条路：给每个元素独立发一个 random priority（随机优先级），再用比较排序这一确定性过程把优先级翻译成名次，名次即位置。这条链有两个误差来源——优先级可能撞车（两个元素名次无法区分），排序本身要花时间。取 $n^3$ 是为了压住第一个误差：$n$ 个优先级落在 $n^3$ 个格子里，配对数 $\binom{n}{2} = n(n-1)/2$，由 union bound（联合界）得碰撞概率至多 $(n-1)/(2n^2) < 1/(2n)$，于是"全部互不相同"的概率至少 $1 - 1/n$，这正是习题 5.3-5 要证的界。
 >
@@ -97,11 +97,11 @@ PERMUTE-BY-SORTING(A)
 
 这一过程中耗时的步骤是第 5 行的排序。正如第 8 章将要讲到的，如果我们使用 comparison sort（比较排序），排序需要 $\Omega(n \lg n)$ 时间。我们可以达到这一 lower bound（下界），因为我们已经看到 merge sort（归并排序）需要 $\Theta(n \lg n)$ 时间。（在第二部分我们还会看到其他需要 $\Theta(n \lg n)$ 时间的比较排序。Exercise 8.3-4（习题 8.3-4）要求你解决一个非常类似的问题：在 $O(n)$ 时间内对范围 0 到 $n^3 - 1$ 中的数排序。）排序之后，如果 $P[i]$ 是第 $j$ 小的优先级，那么 $A[i]$ 就位于输出的第 $j$ 个位置。这样我们便得到一个 permutation（排列）。剩下要证明的是：该过程产生的是一个 uniform random permutation（均匀随机排列），也就是说，该过程等可能地产生数字 1 到 $n$ 的每一种排列。
 
-**Lemma 5.4（引理 5.4）** <span style="color:#2471a3;">**[lemma]**</span>
+**Lemma 5.4（引理 5.4）** <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 假设所有优先级互不相同，则过程 PERMUTE-BY-SORTING 产生输入的一个 uniform random permutation（均匀随机排列）。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  我们从考虑这样一个特定排列开始：每个元素 $A[i]$ 都得到第 $i$ 小的优先级。我们将证明这个排列出现的概率恰好为 $1/n!$。对于 $i = 1, 2, \ldots, n$，令 $E_i$ 表示元素 $A[i]$ 得到第 $i$ 小优先级这一 event（事件）。于是我们希望计算"对所有 $i$，事件 $E_i$ 都发生"的概率，即
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  我们从考虑这样一个特定排列开始：每个元素 $A[i]$ 都得到第 $i$ 小的优先级。我们将证明这个排列出现的概率恰好为 $1/n!$。对于 $i = 1, 2, \ldots, n$，令 $E_i$ 表示元素 $A[i]$ 得到第 $i$ 小优先级这一 event（事件）。于是我们希望计算"对所有 $i$，事件 $E_i$ 都发生"的概率，即
 
 ```math
 \Pr\{E_1 \cap E_2 \cap E_3 \cap \cdots \cap E_{n-1} \cap E_n\}\,.
@@ -138,7 +138,7 @@ PERMUTE-BY-SORTING(A)
 
 > 我们可以把这个证明推广到优先级的任意一个排列。考虑集合 $\{1, 2, \ldots, n\}$ 的任何一个固定排列 $\sigma = \langle \sigma(1), \sigma(2), \ldots, \sigma(n) \rangle$。令 $r_i$ 表示分配给元素 $A[i]$ 的优先级的 rank（名次），其中拥有第 $j$ 小优先级的元素名次为 $j$。如果我们把 $E_i$ 定义为"元素 $A[i]$ 得到第 $\sigma(i)$ 小的优先级"，即 $r_i = \sigma(i)$ 这一事件，那么同样的证明仍然成立。因此，如果我们计算得到任何一个特定排列的概率，其计算过程与上面的完全相同，所以得到这个排列的概率同样是 $1/n!$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注释要立的模板是「条件概率链」：证均匀性不要去证"每个元素落在每个位置的概率"，而要证"每个完整结果的概率"。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注释要立的模板是「条件概率链」：证均匀性不要去证"每个元素落在每个位置的概率"，而要证"每个完整结果的概率"。
 >
 > 为什么弱条件不够？"每个元素落在每个位置概率 $1/n$"只约束了 $n^2$ 个边缘概率，而均匀性约束的是 $n!$ 个联合概率；前者是后者的推论，反过来不成立。教材第 109 行那句提醒与习题 5.3-4 的循环移位就是反例：$n = 4$ 时它只产出 4 个排列（每个的概率 $1/4$），其余 20 个排列概率为 0，可每个元素落到每个位置的概率仍然是 $1/4$——边缘对、联合错。链式证明的写法是：把目标事件拆成按时间排列的 $E_1, E_2, \ldots, E_n$，用乘法法则 $\Pr\{E_1 \cap \cdots \cap E_n\} = \prod_{i=1}^{n} \Pr\{E_i \mid E_1 \cap \cdots \cap E_{i-1}\}$，再逐步用"剩余选项彼此对称"把每个条件概率钉成 $1/(n-i+1)$。关键在于每步只用对称性，不用 independence（独立性）——各 $E_i$ 显然不独立，但条件化把它们串成了可算的链。
 >
@@ -170,11 +170,11 @@ RANDOMIZE-IN-PLACE(A)
 <!-- page 148: 书页 127, §5.3 Randomized algorithms（随机化算法） -->
 > <span style="color:#7f8c8d;"> p 127 ｜ §5.3 Randomized algorithms（随机化算法）</span>
 
-**Lemma 5.5（引理 5.5）** <span style="color:#2471a3;">**[lemma]**</span>
+**Lemma 5.5（引理 5.5）** <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 过程 RANDOMIZE-IN-PLACE 计算出一个 uniform random permutation（均匀随机排列）。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  我们使用如下的 loop invariant（循环不变式）：
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  我们使用如下的 loop invariant（循环不变式）：
 >
 > 恰在第 2–3 行 for 循环的第 $i$ 次 iteration（迭代）之前，对 $n$ 个元素的每个可能的 $(i-1)$-排列，子数组 $A[1 .. i-1]$ 以概率 $(n-i+1)!/n!$ 包含这个 $(i-1)$-排列。
 
@@ -214,7 +214,7 @@ RANDOMIZE-IN-PLACE(A)
 
 randomized algorithm（随机化算法）往往是求解一个问题最简单、最有效的方式。在本书中我们会不时地使用随机化算法。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **5.3-1** Professor Marceau objects to the loop invariant used in the proof of Lemma 5.5. He questions whether it is true prior to the first iteration. He reasons that we could just as easily declare that an empty subarray contains no 0-permutations. Therefore, the probability that an empty subarray contains a 0-permutation should be 0, thus invalidating the loop invariant prior to the first iteration. Rewrite the procedure RANDOMIZE-IN-PLACE so that its associated loop invariant applies to a nonempty subarray prior to the first iteration, and modify the proof of Lemma 5.5 for your procedure.
 
@@ -295,7 +295,7 @@ RANDOM-SAMPLE(m, n)
  8  return S
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这段递归值得单独拎出来，因为它是"只花 $m$ 次随机数就从 $n$ 个元素里均匀抽 $m$-子集"的最小样本：随机调用次数从 $n$ 降到 $m$，而正确性一分不少。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段递归值得单独拎出来，因为它是"只花 $m$ 次随机数就从 $n$ 个元素里均匀抽 $m$-子集"的最小样本：随机调用次数从 $n$ 降到 $m$，而正确性一分不少。
 >
 > 机制是这样的。设 $S = $ RANDOM-SAMPLE$(m-1, n-1)$，按归纳假设它是 $\{1, \ldots, n-1\}$ 上均匀的 $(m-1)$-子集；随后抽一个 $i \in \{1, \ldots, n\}$。若 $i \in S$，说明这个名额已经被前 $n-1$ 个元素中的一个占住，于是把 $n$ 塞进去（大小仍是 $m$）；若 $i \notin S$，就把 $i$ 塞进去。为什么这样就均匀？因为第 $n$ 个元素"是否入样"这件事被那枚均匀的 $i$ 以 $m/n$ 的概率决定了：$i$ 落进 $S$（概率 $(m-1)/n$）时 $n$ 入样，$i$ 恰好等于 $n$（概率 $1/n$）时 $n$ 也入样，合计 $m/n$；而不含 $n$ 的那些 $m$-子集，则通过 $i$ 落在 $S$ 之外被逐一选中。归纳假设管住前 $n-1$ 个元素，这枚硬币管住"要不要 $n$"，两段拼起来每个 $m$-子集的概率都是 $1/\binom{n}{m}$。
 >
@@ -309,11 +309,11 @@ RANDOM-SAMPLE(m, n)
 >
 > 一句话收束：随机调用的次数是可以省的，只要把"选择哪 $m$ 个"改写成"每个位置独立决定要不要"。
 
-### Section 5.4（★）· Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） <span style="color:#2471a3;">**[section]**</span>
+### Section 5.4（★）· Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本 advanced section（进阶节）通过四个 example（例子）进一步阐明 probabilistic analysis（概率分析）。第一个例子确定在一个有 $k$ 个人的房间里，其中两个人同一天生日的 probability（概率）。第二个例子考察当我们把球随机地扔进箱子时会发生什么。第三个例子研究我们抛硬币时连续出现正面的"streaks（连续成功序列）"。最后一个例子分析 hiring problem（雇用问题）的一个变体：你必须在不真正面试所有候选人的情况下做出决策。
 
-#### Section 5.4.1 · The birthday paradox（生日悖论） <span style="color:#2471a3;">**[section]**</span>
+#### Section 5.4.1 · The birthday paradox（生日悖论） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们的第一个例子是 birthday paradox（生日悖论）。一个房间里必须有多少人，才能使其中两个人在同一天出生的概率达到 50%？答案出人意料地少。悖论之处在于：正如我们将要看到的，这个人数实际上远少于一年中的天数，甚至远少于一年天数的一半。
 
@@ -404,7 +404,7 @@ Inequality (3.12)（不等式 (3.12)），即 $1 + x \le e^x$，给我们
 
 只要 $k(k-1)/2n \ge \ln 2$。当 $k(k-1) \ge 2n \ln 2$ 时——或者求解这个二次方程，即当 $k \ge (1 + \sqrt{1 + 8n \ln 2})/2$ 时——所有 $k$ 个生日互不相同的概率至多是 $1/2$。对于 $n = 365$，我们必须有 $k \ge 23$。因此，如果房间里至少有 23 个人，那么至少两个人有相同生日的概率至少是 $1/2$。在火星上，一年有 669 个火星日；因此需要 31 个火星人才能达到同样的效果。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> $k = 23$ 是概率论最著名的数字之一，而它反直觉的根源在"数对"而不是"数人"：房间里有 $\binom{k}{2}$ 个配对，每个配对都可能碰撞，碰撞机会是配对数的一次函数，于是阈值落在 $k \approx \sqrt{2n}$ 而不是 $n/2$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> $k = 23$ 是概率论最著名的数字之一，而它反直觉的根源在"数对"而不是"数人"：房间里有 $\binom{k}{2}$ 个配对，每个配对都可能碰撞，碰撞机会是配对数的一次函数，于是阈值落在 $k \approx \sqrt{2n}$ 而不是 $n/2$。
 >
 > 两条推导都要会。第一条是精确的补事件递推：$\Pr\{B_k\} = \prod_{i=1}^{k-1}(1 - i/n)$，再用 $1 + x \le e^{x}$ 把连乘压成 $e^{-k(k-1)/(2n)}$，令其 $\le 1/2$ 解出 $k(k-1) \ge 2n \ln 2$。第二条是指示器法：令 $X_{ij}$ 标记第 $i$ 与第 $j$ 人同生日，$\mathrm{E}[X_{ij}] = 1/n$，由 expectation（期望）的线性性得 $\mathrm{E}[X] = \binom{k}{2}/n$，令其 $\ge 1$ 得 $k \ge \sqrt{2n} + 1$。两条路给出同一阶但不同常数：前者问"至少一对的概率过半"，后者问"期望对数为一"；后者不需要 independence（独立性），代价是只给期望数而不给概率，教材明说这是 approximate（近似）分析。
 >
@@ -420,7 +420,7 @@ Inequality (3.12)（不等式 (3.12)），即 $1 + x \le e^x$，给我们
 >
 > 一句话收束：反直觉的不是概率，而是"配对数按平方增长"这件事没有直觉对应物。
 
-#### An analysis using indicator random variables（使用指示器随机变量的分析） <span style="color:#2471a3;">**[section]**</span>
+#### An analysis using indicator random variables（使用指示器随机变量的分析） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们可以用 indicator random variable（指示器随机变量）来对 birthday paradox（生日悖论）给出一个更简单但 approximate（近似的）分析。对房间里 $k$ 个人的每一对 $(i, j)$，我们定义指示器随机变量 $X_{ij}$，其中 $1 \le i < j \le k$：
 
@@ -474,7 +474,7 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 
 第一种分析只使用了 probabilities（概率），确定了"存在一对相同生日的概率超过 $1/2$"所需的人数；第二种分析使用了 indicator random variables（指示器随机变量），确定了"相同生日的期望对数为 1"所需的人数。虽然两种情形下所需的确切人数不同，但它们在渐近意义下是相同的：$\Theta(\sqrt{n})$。
 
-#### Section 5.4.2 · Balls and bins（球与箱子） <span style="color:#2471a3;">**[section]**</span>
+#### Section 5.4.2 · Balls and bins（球与箱子） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 考虑这样一个过程：我们把相同的球随机地投进编号为 $1, 2, \ldots, b$ 的 $b$ 个 bins（箱子）中。每次投掷都是 independent（独立的），并且在每次投掷中，球等可能地落入任何一个箱子。投出的球落入任一给定箱子的概率是 $1/b$。因此，这个投球过程是一列 Bernoulli trials（伯努利试验）（见 Appendix C.4（附录 C.4）），成功的概率为 $1/b$，其中 success（成功）表示球落入给定的箱子。这一模型对分析 hashing（散列）（见 Chapter 11（第 11 章））特别有用，而且我们可以就投球过程回答各种有趣的问题。（Problem C-1 会就 balls and bins（球与箱子）提出更多问题。）
 
@@ -512,7 +512,7 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 
 因此，大约需要 $b \ln b$ 次投掷，我们才能期望每个箱子都有一个球。这个问题也被称为 coupon collector's problem（优惠券收集问题），它说的是：一个试图收集 $b$ 种不同优惠券的人，期望要获得大约 $b \ln b$ 张随机得到的优惠券才能成功。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> $b \ln b$ 这个量级说明"覆盖"贵在收尾：前一半箱子几乎白送，最后几个顽固空箱要等 $b$ 次投掷才命中一次。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> $b \ln b$ 这个量级说明"覆盖"贵在收尾：前一半箱子几乎白送，最后几个顽固空箱要等 $b$ 次投掷才命中一次。
 >
 > 机制的骨架是"阶段划分 + 几何分布"。第 $i$ 阶段开始时已有 $i-1$ 个箱子有球、$b-i+1$ 个空箱，每次投掷命中概率 $(b-i+1)/b$，所以该阶段长度服从成功概率 $(b-i+1)/b$ 的 geometric distribution（几何分布），期望 $b/(b-i+1)$。求和得 $\mathrm{E}[n] = b \sum_{i=1}^{b} 1/i = b H_b = b(\ln b + \gamma + O(1/b))$，其中 $\gamma \approx 0.5772$ 是欧拉常数。为什么不是 $b$ 而是 $b \ln b$？因为成本按 $1/i$ 加权：前 $b/2$ 个箱子总共只花约 $b \ln 2 \approx 0.69b$ 次投掷，后 $b/2$ 个也花 $b \ln 2$ 次，越往后越贵；对数因子来自调和和，而不是来自任何一个阶段。
 >
@@ -533,7 +533,7 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 <!-- page 156: 书页 135, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
 > <span style="color:#7f8c8d;"> p 135 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
-#### Section 5.4.3 · Streaks（连续成功序列） <span style="color:#2471a3;">**[section]**</span>
+#### Section 5.4.3 · Streaks（连续成功序列） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 假设你抛掷一枚 fair coin（均匀硬币）$n$ 次。你期望看到的最长的连续 heads（正面）streak（序列）有多长？答案是 $\Theta(\lg n)$，正如下面的分析所表明的。
 
@@ -592,7 +592,7 @@ X &= \sum_{i=1}^{k} \sum_{j=i+1}^{k} X_{ij}\,.
 \end{aligned}
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条要收藏的是「分段放缩」：算 $\mathrm{E}[L] = \sum_j j \Pr\{L_j\}$ 这种"取值乘概率质量"的和时，先找阈值，把两端用两套不同的界分别压住。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条要收藏的是「分段放缩」：算 $\mathrm{E}[L] = \sum_j j \Pr\{L_j\}$ 这种"取值乘概率质量"的和时，先找阈值，把两端用两套不同的界分别压住。
 >
 > 为什么必须分段？因为 $j$ 与 $\Pr\{L_j\}$ 是跷跷板：$j$ 大时概率指数小，$j$ 小时概率大但取值小，任何单一的不等式都只能压住一头。分段的原理是"用便宜的界压贵的那一侧"：低段 $j \le t$，取值上限 $t$ 很便宜，于是只需 $\sum_{j<t} \Pr\{L_j\} \le 1$ 这条平凡的归一化；高段 $j \ge t$ 时取值上限只能给 $n$，很贵，所以必须用一条强得多的话把质量压死——这里用 Boole's inequality（布尔不等式）把 $n$ 个"从位置 $i$ 起有长串"的单点概率加起来，得小于 $1/n$。两段分别是 $O(t)$ 与 $O(1)$，取 $t = 2\lceil \lg n \rceil$ 即得 $O(\lg n)$。
 >
@@ -722,7 +722,7 @@ X = \sum_{i=1}^{n-k+1} X_{ik}\,.
 
 如果 $c$ 较大，长度为 $c\lg n$ 的连续序列的期望数目就很小，我们断定它们不太可能出现。另一方面，如果 $c = 1/2$，则我们得到 $\mathrm{E}[X] = \Theta(1/n^{1/2-1}) = \Theta(n^{1/2})$，我们期望有大量长度为 $(1/2)\lg n$ 的连续序列。因此，出现一个这样长度的连续序列是很有可能的。仅凭这些粗略的估计，我们就能断定：最长连续序列的期望长度是 $\Theta(\lg n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 到这里上下界合拢，$\Theta(\lg n)$ 才成立；值得把两个模板分别命名收藏——「上下界夹逼」与「期望值探测」——并诚实标出后者在哪里还不严格。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 到这里上下界合拢，$\Theta(\lg n)$ 才成立；值得把两个模板分别命名收藏——「上下界夹逼」与「期望值探测」——并诚实标出后者在哪里还不严格。
 >
 > 上界方向只用一条不等式加一次联合：单点概率 $\Pr\{A_{ik}\} = 2^{-k}$，取 $k = 2\lceil \lg n \rceil$ 得小于 $1/n^2$，再乘上 $n$ 个可能的起点得 $1/n$——于是"出现长度至少 $2\lceil \lg n \rceil$ 的连正"是小概率事件。下界方向必须反过来：不能只说"短串很多"，要说"至少有一条长串"的概率接近 1。做法是把 $n$ 次抛掷切成互不相交的组（每组 $s = \lfloor(\lg n)/2 \rfloor$ 次），每组全正的概率大于等于 $1/\sqrt{n}$，组间 independent（独立），于是"所有组都失败"的概率至多 $(1 - 1/\sqrt{n})^{n/s}$，再用 $1 + x \le e^{x}$ 变成 $e^{-n/(s\sqrt{n})}$，数量级为 $1/n$。这一招的要害是"切开换取独立性"：原始窗口互相重叠、无法直接相乘，切成不相交的组之后独立性成立，代价是只证明了长度为 $s$ 的串而不是更长。
 >
@@ -736,7 +736,7 @@ X = \sum_{i=1}^{n-k+1} X_{ik}\,.
 >
 > 一句话收束：上界靠"压单点概率再求和"，下界靠"切块换独立再连乘"，而期望值探测负责快速定位阈值。
 
-#### Section 5.4.4 · The on-line hiring problem（在线雇用问题） <span style="color:#2471a3;">**[section]**</span>
+#### Section 5.4.4 · The on-line hiring problem（在线雇用问题） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 作为最后一个例子，我们考虑 hiring problem（雇用问题）的一个 variant（变体）。假设现在我们不想为了找出最好的那位而面试所有的 candidates（候选人），也不想随着应聘者越来越好而不停地雇用与解雇。相反，我们愿意满足于一位接近最好的候选人，以换取恰好只雇用一次。我们必须遵守公司的一项要求：每次面试之后，我们必须要么立即把职位提供给应聘者，要么立即拒绝该应聘者。那么，在"最小化面试量"与"最大化所雇用候选人的质量"之间如何 trade-off（权衡）？
 
@@ -817,7 +817,7 @@ ON-LINE-MAXIMUM(k, n)
 
 令该导数等于 0，我们看到：当 $\ln k = \ln n - 1 = \ln(n/e)$，即等价地当 $k = n/e$ 时，概率的下界取得最大值。因此，如果我们以 $k = n/e$ 实现这一策略，我们就能以至少 $1/e$ 的概率成功地雇用到最有资格的应聘者。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一节是 secretary problem（秘书问题）的原始形态，策略只有一句话：先用前 $k$ 位建立基准，之后遇到第一个破纪录者立刻出手。要解释的是为什么 $k \approx n/e$ 与成功率 $\approx 1/e$ 这两个常数会绑在一起出现。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一节是 secretary problem（秘书问题）的原始形态，策略只有一句话：先用前 $k$ 位建立基准，之后遇到第一个破纪录者立刻出手。要解释的是为什么 $k \approx n/e$ 与成功率 $\approx 1/e$ 这两个常数会绑在一起出现。
 >
 > 机制。成功事件拆成两半：最有资格者恰好在位置 $i$（概率 $1/n$，因为最大值等可能落在任何位置），且在它之前的 $k+1$ 到 $i-1$ 号都没被选中——后者等价于"前 $i-1$ 位中的最大值落在前 $k$ 位里"，概率 $k/(i-1)$。两件事 independent（独立），所以 $\Pr\{S_i\} = k/(n(i-1))$，求和得 $\Pr\{S\} = (k/n) \sum_{i=k}^{n-1} 1/i \approx (k/n) \ln(n/k)$。对 $k$ 求导置零：$\ln(n/k) = 1$，即 $k = n/e$，代回得成功率 $1/e$。直觉上这是两个相反错误的平衡：$k$ 太小则基准线被早期平庸者污染，$k$ 太大则最优者已在观察期被放走；$n/e$ 让"看错"与"错过"的概率相等。
 >
@@ -838,7 +838,7 @@ ON-LINE-MAXIMUM(k, n)
 <!-- page 163: 书页 142, §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用） -->
 > <span style="color:#7f8c8d;"> p 142 ｜ §5.4 Probabilistic analysis and further uses of indicator random variables（概率分析与指示器随机变量的进一步使用）</span>
 
-### Exercises <span style="color:#2471a3;">**[exercise]**</span>
+### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **5.4-1**
 
@@ -875,9 +875,9 @@ Sharpen the lower bound on streak length by showing that in $n$ flips of a fair 
 <!-- page 164: 书页 143, §— Problems for Chapter 5（第 5 章的问题） -->
 > <span style="color:#7f8c8d;"> p 143 ｜ §— Problems for Chapter 5（第 5 章的问题）</span>
 
-## Problems for Chapter 5（第 5 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 5（第 5 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 5-1 · Probabilistic counting（概率计数） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 5-1 · Probabilistic counting（概率计数） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 With a $b$-bit counter, we can ordinarily only count up to $2^b - 1$. With R. Morris's probabilistic counting, we can count up to a much larger value at the expense of some loss of precision.
 
@@ -887,7 +887,7 @@ If we select $n_i = i$ for all $i \ge 0$, then the counter is an ordinary one. M
 
 For this problem, assume that $n_{2^b-1}$ is large enough that the probability of an overflow error is negligible.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这道题是 Morris counter（莫里斯计数器）的入门，要解决的问题只有一句：$b$ 位的寄存器怎么数出远超 $2^b$ 的数。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这道题是 Morris counter（莫里斯计数器）的入门，要解决的问题只有一句：$b$ 位的寄存器怎么数出远超 $2^b$ 的数。
 >
 > 机制。让计数器的值 $i$ 代表"真实计数 $n_i$"，且 $n_i$ 严格递增。INCREMENT 在值为 $i$ 时以概率 $1/(n_{i+1} - n_i)$ 加 1、否则原地不动。无偏性是这样来的：这一次操作给"代表值"带来的期望增量是 $(n_{i+1} - n_i) \times 1/(n_{i+1} - n_i) = 1$，不管当前在哪个状态都一样，所以 $n$ 次操作之后期望代表值恰好是 $n$——这正是 (a) 小问，它只用 expectation（期望）的线性性，不需要各步 independent（独立）。方差由 $n_i$ 的增长速度控制：$n_i$ 长得越快，单步跨度越大，抖动越狠。
 >
@@ -907,7 +907,7 @@ a. Show that the expected value represented by the counter after $n$ INCREMENT o
 
 b. The analysis of the variance of the count represented by the counter depends on the sequence of the $n_i$. Let us consider a simple case: $n_i = 100i$ for all $i \ge 0$. Estimate the variance in the value represented by the register after $n$ INCREMENT operations have been performed.
 
-### Problem 5-2 · Searching an unsorted array（未排序数组的搜索） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 5-2 · Searching an unsorted array（未排序数组的搜索） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 This problem examines three algorithms for searching for a value $x$ in an unsorted array $A$ consisting of $n$ elements.
 
@@ -951,13 +951,13 @@ i. Which of the three searching algorithms would you use? Explain your answer.
 <!-- page 166: 书页 145, §— Notes for Chapter 5（第 5 章注记） -->
 > <span style="color:#7f8c8d;"> p 145 ｜ §— Notes for Chapter 5（第 5 章注记）</span>
 
-## Notes for Chapter 5（第 5 章注记） <span style="color:#2471a3;">**[reference]**</span>
+## Notes for Chapter 5（第 5 章注记） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 Bollobás [53], Hofri [174], and Spencer [321] contain a wealth of advanced probabilistic techniques. The advantages of randomized algorithms are discussed and surveyed by Karp [200] and Rabin [288]. The textbook by Motwani and Raghavan [262] gives an extensive treatment of randomized algorithms.
 
 Several variants of the hiring problem have been widely studied. These problems are more commonly referred to as "secretary problems." An example of work in this area is the paper by Ajtai, Meggido, and Waarts [11].
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页的 Notes 值得停一下，因为它记录了一个成果同时开出三条线：sorting algorithm（排序算法）、data structure（数据结构）、abstract data type（抽象数据类型）。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页的 Notes 值得停一下，因为它记录了一个成果同时开出三条线：sorting algorithm（排序算法）、data structure（数据结构）、abstract data type（抽象数据类型）。
 >
 > 先说机制上的分工。Williams 1964 年在 CACM 第 7 卷第 6 期的 Algorithm 232 里提出 heapsort（堆排序）与 binary heap（二叉堆），但他建堆用的是"逐个插入"——$n$ 次插入、每次 $O(\lg n)$，建堆本身 $O(n \lg n)$。同年 Floyd 在 CACM 第 7 卷第 12 期的 Algorithm 245《Treesort 3》里给出改进：数组原地、自底向上建堆，于是建堆降到 $O(n)$，整套排序仍是 $O(n \lg n)$ 但常数更小。今天教材里的 BUILD-MAX-HEAP 加 HEAPSORT 就是 Floyd 的形态。这条文献信息我按 NIST 的算法词典条目核对过期刊、卷、期、页码与年月，那里还有一句判语："Williams 清楚提出了 heapsort（堆排序）的想法，Floyd 给出了完整而高效的实现"。
 >
@@ -980,7 +980,7 @@ Several variants of the hiring problem have been widely studied. These problems 
 
 > <span style="color:#7f8c8d;">[note] 本页为篇章分隔页（part-opening page），原文仅含篇章编号与篇章标题，无正文内容，故不作正文翻译。</span>
 
-## Part II（第二部分）· Sorting and Order Statistics（排序与顺序统计） <span style="color:#2471a3;">**[section]**</span>
+## Part II（第二部分）· Sorting and Order Statistics（排序与顺序统计） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 ---
 
@@ -1049,7 +1049,7 @@ insertion sort、merge sort、heapsort 和 quicksort 都是 comparison sort（�
 
 Chapter 8 随后进一步说明：如果我们能够通过比较元素以外的手段收集到关于输入的 sorted order 的信息，就可以打破 $\Omega(n \lg n)$ 这一 lower bound（下界）。例如，counting sort（计数排序）假设输入的数都属于集合 $\{0, 1, \ldots, k\}$。通过利用 array indexing（数组下标索引）作为确定相对顺序的工具，counting sort 能够以 $\Theta(k + n)$ 时间对 $n$ 个数排序。于是，当 $k = O(n)$ 时，counting sort 的运行时间与 input array 的规模呈 linear（线性）关系。一个相关算法 radix sort（基数排序）可以用来扩展 counting sort 的适用范围。如果待排序的有 $n$ 个整数，每个整数有 $d$ digit（位数字），而每一位数字最多可取 $k$ 种可能的值，那么 radix sort 能以 $\Theta(d(n + k))$ 时间对这些数排序。当 $d$ 为常数且 $k$ 为 $O(n)$ 时，radix sort 以线性时间运行。第三个算法 bucket sort（桶排序）需要知道 input array 中数的 probabilistic distribution（概率分布）。对于 uniformly distributed（均匀分布）在 half-open interval（半开区间）$[0, 1)$ 上的 $n$ 个实数，它能以 average-case（平均情况）$O(n)$ 时间完成排序。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 比较排序的下界可以提前看穿，而且只需要两件 6.042J 的工具：把算法画成一棵树，再数叶子。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 比较排序的下界可以提前看穿，而且只需要两件 6.042J 的工具：把算法画成一棵树，再数叶子。
 >
 > 机制。任何 comparison sort（比较排序）在给定输入上的执行路径，都是一串"比 $a$ 与 $b$"得到的回答；把每次比较记作一个二分支的结点，整棵树就记录了算法对所有可能输入的行为。$n$ 个元素有 $n!$ 种排列，而正确的算法必须把每种排列送到一个"输出它"的 leaf（叶结点），所以叶子数至少 $n!$；高度为 $h$ 的二叉树至多 $2^h$ 个叶子，于是 $2^h \ge n!$，取对数得 $h \ge \lg(n!)$。这一步的实质是信息论：一次比较只回答一个是非题，即一个 bit（比特），要把 $n!$ 种可能区分开，至少需要 $\lg(n!)$ 个 bit（比特）。
 >
@@ -1086,7 +1086,7 @@ Chapter 8 随后进一步说明：如果我们能够通过比较元素以外的�
 | Radix sort（基数排序） | $\Theta(d(n + k))$ | $\Theta(d(n + k))$ |
 | Bucket sort（桶排序） | $\Theta(n^2)$ | $\Theta(n)$（average-case（平均情况）） |
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这张表要当"假设清单"读：每一行的复杂度都挂着一个前提，选型的本质是判断你的数据是否满足那个前提。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这张表要当"假设清单"读：每一行的复杂度都挂着一个前提，选型的本质是判断你的数据是否满足那个前提。
 >
 > 逐行看前提。insertion sort（插入排序）的 $\Theta(n^2)$ 是平方级，但内循环只有比较与移动两步、不要额外内存，$n$ 在几十以内时实测常常最快——$n = 20$ 时平方项约 $n^2/4 = 100$ 次比较，而归并排序虽只要 $n \lg n \approx 86$ 次比较，却要付递归与临时数组的常数，谁快取决于常数差多少。merge sort（归并排序）的 $\Theta(n \lg n)$ 是保证，且 stable（稳定）。heapsort（堆排序）的 $O(n \lg n)$ 也是保证，且原地。quicksort（快速排序）的最坏 $\Theta(n^2)$ 真的会发生，但期望 $\Theta(n \lg n)$ 且常数最小。counting sort（计数排序）的 $\Theta(n + k)$ 需要键落在 $[0, k]$ 的整数区间。radix sort（基数排序）的 $\Theta(d(n + k))$ 需要定长数字。bucket sort（桶排序）的 $\Theta(n)$ 只在键均匀分布在 $[0, 1)$ 时成立，最坏 $\Theta(n^2)$——输入一旦偏离均匀，线性的承诺立刻作废。
 >
@@ -1115,7 +1115,7 @@ Chapter 8 随后进一步说明：如果我们能够通过比较元素以外的�
 <!-- page 172: 书页 151, §6 Heapsort（堆排序） -->
 > <span style="color:#7f8c8d;"> p 151 ｜ §6 Heapsort（堆排序）</span>
 
-## Chapter 6（第 6 章）· Heapsort（堆排序） <span style="color:#2471a3;">**[section]**</span>
+## Chapter 6（第 6 章）· Heapsort（堆排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 本章介绍另一种 sorting algorithm（排序算法）：heapsort（堆排序）。与 merge sort（归并排序）一样而与 insertion sort（插入排序）不同，heapsort 的 running time（运行时间）为 $O(n \lg n)$；与 insertion sort 一样而与 merge sort 不同，heapsort 是 in-place（原地）排序：在任何时刻，存储在 input array（输入数组）之外的 array elements（数组元素）只有常数个。因此，heapsort 兼具我们已讨论过的两种排序算法的更好的属性。
 
@@ -1123,7 +1123,7 @@ heapsort 还引入了另一种 algorithm design technique（算法设计技术�
 
 "heap"这个术语最初是在 heapsort 的语境下创造的，但后来它逐渐被用来指"garbage-collected storage（垃圾回收存储）"，例如 Java 和 Lisp 这类编程语言所提供的那种。我们的 heap 数据结构并不是垃圾回收存储；本书中每当提到 heap 时，我们指的都是一种数据结构，而不是 garbage collection（垃圾回收）的某个方面。
 
-### Section 6.1 · Heaps（堆） <span style="color:#2471a3;">**[section]**</span>
+### Section 6.1 · Heaps（堆） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 (binary) heap data structure（（二叉）堆数据结构）是一个 array object（数组对象），我们可以把它看作一棵 nearly complete binary tree（近似完全二叉树）（见 Section B.5.3（B.5.3 节）），如图 6.1 所示。树上的每个 node（结点）都对应数组中的一个 element（元素）。这棵树在除最低层（可能例外）之外的所有层上都被完全填满，而最低层则从左往右填充到某一点为止。表示 heap 的数组 $A$ 是一个具有两个 attributes（属性）的对象：`A.length`（照例）给出数组中元素的数目，而 `A.heap-size` 表示存放在数组 $A$ 中的堆元素有多少个。也就是说，虽然 $A[1..A.length]$ 中可能存有数，但只有 $A[1..A.heap-size]$（其中 $0 \le A.heap\text{-}size \le A.length$）中的元素才是 heap 的有效元素。树的 root（根结点）是 $A[1]$，给定某个结点的 index（下标）$i$，我们可以很容易地计算出它的 parent（父结点）、left child（左孩子）和 right child（右孩子）的下标：（接下页）
 
@@ -1168,7 +1168,7 @@ RIGHT(i)
 
 在大多数计算机上，LEFT 过程只需将 $i$ 的 binary representation（二进制表示）向左移动一个 bit position（位），就能用一条 instruction（指令）计算出 $2i$。类似地，RIGHT 过程可以将 $i$ 的二进制表示左移一位、再把 1 作为 low-order bit（低位）加进来，从而快速算出 $2i + 1$；而 PARENT 过程将 $i$ 右移一位，即可计算 $\lfloor i/2 \rfloor$。heapsort 的良好实现常常把这些过程实现为"macro（宏）"或"inline（内联）"过程。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 完全二叉树塞进 array（数组）可以零指针，原因是它的形状被结点个数唯一确定，父子关系因此可以写成下标的算术，而不必写成内存里的链接。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 完全二叉树塞进 array（数组）可以零指针，原因是它的形状被结点个数唯一确定，父子关系因此可以写成下标的算术，而不必写成内存里的链接。
 >
 > 机制。指针式树需要 pointer（指针），是因为结点的位置任意、父子关系只能显式记录，每条边都是额外的 8 字节开销加一次可能的 cache miss（缓存未命中）。而"逐层自左填满"这条形状约束把树的结构完全钉死：第 $k$ 层恰好占下标 $2^k$ 到 $2^{k+1}-1$，于是 $\mathrm{PARENT}(i) = \lfloor i/2 \rfloor$、$\mathrm{LEFT}(i) = 2i$、$\mathrm{RIGHT}(i) = 2i+1$。这是把"结构信息"从内存搬到"下标"里——同样的父子关系，一份用指针存，一份用算术算，后者零成本。位运算还顺手送了一个红利：$2i$ 是左移一位，$\lfloor i/2 \rfloor$ 是右移一位，乘法与除法退化成单条指令，教材因此建议把它们写成 macro（宏）或 inline（内联）过程。
 >
@@ -1209,7 +1209,7 @@ A[\mathrm{PARENT}(i)] \le A[i]\,,
 
 把 heap（堆）视作一棵 tree（树）时，我们把堆中某个结点的 height（高度）定义为：从该结点出发到某个 leaf（叶结点）的最长 simple downward path（简单向下路径）上的边数；并把堆的高度定义为其根结点的高度。由于含 $n$ 个元素的堆基于一棵 complete binary tree（完全二叉树），它的高度为 $\Theta(\lg n)$（见 Exercise 6.1-2，习题 6.1-2）。我们将会看到，堆上的基本 operations
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 给堆量高度的标准手法是"层数翻倍 + 两头夹住"：完全二叉树第 $h$ 层至多 $2^h$ 个结点，于是结点总数被 $2^{h}$ 与 $2^{h+1}-1$ 夹住，height（高度）就被钉死在 $\lfloor \lg n \rfloor$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 给堆量高度的标准手法是"层数翻倍 + 两头夹住"：完全二叉树第 $h$ 层至多 $2^h$ 个结点，于是结点总数被 $2^{h}$ 与 $2^{h+1}-1$ 夹住，height（高度）就被钉死在 $\lfloor \lg n \rfloor$。
 >
 > 机制。设树高为 $h$（按 edge（边）数计，根的高度是 $h$，叶的高度是 0）。前 $h$ 层全满共 $2^h - 1$ 个结点，加上第 $h$ 层至少 1 个、至多 $2^h$ 个，得 $2^h \le n \le 2^{h+1} - 1$。两边取对数：$h \le \lg n < h+1$，即 $h = \lfloor \lg n \rfloor$。为什么全书都要先钉这个数？因为第 6 章每个基本过程的运行时间都以高度为自变量：MAX-HEAPIFY 是 $O(h)$，BUILD-MAX-HEAP 的上界推导要按高度分组，HEAPSORT 与四个优先队列操作全都写成 $O(\lg n)$。先有"高度等于 $\Theta(\lg n)$"这把尺子，后面每个对数界才有据可查。
 >
@@ -1228,7 +1228,7 @@ A[\mathrm{PARENT}(i)] \le A[i]\,,
 - HEAPSORT（堆排序）过程，运行时间为 $O(n \lg n)$，对数组进行 in-place（原地）排序。
 - MAX-HEAP-INSERT、HEAP-EXTRACT-MAX、HEAP-INCREASE-KEY 和 HEAP-MAXIMUM 过程，运行时间均为 $O(\lg n)$，使 heap data structure（堆数据结构）能够实现优先队列。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **6.1-1**
 
@@ -1267,7 +1267,7 @@ Is the array with values $\langle 23, 17, 14, 6, 13, 10, 1, 5, 7, 12 \rangle$ a 
 
 Show that, with the array representation for storing an $n$-element heap, the leaves are the nodes indexed by $\lfloor n/2 \rfloor + 1, \lfloor n/2 \rfloor + 2, \ldots, n$.
 
-### Section 6.2 · Maintaining the heap property（维护堆的性质） <span style="color:#2471a3;">**[section]**</span>
+### Section 6.2 · Maintaining the heap property（维护堆的性质） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为了维护 max-heap property（最大堆性质），我们调用 MAX-HEAPIFY（堆化）过程。它的 inputs（输入）是数组 $A$ 和一个指向数组的 index（下标）$i$。在被调用时，MAX-HEAPIFY 假定以 LEFT(i) 和 RIGHT(i) 为根的 binary trees（二叉树）都是 max-heap（最大堆），但 $A[i]$ 可能小于其 children（孩子），从而违背最大堆性质。MAX-HEAPIFY 让 $A[i]$ 的值在最大堆中 float down（"逐级下降"），使得以 下标 $i$ 为根的 subtree（子树）重新遵循最大堆性质。
 
@@ -1331,7 +1331,7 @@ MAX-HEAPIFY 在以给定结点 $i$ 为根、规模为 $n$ 的子树上的 runnin
 T(n) \le T(2n/3) + \Theta(1)\,.
 ```
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 为什么孩子子树至多 $2n/3$？因为最坏的形状是"底层恰好半满、且全挂在同一侧"，此时一侧子树独占上方满层与底层的一半，比值在 $n \to \infty$ 时趋于 $2/3$。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 为什么孩子子树至多 $2n/3$？因为最坏的形状是"底层恰好半满、且全挂在同一侧"，此时一侧子树独占上方满层与底层的一半，比值在 $n \to \infty$ 时趋于 $2/3$。
 >
 > 机制。设树高 $h$，除最底层外全满。整棵树有 $2^h - 1$ 个上层结点加末层若干；最重子树的结点数是"上方 $h-1$ 层满树"（$2^{h-1} - 1$ 个）加"末层左半边"（至多 $2^{h-1}$ 个），合计至多 $2^{h} - 1$；而整棵树至少是 $2^h - 1 + 2^{h-1}$（末层至少半满）。于是比值至多 $(2^h - 1)/(3 \cdot 2^{h-1} - 1) \to 2/3$。为什么这个界够用？因为分析递归成本时不必精确知道子树多大，只需证明"最重分支的规模占比被一个常数钉死"，于是得到 $T(n) \le T(2n/3) + \Theta(1)$，解出 $\Theta(\lg n)$。
 >
@@ -1356,7 +1356,7 @@ T(n) \le T(2n/3) + \Theta(1)\,.
 
 由 master theorem（主定理，见 Theorem 4.1，定理 4.1）的 case 2（情形 2），上述递归式的解为 $T(n) = O(\lg n)$。或者，我们也可以把 MAX-HEAPIFY 在一个高度为 $h$ 的结点上的运行时间刻画为 $O(h)$。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **6.2-1**
 
@@ -1382,7 +1382,7 @@ The code for MAX-HEAPIFY is quite efficient in terms of constant factors, except
 
 Show that the worst-case running time of MAX-HEAPIFY on a heap of size $n$ is $\Omega(\lg n)$. (Hint: For a heap with $n$ nodes, give node values that cause MAX-HEAPIFY to be called recursively at every node on a simple path from the root down to a leaf.)
 
-### Section 6.3 · Building a heap（建堆） <span style="color:#2471a3;">**[section]**</span>
+### Section 6.3 · Building a heap（建堆） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们可以以 bottom-up manner（自底向上的方式）使用 MAX-HEAPIFY 过程，把数组 $A[1..n]$（其中 $n = \text{A.length}$）转换成一个 max-heap（最大堆）。由 Exercise 6.1-7（习题 6.1-7）可知，subarray（子数组）$A[(\lfloor n/2 \rfloor + 1) .. n]$ 中的元素全都是树的 leaf（叶结点），因此每一个都……（接下页）
 
@@ -1505,7 +1505,7 @@ O(n)\,.
 
 因此，我们可以在 linear time（线性时间）内从一个 unordered array（无序数组）构造出一个 max-heap（最大堆）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 对 $n$ 个结点各做一次堆化只要 $O(n)$，原因不是 amortized（摊还），而是"按 height（高度）计价"：绝大多数结点住在低层，而低层的活几乎不花钱。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 对 $n$ 个结点各做一次堆化只要 $O(n)$，原因不是 amortized（摊还），而是"按 height（高度）计价"：绝大多数结点住在低层，而低层的活几乎不花钱。
 >
 > 机制。MAX-HEAPIFY 在高度 $h$ 的结点上花 $O(h)$（沿一条路径下降）。完全二叉树里高度 $h$ 的结点至多 $\lceil n/2^{h+1} \rceil$ 个（习题 6.3-3），于是总成本上界是 $\sum_h \lceil n/2^{h+1} \rceil \cdot O(h) = O(n \sum_h h/2^h)$。这个级数收敛：由 $\sum_{h \ge 0} h x^h = x/(1-x)^2$，取 $x = 1/2$ 得 $2$，所以总成本 $O(2n) = O(n)$。几何直觉是"越往上越稀、权越轻"：一半结点是叶（高度 0，零成本），四分之三的结点高度不超过 1，成本高的那些结点数量指数少，两个因子相互抵消，剩下一个常数。
 >
@@ -1523,7 +1523,7 @@ O(n)\,.
 
 我们可以用 BUILD-MIN-HEAP 过程来 build（构造）min-heap（最小堆）：它与 BUILD-MAX-HEAP 完全相同，只是把第 3 行中对 MAX-HEAPIFY 的调用换成对 MIN-HEAPIFY 的调用（见 Exercise 6.2-2，习题 6.2-2）。BUILD-MIN-HEAP 以线性时间从一个无序的 linear array（线性数组）产生一个最小堆。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **6.3-1**
 
@@ -1537,7 +1537,7 @@ Why do we want the loop index $i$ in line 2 of BUILD-MAX-HEAP to decrease from $
 
 Show that there are at most $\left\lceil n/2^{h+1} \right\rceil$ nodes of height $h$ in any $n$-element heap.
 
-### Section 6.4 · The heapsort algorithm（堆排序算法） <span style="color:#2471a3;">**[section]**</span>
+### Section 6.4 · The heapsort algorithm（堆排序算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 heapsort algorithm（堆排序算法）首先利用 BUILD-MAX-HEAP 在 input array（输入数组）$A[1..n]$（其中 $n = \text{A.length}$）上构造一个 max-heap（最大堆）。由于数组的 maximum element（最大元素）存放在根结点 $A[1]$ 中，我们可以把它放入其正确的最终位置……（接下页）
 
@@ -1563,7 +1563,7 @@ Figure 6.4（图 6.4）给出了 HEAPSORT 操作的一个例子，展示的是�
 
 HEAPSORT 过程耗时 $O(n \lg n)$：对 BUILD-MAX-HEAP 的调用耗时 $O(n)$，而对 MAX-HEAPIFY 的 $n-1$ 次调用中每次耗时 $O(\lg n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 把 loop invariant（循环不变式）当模板收藏：HEAPSORT 的正确性证明与插入排序的证明是同一个骨架，只是不变式维护的性质强弱不同。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 把 loop invariant（循环不变式）当模板收藏：HEAPSORT 的正确性证明与插入排序的证明是同一个骨架，只是不变式维护的性质强弱不同。
 >
 > 骨架。不变式（习题 6.4-2 给了原文）：每轮循环开始时，$A[1..i]$ 是含 $i$ 个最小元素的最大堆，$A[i+1..n]$ 含 $n-i$ 个最大元素且已排好序。初始化：建堆之后 $i = n$，后缀为空，前缀是合法堆，成立。保持：交换 $A[1]$ 与 $A[i]$，最大值落到位置 $i$，把堆大小减 1，再对根调用 MAX-HEAPIFY 恢复堆性质——此时前缀仍是"含 $i-1$ 个最小元素的最大堆"，后缀多了一个已就位的最大值，不变式维持。终止：$i = 1$ 时后缀是整个数组且有序。三步与 chunk01 里插入排序的不变式（"$A[1..j-1]$ 是已排序前缀"）逐字对应。
 >
@@ -1579,7 +1579,7 @@ HEAPSORT 过程耗时 $O(n \lg n)$：对 BUILD-MAX-HEAP 的调用耗时 $O(n)$�
 >
 > 一句话收束：正确性证明的可复用部分不是某条不变式，而是"前缀与后缀分解 + 三步归纳"这个装配流程。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **6.4-1**
 
@@ -1710,11 +1710,11 @@ Show that the worst-case running time of HEAPSORT is $\Omega(n \lg n)$.（接下
 
 Show that when all elements are distinct, the best-case running time of HEAPSORT is $\Omega(n \lg n)$.
 
-### Section 6.5 · Priority queues（优先队列） <span style="color:#2471a3;">**[section]**</span>
+### Section 6.5 · Priority queues（优先队列） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 Heapsort（堆排序）是一个优秀的 algorithm（算法），但第 7 章将要介绍的 quicksort（快速排序）的一个良好实现，在实践中通常会胜过它。尽管如此，heap data structure（堆数据结构）本身仍有许多用途。本节我们介绍 heap 最流行的 application（应用）之一：作为一种高效的 priority queue（优先队列）。与 heap 一样，priority queue 也有两种形式：max-priority queue（最大优先队列）和 min-priority queue（最小优先队列）。这里我们聚焦于如何实现最大优先队列——它转而基于 max-heap（最大堆）；Exercise 6.5-3（习题 6.5-3）会请你编写用于最小优先队列的过程。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 堆排序在实践里输给快排，账要记在 storage hierarchy（存储层次结构）上：两者复杂度同阶，访存模式却相反。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 堆排序在实践里输给快排，账要记在 storage hierarchy（存储层次结构）上：两者复杂度同阶，访存模式却相反。
 >
 > 机制。MAX-HEAPIFY 沿树下降时下标走 $i \to 2i$ 或 $2i+1$，每层地址大约翻倍。这不是"固定跨步"，而是"跨步长按几何增长"的访问：相邻两次访存之间的距离越来越大，hardware prefetcher（硬件预取器）识别不了这种模式，每个 64 字节的 cache line（缓存行）往往只服务一两次访问就作废。快排的划分恰好相反：两个指针从两端向中间顺序扫描，地址单调变化，预取器能把整批 cache line（缓存行）提前拉进 L1，一条 cache line（缓存行）里的 16 个整数在一次扫描中被全部消费。
 >

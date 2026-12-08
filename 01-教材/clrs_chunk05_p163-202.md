@@ -35,7 +35,7 @@ HEAP-EXTRACT-MAX(A)
 
 HEAP-EXTRACT-MAX 的 running time（运行时间）为 $O(\lg n)$，因为它在 MAX-HEAPIFY 的 $O(\lg n)$ 时间之上，只执行了 constant amount of work（常数量的工作）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> `HEAP-EXTRACT-MAX` 与 `HEAPSORT` 的循环体是同一段机械动作的两种封装：取走根上的最大元，把最后一个叶子搬到根的位置，把 `A.heap-size` 减一，再让 `MAX-HEAPIFY` 把新根沉到它该在的深度。`HEAPSORT` 只是把这个动作重复 $n-1$ 次，每抽走一个最大元，数组末尾就多出一个已经定序的位置。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> `HEAP-EXTRACT-MAX` 与 `HEAPSORT` 的循环体是同一段机械动作的两种封装：取走根上的最大元，把最后一个叶子搬到根的位置，把 `A.heap-size` 减一，再让 `MAX-HEAPIFY` 把新根沉到它该在的深度。`HEAPSORT` 只是把这个动作重复 $n-1$ 次，每抽走一个最大元，数组末尾就多出一个已经定序的位置。
 >
 > 为什么必须搬最后一个叶子，而不是随便挑一个内部结点上来？因为 array（数组）表示法的整套下标公式只对 complete binary tree（完全二叉树）成立：父结点是 $\lfloor i/2 \rfloor$，左右孩子是 $2i$ 与 $2i+1$，这三条公式的成立前提是"前 $n$ 个位置恰好填满一棵完全二叉树"。删掉根之后，唯一一个"删掉它、剩余前缀仍然是完全二叉树"的结点就是最后一个叶子；换任何别的结点上来，数组中间会留下空洞，父子下标关系立刻失效，整个隐式结构随之崩塌。
 >
@@ -87,7 +87,7 @@ MAX-HEAP-INSERT(A, key)
 
 总而言之，heap（堆）可以在 $O(\lg n)$ 时间内支持对规模为 $n$ 的集合的任何一种 priority-queue（优先队列）操作。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> `MAX-HEAP-INSERT` 的两步不是画蛇添足：第 1 行把堆尺寸加一，第 2 行把新叶子置为 $-\infty$，第 3 行才调用 `HEAP-INCREASE-KEY` 把真正的 key（关键字）写进去。先把新位置填成"最小可能值"再抬高，是为了让整个插入过程只走一条单调的上行路径。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> `MAX-HEAP-INSERT` 的两步不是画蛇添足：第 1 行把堆尺寸加一，第 2 行把新叶子置为 $-\infty$，第 3 行才调用 `HEAP-INCREASE-KEY` 把真正的 key（关键字）写进去。先把新位置填成"最小可能值"再抬高，是为了让整个插入过程只走一条单调的上行路径。
 >
 > 第一性原理：$-\infty$ 是取大运算的 identity element（单位元），即 $\max(-\infty, x) = x$ 对一切 $x$ 成立，正如 $0$ 是加法的单位元、$+\infty$ 是取小的单位元。把一个 $-\infty$ 叶子挂到树上之后，新增的唯一一对父子关系是"新叶子与其父"，而父结点的值恒 $\ge -\infty$，所以这棵变大的树立刻满足 max-heap property（最大堆性质），扩展这一步不需要任何修复。
 >
@@ -103,7 +103,7 @@ MAX-HEAP-INSERT(A, key)
 >
 > 收束：插入 = 扩一个哨兵叶子 + 一次单纯的上浮，代价 $O(\lg n)$ 全部花在那条长度为树高的路径上；真正省下的是代码路径数量，你不需要再写一个双向修补的插入版本。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **6.5-1**
 
@@ -192,7 +192,7 @@ The operation HEAP-DELETE(A, i) deletes the item in node $i$ from heap $A$. Give
 
 Give an $O(n \lg k)$-time algorithm to merge $k$ sorted lists into one sorted list, where $n$ is the total number of elements in all the input lists. (Hint: Use a min-heap for $k$-way merging.)
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这三道题合起来是一份宣言：priority queue（优先队列）是比 stack（栈）与 queue（队列）更原始的积木，线性结构只是它在 key（关键字）取值退化时的特例。6.5-7 要你亲手把这个退化做出来，6.5-8 要你补一个删除操作，6.5-9 则是后面十几章反复出现的引擎。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这三道题合起来是一份宣言：priority queue（优先队列）是比 stack（栈）与 queue（队列）更原始的积木，线性结构只是它在 key（关键字）取值退化时的特例。6.5-7 要你亲手把这个退化做出来，6.5-8 要你补一个删除操作，6.5-9 则是后面十几章反复出现的引擎。
 >
 > 6.5-7 的做法是给每个元素配一个单调的 time stamp（时间戳）当 key。实现 stack（栈）时让时间戳随插入严格递增，则最后压入者 key 最大，`EXTRACT-MAX` 取出的正是栈顶，后进先出自然成立；实现 queue（队列）时让时间戳递减，则最早入队者 key 最大，取出即队头，先进先出成立。代价也一目了然：本来是 $O(1)$ 的两个操作，现在都变成 $O(\lg n)$。你换到的不是速度，而是"一套代码同时扮演两种结构"的通用性——这正是优先队列值得单独成为 ADT（抽象数据类型）的理由。
 >
@@ -206,9 +206,9 @@ Give an $O(n \lg k)$-time algorithm to merge $k$ sorted lists into one sorted li
 >
 > 收束：这三道练习的真实分量不在技巧，而在于它们把"结构"还原成"操作"——只要你有一个能反复取最优的容器，栈、队列、删除、归并都只是它的调用序列。
 
-## Problems for Chapter 6（第 6 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 6（第 6 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 6-1 · Building a heap using insertion（用插入法建堆） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 6-1 · Building a heap using insertion（用插入法建堆） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 We can build a heap by repeatedly calling MAX-HEAP-INSERT to insert the elements into the heap. Consider the following variation on the BUILD-MAX-HEAP procedure:……（接下页）
 
@@ -232,7 +232,7 @@ a. Do the procedures BUILD-MAX-HEAP and BUILD-MAX-HEAP′ always create the same
 
 b. Show that in the worst case, BUILD-MAX-HEAP′ requires $\Theta(n \lg n)$ time to build an $n$-element heap.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这道题逼你正视一句话：同样的输出，可以有不同的代价。`BUILD-MAX-HEAP` 与 `BUILD-MAX-HEAP'` 都把同一个数组变成合法的 max-heap（最大堆），a 问却要你说清它们是否造出同一个堆；b 问则把这笔代价差算成一个完整的对数因子。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这道题逼你正视一句话：同样的输出，可以有不同的代价。`BUILD-MAX-HEAP` 与 `BUILD-MAX-HEAP'` 都把同一个数组变成合法的 max-heap（最大堆），a 问却要你说清它们是否造出同一个堆；b 问则把这笔代价差算成一个完整的对数因子。
 >
 > b 问的账本很清楚：`BUILD-MAX-HEAP'` 逐个调用 `MAX-HEAP-INSERT`，最坏输入是已按增序排好的数组——每个新元素都是当前最大值，于是每次插入都要从叶子一路浮到根。第 $k$ 个元素上浮的层数正好是它插入后所在的深度 $\lfloor \lg k \rfloor$，总代价精确等于 $\sum_{k=2}^{n} \lfloor \lg k \rfloor = (n+1)\lfloor \lg n \rfloor - 2^{\lfloor \lg n \rfloor + 1} + 2$，代 $n = 1024$ 得 $8204$，与 $n \lg n = 10240$ 同量级。
 >
@@ -248,7 +248,7 @@ b. Show that in the worst case, BUILD-MAX-HEAP′ requires $\Theta(n \lg n)$ tim
 >
 > 收束：`BUILD-MAX-HEAP` 的 $O(n)$ 不是技巧上的小聪明，而是"把代价记在高度上"这一分组方式的必然结果；换成把代价记在深度上，$n \lg n$ 立刻回来。
 
-### Problem 6-2 · Analysis of d-ary heaps（d 叉堆分析） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 6-2 · Analysis of d-ary heaps（d 叉堆分析） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 A $d$-ary heap is like a binary heap, but (with one possible exception) non-leaf nodes have $d$ children instead of 2 children.
 
@@ -262,7 +262,7 @@ d. Give an efficient implementation of INSERT in a $d$-ary max-heap. Analyze its
 
 e. Give an efficient implementation of INCREASE-KEY(A, i, k), which flags an error if $k < A[i]$, but otherwise sets $A[i] = k$ and then updates the $d$-ary max-heap structure appropriately. Analyze its running time in terms of $d$ and $n$.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> d 叉堆考的是你有没有真把"堆 = 完全 $d$ 叉树 + 序性质"这件事内化。题目四个小问看似各自独立，其实全部可以靠同一句话推完：数组下标给出一棵树，树高给出一条路径，路径长度就是一个操作的代价。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> d 叉堆考的是你有没有真把"堆 = 完全 $d$ 叉树 + 序性质"这件事内化。题目四个小问看似各自独立，其实全部可以靠同一句话推完：数组下标给出一棵树，树高给出一条路径，路径长度就是一个操作的代价。
 >
 > a 问的表示法：结点 $i$ 的孩子是 $d(i-1)+2$ 到 $d(i-1)+d+1$ 这连续 $d$ 个下标，父结点是 $\lfloor (i-2)/d \rfloor + 1$。验算 $d = 2$ 时它退化成熟悉的 $\lfloor i/2 \rfloor$；取 $d = 4$、$i = 1$，孩子应为 $2, 3, 4, 5$，公式给出 $4(0)+2$ 到 $4(0)+5$，正确。之所以父结点公式要减 $2$，是因为根结点没有父亲、占了一个额外的偏移量。
 >
@@ -282,7 +282,7 @@ e. Give an efficient implementation of INCREASE-KEY(A, i, k), which flags an err
 >
 > 收束：$d$ 叉堆是"代价在树高与每层宽度之间搬运"的教科书例子——你把 $\log_d n$ 压低，就必须在每层多付 $d$ 次比较，$d$ 不消除对数因子，只调整它的底与前面的常数；$d = n$ 时堆退化成一个线性扫描的数组，对数因子以最昂贵的方式被"消除"。
 
-### Problem 6-3 · Young tableaus（Young 氏矩阵） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 6-3 · Young tableaus（Young 氏矩阵） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 An $m \times n$ Young tableau is an $m \times n$ matrix such that the entries of each row are in sorted order from left to right and the entries of each column are in sorted order from top to bottom. Some of the entries of a Young tableau may be $\infty$, which we treat as nonexistent elements. Thus, a Young tableau can be used to hold $r \le mn$ finite numbers.
 
@@ -290,7 +290,7 @@ a. Draw a $4 \times 4$ Young tableau containing the elements $\{9, 16, 3, 2, 4, 
 
 b. Argue that an $m \times n$ Young tableau $Y$ is empty if $Y[1, 1] = \infty$. Argue that $Y$ is full (contains $mn$ elements) if $Y[m, n] < \infty$.……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Young tableau（Young 氏矩阵）把堆的树序换成了行列双单调：每行从左到右递增，每列从上到下递增。它不是堆的推广，而是把"一个方向上的偏序"换成"两个方向上的偏序"，代价与收益都由此而来。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Young tableau（Young 氏矩阵）把堆的树序换成了行列双单调：每行从左到右递增，每列从上到下递增。它不是堆的推广，而是把"一个方向上的偏序"换成"两个方向上的偏序"，代价与收益都由此而来。
 >
 > 定义里那句"某些元素可以是 $+\infty$，视作不存在的元素"是理解全局的钥匙。$+\infty$ 是一个吸收元：任何比较与它相遇都不会破坏单调性，因为"不小于任何数"这一条对一切有限值都成立。于是"未填满"与"已填满"可以用同一套单调性语言描述，不必为空格子写特例。
 >
@@ -329,7 +329,7 @@ e. Using no other sorting method as a subroutine, show how to use an $n \times n
 
 f. Give an $O(m + n)$-time algorithm to determine whether a given number is stored in a given $m \times n$ Young tableau.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> c 问与 f 问是同一条路径的两种写法，可以给它起个名字叫"阶梯下潜"：从右上角 $Y[1,n]$ 出发，当前元素比目标大就左移一列，比目标小就下移一行。整条路径像下楼梯，每走一步都永久排除一整行或一整列。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> c 问与 f 问是同一条路径的两种写法，可以给它起个名字叫"阶梯下潜"：从右上角 $Y[1,n]$ 出发，当前元素比目标大就左移一列，比目标小就下移一行。整条路径像下楼梯，每走一步都永久排除一整行或一整列。
 >
 > 为什么一次比较能排除一整条链？关键在两个方向单调的"方向相反"。站在 $(i,j)$：若 $Y[i,j] > x$，则该列中它下方的每个元素都不小于它、因而都大于 $x$，这一列从第 $i$ 行往下全部作废；若 $Y[i,j] < x$，则该行中它左侧的每个元素都不大于它、因而都小于 $x$，这一行从第 $j$ 列往左全部作废。两种情形合起来，每步恰好删掉一条 chain（链）。
 >
@@ -349,13 +349,13 @@ f. Give an $O(m + n)$-time algorithm to determine whether a given number is stor
 >
 > 收束：Young 氏矩阵这一组题的价值在于给出两个可复用的模板。其一是"沿两条链下潜、每步删一条链"的 `saddleback search`；其二是"用一个 $+\infty$ 洞在二维格子上滚动"的下沉与上浮，它们与堆的 `MAX-HEAPIFY`、`HEAP-INCREASE-KEY` 是一一对应的动作，只是把一维路径换成了二维阶梯。
 
-## Notes for Chapter 6（第 6 章注释） <span style="color:#2471a3;">**[reference]**</span>
+## Notes for Chapter 6（第 6 章注释） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 > <span style="color:#7f8c8d;">[note] 按规范，本章 notes（注释/参考文献）保留英文原文，不作翻译；文中受损的数学记号已按原书恢复。</span>
 
 The heapsort algorithm was invented by Williams [357], who also described how to implement a priority queue with a heap. The BUILD-MAX-HEAP procedure was suggested by Floyd [106].
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这两句话是堆的出生证明。我把能核实的部分留下，把传言剔掉：heapsort（堆排序）与 binary heap（二叉堆）出自 J. W. J. Williams 的 Algorithm 232，发表于 Communications of the ACM 第 7 卷第 6 期（1964 年 6 月），页码 347–348；他当时在英国伦敦的 Elliott Bros. 公司工作，思想形成于 1963 年前后。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这两句话是堆的出生证明。我把能核实的部分留下，把传言剔掉：heapsort（堆排序）与 binary heap（二叉堆）出自 J. W. J. Williams 的 Algorithm 232，发表于 Communications of the ACM 第 7 卷第 6 期（1964 年 6 月），页码 347–348；他当时在英国伦敦的 Elliott Bros. 公司工作，思想形成于 1963 年前后。
 >
 > 值得强调的不是年份，而是那篇短文同时给两样东西：一个排序算法，和一个可以独立使用的数据结构。此前的排序算法都把辅助结构当成私有细节，Williams 把"能反复取最大值的容器"单独拎出来描述，priority queue（优先队列）从此有了标准实现。NIST 的算法词典条目也是这么记的。
 >
@@ -395,13 +395,13 @@ An important special case of priority queues occurs when the sequence of EXTRACT
 
 > <span style="color:#7f8c8d;">CLRS Chapter 7 / §7.1, p.170</span>
 
-## Chapter 7（第 7 章）· Quicksort（快速排序） <span style="color:#2471a3;">**[section]**</span>
+## Chapter 7（第 7 章）· Quicksort（快速排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 quicksort（快速排序）算法的最坏情况 running time（运行时间）是 $\Theta(n^2)$——对一个含 $n$ 个数的 input array（输入数组）而言。尽管这个最坏情况的运行时间很慢，但 quicksort 往往仍是排序问题在实践中的最佳选择：它在平均情况下表现极为出色，其 expected running time（期望运行时间）是 $\Theta(n \lg n)$，而且隐藏在 $\Theta(n \lg n)$ 这个记号背后的 constant factors（常数因子）相当小。quicksort 还有另外两个优点：它采用 sort in place（原地排序）（见第 17 页），并且在 virtual-memory environments（虚拟存储环境）下也能工作得很好。
 
 Section 7.1 描述这个算法，以及 quicksort 用来对子数组做 partitioning（划分）的一个重要 subroutine（子程序）。由于 quicksort 的行为颇为复杂，我们先在 Section 7.2 中以直观的方式讨论它的性能，而把它的精确分析留到本章的末尾。Section 7.3 给出了一个使用 random sampling（随机取样）技术的 quicksort 版本。该算法具有良好的期望运行时间，而且没有任何特定的输入能够引发它的最坏情况行为。Section 7.4 分析了 randomized algorithm（随机化算法），证明它在最坏情况下需要 $\Theta(n^2)$ 时间，并且（在元素互异的假定下）其期望运行时间为 $O(n \lg n)$。
 
-### Section 7.1 · Description of quicksort（快速排序的描述） <span style="color:#2471a3;">**[section]**</span>
+### Section 7.1 · Description of quicksort（快速排序的描述） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 quicksort 与 merge sort（归并排序）一样，采用的也是 Section 2.3.1 中引入的 divide-and-conquer paradigm（分治范式）。下面是对一个典型 subarray（子数组）$A[p .. r]$ 排序的三步 divide-and-conquer process（分治过程）：
 
@@ -409,7 +409,7 @@ quicksort 与 merge sort（归并排序）一样，采用的也是 Section 2.3.1
 
 **Conquer（解决）：** 通过对 $A[p .. q-1]$ 和 $A[q+1 .. r]$ 递归调用 quicksort，把这两个子数组分别排序。……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 第 170 页开篇这段话说了一件反直觉的事：quicksort（快速排序）的最坏情况是 $\Theta(n^{2})$，比 heapsort（堆排序）的 $\Theta(n \lg n)$ 差，可实践中它常常是最快的通用排序。答案不在渐近记号里，而在三处常数级的细节上，以及一处结构性的取舍上。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 第 170 页开篇这段话说了一件反直觉的事：quicksort（快速排序）的最坏情况是 $\Theta(n^{2})$，比 heapsort（堆排序）的 $\Theta(n \lg n)$ 差，可实践中它常常是最快的通用排序。答案不在渐近记号里，而在三处常数级的细节上，以及一处结构性的取舍上。
 >
 > 先说取舍。归并排序与快速排序都是 divide-and-conquer（分治）：把数组切开、递归排好、再拼起来。区别在于重活放在哪一步。归并的"分"是平凡的（中点一劈），"合"要苦干 $\Theta(n)$，而且必须有第二块缓冲区；快排恰好相反，划分时苦干 $\Theta(n)$，但两个子数组各自有序之后，整体自动有序，"合"是免费的、不需要任何动作。
 >
@@ -448,7 +448,7 @@ QUICKSORT(A, p, r)
 
 要对整个数组 $A$ 排序，初始调用为 QUICKSORT(A, 1, A.length)。
 
-#### Partitioning the array（数组的划分） <span style="color:#2471a3;">**[section]**</span>
+#### Partitioning the array（数组的划分） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 这个算法的关键是 PARTITION 过程，它对 subarray（子数组）$A[p .. r]$ 进行 in-place（原地）的重新排列：
 
@@ -474,7 +474,7 @@ Figure 7.1（图 7.1）展示了 PARTITION 在一个 8 元素数组上的工作�
 
 ……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> `PARTITION` 的 loop invariant（循环不变式）描述的是四个区域而不是两个，这一点值得停下来想清楚：$A[p..i]$ 放已确认不大于 $x$ 的元素，$A[i+1..j-1]$ 放已确认大于 $x$ 的元素，$A[j..r-1]$ 是尚未检视的未知区，$A[r]$ 是 pivot element（主元）本身。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> `PARTITION` 的 loop invariant（循环不变式）描述的是四个区域而不是两个，这一点值得停下来想清楚：$A[p..i]$ 放已确认不大于 $x$ 的元素，$A[i+1..j-1]$ 放已确认大于 $x$ 的元素，$A[j..r-1]$ 是尚未检视的未知区，$A[r]$ 是 pivot element（主元）本身。
 >
 > 两个指针的分工是这套机制的骨架：$j$ 是探路者，每轮无条件前移一格，把未知区最左边那个元素"消费"掉；$i$ 是边界记录者，只在发现一个不大于 $x$ 的元素时才前移一格。于是 $i$ 永远指向"不大于 $x$ 区域"的最后一个位置，循环结束时 $A[i+1]$ 正是"大于 $x$ 区域"的最左元素，最后一步交换 `A[i+1]` 与 `A[r]` 就能把主元恰好嵌进两个区域中间。
 >
@@ -584,7 +584,7 @@ PARTITION 的最后两行收尾工作是这样的：把 pivot element（主元�
 
 PARTITION 在子数组 $A[p..r]$ 上的 running time（运行时间）为 $\Theta(n)$，其中 $n = r - p + 1$（见 Exercise 7.1-3）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这段不变式论证里最需要盯住的是 Maintenance（保持）的第二种情况：当 $A[j] \le x$ 时，循环递增 $i$、交换 $A[i]$ 与 $A[j]$、再递增 $j$；交换之后要成立的是 $A[j-1] > x$。这一步并不是"看上去显然"，它是被不变式本身保证的。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段不变式论证里最需要盯住的是 Maintenance（保持）的第二种情况：当 $A[j] \le x$ 时，循环递增 $i$、交换 $A[i]$ 与 $A[j]$、再递增 $j$；交换之后要成立的是 $A[j-1] > x$。这一步并不是"看上去显然"，它是被不变式本身保证的。
 >
 > 把交换看清楚。执行交换前，$i$ 是"不大于 $x$ 区域"的右端，所以 $A[i+1]$ 是"大于 $x$ 区域"的最左元素；交换把 $A[i+1]$ 搬到 $A[j-1]$ 的位置上。如果"大于 $x$ 区域"非空，那么这个被搬过去的元素按不变式的第二条本来就大于 $x$，于是 $A[j-1] > x$ 立刻成立。
 >
@@ -604,7 +604,7 @@ PARTITION 在子数组 $A[p..r]$ 上的 running time（运行时间）为 $\Thet
 >
 > 收束：$A[j-1] > x$ 这条细节是整段证明的承重点——它告诉你"继承"从哪来。看懂了它，循环不变式就不再是背下来的三段模板，而是可以随时自己重写的一件工具。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **7.1-1**
 
@@ -643,7 +643,7 @@ Give a brief argument that the running time of PARTITION on a subarray of size $
 
 How would you modify QUICKSORT to sort into nonincreasing order?
 
-### Section 7.2 · Performance of quicksort（快速排序的性能） <span style="color:#2471a3;">**[section]**</span>
+### Section 7.2 · Performance of quicksort（快速排序的性能） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 quicksort 的 running time（运行时间）取决于 partitioning（划分）是 balanced（平衡的）还是 unbalanced（不平衡的），而这又取决于划分时使用了哪些元素。如果划分是平衡的，该算法的运行速度就渐近地与 merge……（接下页）
 
@@ -656,7 +656,7 @@ quicksort 的 running time（运行时间）取决于 partitioning（划分）�
 
 （接上页）sort（归并排序）一样快。然而，如果划分是不平衡的，它可能运行得渐近地如 insertion sort（插入排序）一样慢。在本节中，我们将以非形式的方式考察 quicksort 在平衡划分与不平衡划分这两种假定下的性能表现。
 
-#### Worst-case partitioning（最坏情况划分） <span style="color:#2471a3;">**[section]**</span>
+#### Worst-case partitioning（最坏情况划分） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 quicksort 的 worst-case behavior（最坏情况行为）发生在 partitioning routine（划分例程）产生一个包含 $n-1$ 个元素的 subproblem（子问题）和一个包含 $0$ 个元素的子问题的时候。（我们将在 Section 7.4.1 中证明这一论断。）让我们假定这种不平衡划分出现在每一次 recursive call（递归调用）中。划分本身需要 $\Theta(n)$ 时间。由于对大小为 $0$ 的数组进行的递归调用直接返回，故 $T(0) = \Theta(1)$，于是运行时间的 recurrence（递归式）为
 
@@ -671,7 +671,7 @@ T(n) &= T(n-1) + T(0) + \Theta(n) \\
 
 于是，如果在该算法的每一递归层上划分都是极不平衡的，运行时间就是 $\Theta(n^2)$。因此，quicksort 最坏情况运行时间并不比插入排序更好。此外，$\Theta(n^2)$ 的运行时间出现在输入数组已经完全排好序的情况——这是一种常见情形，而插入排序在这种情形下恰好在 $O(n)$ 时间内运行。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 最坏情况出现在划分产生 $n-1$ 与 $0$ 两个子问题的时候。`PARTITION` 固定取 $A[r]$ 当 pivot element（主元），于是"输入已经升序"这件在工程中极其常见的事，恰好把最坏情况兑现出来：每层的 $A[r]$ 都是当前子数组的最大值，所有元素都不大于它，划分结果退化成"$n-1$ 个元素"加"一个空"。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 最坏情况出现在划分产生 $n-1$ 与 $0$ 两个子问题的时候。`PARTITION` 固定取 $A[r]$ 当 pivot element（主元），于是"输入已经升序"这件在工程中极其常见的事，恰好把最坏情况兑现出来：每层的 $A[r]$ 都是当前子数组的最大值，所有元素都不大于它，划分结果退化成"$n-1$ 个元素"加"一个空"。
 >
 > 递归然后写成 $T(n) = T(n-1) + T(0) + \Theta(n) = T(n-1) + \Theta(n)$：规模每次只减一，而划分照旧收 $\Theta(n)$。把每层代价加起来就是算术级数 $n + (n-1) + \cdots + 1 = n(n+1)/2$。$n = 1000$ 时是 $500500$ 次比较，而 $n \lg n \approx 9966$，相差约 $50$ 倍；$n = 10^{5}$ 时相差约 $5000$ 倍。
 >
@@ -691,7 +691,7 @@ T(n) &= T(n-1) + T(0) + \Theta(n) \\
 >
 > 收束：已排序输入最慢，是"固定主元加单侧划分"这个组合的直接后果，不是快速排序的固有属性。7.3 节的随机化正是把这条确定性缺陷换成一次概率极低的事故；Exercise 7.2-4 让你拿插入排序与它赛跑，赛的正是"几乎有序"这一类输入。
 
-#### Best-case partitioning（最好情况划分） <span style="color:#2471a3;">**[section]**</span>
+#### Best-case partitioning（最好情况划分） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在尽可能最平均的 split（分割）中，PARTITION 产生两个子问题，每一个的规模都不超过 $n/2$，因为一个的规模是 $\lfloor n/2 \rfloor$，另一个的规模是 $\lceil n/2 \rceil - 1$。在这种情况下，quicksort 运行得快得多。此时运行时间的递归式为
 
@@ -701,7 +701,7 @@ T(n) = 2T(n/2) + \Theta(n),
 
 其中我们容忍了一定的 sloppiness（不严谨）：既忽略了 floor（下取整）与 ceiling（上取整），也减去了 $1$。根据 master theorem（主方法）的情形 2（Theorem 4.1），该递归式的解为 $T(n) = \Theta(n \lg n)$。通过在递归的每一层上都均等地平衡划分的两侧，我们得到了一个渐近意义上更快的算法。
 
-#### Balanced partitioning（平衡划分） <span style="color:#2471a3;">**[section]**</span>
+#### Balanced partitioning（平衡划分） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 quicksort 的 average-case running time（平均情况运行时间）更加接近最好情况而非最坏情况——Section 7.4 中的分析将展示这一点。理解其中缘由的关键，在于理解划分的平衡程度是如何反映在刻画运行时间的递归式之中的。
 
@@ -737,7 +737,7 @@ T(n) = T(9n/10) + T(n/10) + cn,
 
 其中我们显式地写出了隐藏在 $\Theta(n)$ 项中的常数 $c$。图 7.4 展示了该递归式的递归树。注意，递归树的每一层的代价都是 $cn$，直到递归在深度 $\log_{10} n = \Theta(\lg n)$ 处达到 boundary condition（边界条件）为止，此后各层的代价至多为 $cn$。递归在深度 $\log_{10/9} n = \Theta(\lg n)$ 处终止。因此，quicksort 的总代价是 $O(n \lg n)$。于是，即便在递归的每一层上都以 9 比 1 的比例分割——直观上这似乎相当不平衡——quicksort 的运行时间也是 $O(n \lg n)$：渐近意义上与从正中间分开的分割完全一样。事实上，即使是 99 比 1 的分割，得到的运行时间也是 $O(n \lg n)$。进一步说，任何具有 constant proportionality（常数比例）的分割都会产生一棵深度为 $\Theta(\lg n)$ 的递归树，且每层代价为 $O(n)$。因此，只要分割具有常数比例，运行时间就是 $O(n \lg n)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这段论证悄悄做了一次视角转换：不再追问"递归树有多少层、每层省了多少"，而是问"代价被谁吃掉了"。9 比 1 的分割乍看很不平衡，可它给出的答案与从正中间切开完全同阶。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段论证悄悄做了一次视角转换：不再追问"递归树有多少层、每层省了多少"，而是问"代价被谁吃掉了"。9 比 1 的分割乍看很不平衡，可它给出的答案与从正中间切开完全同阶。
 >
 > 机制是这样展开的。递归式为 $T(n) = T(9n/10) + T(n/10) + c n$，其中显式写出的 $c n$ 是划分代价。在树的第 $d$ 层，各结点的规模之和不超过 $n$，因为 $9/10 + 1/10 = 1$；所以只要这一层的所有结点都还在递归（没触到边界条件），该层总代价就是 $c n$，与层的深浅无关。
 >
@@ -782,13 +782,13 @@ T(n) = T(9n/10) + T(n/10) + cn,
 
 **Figure 7.5（图 7.5）** (a) quicksort 递归树的两层。根结点处划分的代价为 $n$，产生一个 "bad" split（坏分割）：两个规模分别为 $0$ 和 $n-1$ 的子数组。规模为 $n-1$ 的子数组的划分代价为 $n-1$，产生一个 "good" split（好分割）：规模分别为 $(n-1)/2 - 1$ 和 $(n-1)/2$ 的子数组。(b) 递归树中非常平衡的一层。在这两个部分中，以椭圆形阴影标出的子问题的划分代价都是 $\Theta(n)$。然而 (a) 中尚待求解的子问题（以方形阴影标出）并不大于 (b) 中对应的尚待求解的子问题。
 
-#### Intuition for the average case（平均情况的直观认识） <span style="color:#2471a3;">**[section]**</span>
+#### Intuition for the average case（平均情况的直观认识） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 为了对 quicksort 的 randomized behavior（随机化行为）建立一个清晰的认识，我们必须对"预期会在怎样的频率上遇到各种输入"做出假设。quicksort 的行为取决于作为输入给出的数组元素中值的 relative ordering（相对次序），而不取决于数组中的具体值。正如 Section 5.2 中对 hiring problem（雇用问题）的概率分析那样，我们暂时假定输入数的所有 permutation（排列）都是等可能的。
 
 当我们在一个随机输入数组上运行 quicksort 时，划分极不可能在每一层都以相同的方式发生，而我们此前的非正式分析却做了这样的假定。我们预期某些分割会相当平衡，而另一些则会相当不平衡。例如，Exercise 7.2-6 要求你证明：大约 80% 的时间 PARTITION 产生比 9 比 1 更平衡的分割，大约 20% 的时间它产生比 9 比 1 更不平衡的分割。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这里悄悄立起了一个概率模型，值得用第一性原理拆开：我们凭什么可以假定"输入的所有排列等可能"？先看这个假设为什么是允许的，再看它强在哪、弱在哪。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这里悄悄立起了一个概率模型，值得用第一性原理拆开：我们凭什么可以假定"输入的所有排列等可能"？先看这个假设为什么是允许的，再看它强在哪、弱在哪。
 >
 > 第一步是化简：快速排序的行为只取决于元素的 relative ordering（相对次序），不取决于具体数值。`PARTITION` 只做比较、从不看数值的绝对大小，所以把数组里每个元素都换成 $2x_i$、或换成它的排名，运行轨迹分毫不动。用 6.042J 的语言说，输入空间被"保序变换"这个等价关系商掉了，剩下的自由度只有排列，共 $n!$ 个等价类。
 >
@@ -821,7 +821,7 @@ T(n) = T(9n/10) + T(n/10) + cn,
 
 我们将在 Section 7.4.2 中对一个 randomized version（随机化版本）的 quicksort 的 expected running time（期望运行时间）给出严格的分析。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 本节最重要的一句话是"坏分割的代价可以被好分割吸收"，其余段落都是它的展开。先把机制拆开：坏分割本身并没有浪费时间，它买到了一层进展。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 本节最重要的一句话是"坏分割的代价可以被好分割吸收"，其余段落都是它的展开。先把机制拆开：坏分割本身并没有浪费时间，它买到了一层进展。
 >
 > 看连续两层的账。根结点处划分付 $n$ 的代价，产生规模 $n-1$ 与 $0$ 两个子问题——这是最坏情况。紧接着在规模 $n-1$ 的那个子问题上做一次最好情况的划分，付 $n-1$ 的代价，产生规模 $(n-1)/2-1$ 与 $(n-1)/2$ 两个子问题。两层合计付出 $\Theta(n) + \Theta(n-1) = \Theta(n)$。
 >
@@ -843,7 +843,7 @@ T(n) = T(9n/10) + T(n/10) + cn,
 >
 > 收束：坏分割与好分割交替时，快速排序的 running time（运行时间）与只有好分割时同阶，只是常数更大。这句话既是直觉，也是后面精确分析要兑现的承诺。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **7.2-1**
 
@@ -865,7 +865,7 @@ Banks often record transactions on an account in order of the times of the trans
 
 Suppose that the splits at every level of quicksort are in the proportion $1 - \alpha$ to $\alpha$, where $0 < \alpha \le 1/2$ is a constant. Show that the minimum depth of a leaf in the recursion tree is approximately $-\lg n / \lg \alpha$ and the maximum depth is approximately $-\lg n / \lg(1 - \alpha)$. (Don't worry about integer round-off.)……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 7.2-5 的两个深度公式是"按比例衰减的递归树"这一模板的精确版本，值得背下来，也要会现场推。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 7.2-5 的两个深度公式是"按比例衰减的递归树"这一模板的精确版本，值得背下来，也要会现场推。
 >
 > 推导只有一步。若每层都按 $1-\alpha$ 比 $\alpha$ 分割（$0 < \alpha \le 1/2$），那么沿"较小那一侧"往下走，规模每层乘 $\alpha$，从 $n$ 衰减到常数需要 $d$ 满足 $\alpha^{d} n = 1$，即 $d = \log_{1/\alpha} n = -\lg n / \lg \alpha$ 层，这是最浅的叶子；沿"较大那一侧"往下走，规模每层乘 $1-\alpha$，得 $d = -\lg n / \lg(1-\alpha)$ 层，这是最深的叶子。
 >
@@ -908,7 +908,7 @@ Suppose that the splits at every level of quicksort are in the proportion $1 - \
 
 Argue that for any constant $0 < \alpha \le 1/2$, the probability is approximately $1 - 2\alpha$ that on a random input array, PARTITION produces a split more balanced than $1 - \alpha$ to $\alpha$.
 
-### Section 7.3 · A randomized version of quicksort（快速排序的随机化版本） <span style="color:#2471a3;">**[section]**</span>
+### Section 7.3 · A randomized version of quicksort（快速排序的随机化版本） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在探索 quicksort 的 average-case behavior（平均情况行为）时，我们做了一个假设：输入数的所有排列都是等可能的。然而在工程实践中，我们不能总是指望这个假设成立。（见 Exercise 7.2-4。）正如 Section 5.3 中所看到的，我们有时可以给一个 algorithm（算法）加入 randomization（随机化），以便在所有输入上都获得良好的 expected performance（期望性能）。许多人把由此得到的 randomized version of quicksort（快速排序的随机化版本）视为对足够大的输入而言 sorting algorithm of choice（首选的排序算法）。
 
@@ -935,7 +935,7 @@ RANDOMIZED-QUICKSORT(A, p, r)
 
 我们将在下一节中分析这个算法。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 随机化的落脚点小得惊人：`RANDOMIZED-PARTITION` 只是在划分之前多做两件事——在 $A[p..r]$ 里均匀随机取一个下标，把它与 $A[r]$ 交换，然后照旧调用 `PARTITION`。整个算法的其余部分一个字都没改。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 随机化的落脚点小得惊人：`RANDOMIZED-PARTITION` 只是在划分之前多做两件事——在 $A[p..r]$ 里均匀随机取一个下标，把它与 $A[r]$ 交换，然后照旧调用 `PARTITION`。整个算法的其余部分一个字都没改。
 >
 > 机制上要看清"随机的是谁"。原版里主元由数据决定（固定取最右元素），随机化后主元由随机数发生器决定，与数据的排列无关。于是"存在一个固定数组让算法必然退化"这件事不再可能：任何具体的输入都可能被抽到好主元，也都可能被抽到坏主元。
 >
@@ -962,7 +962,7 @@ RANDOMIZED-QUICKSORT(A, p, r)
 
 > <span style="color:#7f8c8d;">CLRS Exercises 7.3-1~2 + §7.4, p.180</span>
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **7.3-1**
 
@@ -972,11 +972,11 @@ Why do we analyze the expected running time of a randomized algorithm and not it
 
 When RANDOMIZED-QUICKSORT runs, how many calls are made to the random-number generator RANDOM in the worst case? How about in the best case? Give your answer in terms of $\Theta$-notation.
 
-### Section 7.4 · Analysis of quicksort（快速排序的分析） <span style="color:#2471a3;">**[section]**</span>
+### Section 7.4 · Analysis of quicksort（快速排序的分析） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 Section 7.2 为 quicksort 的 worst-case behavior（最坏情况行为）以及"我们为何预期它运行得快"提供了一些直观认识。在本节中，我们将更严格地分析 quicksort 的行为。我们首先进行 worst-case analysis（最坏情况分析）——它既适用于 QUICKSORT 也适用于 RANDOMIZED-QUICKSORT——最后以对 RANDOMIZED-QUICKSORT 的 expected running time（期望运行时间）的分析作结。
 
-#### 7.4.1 Worst-case analysis（最坏情况分析） <span style="color:#2471a3;">**[section]**</span>
+#### 7.4.1 Worst-case analysis（最坏情况分析） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们在 Section 7.2 中看到，quicksort 中每一递归层上的最坏情况分割产生 $\Theta(n^2)$ 的运行时间；直观上，这就是该算法的最坏情况运行时间。我们现在证明这一论断。
 
@@ -997,7 +997,7 @@ T(n) &\le \max_{0 \le q \le n-1} \left( cq^2 + c(n-q-1)^2 \right) + \Theta(n) \\
 
 表达式 $q^2 + (n-q-1)^2$ 在参数的取值范围 $0 \le q \le n-1$ 上的某端点处取得最大值。为验证这一论断，注意该表达式关于 $q$ 的二阶导数为正（见 Exercise 7.4-3）。这一……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 递归式 (7.1) 里的 $\max$ 是"内建对手"的记号：我们不预设任何具体输入，而是想象一个 adversary（对手）在每一层递归替我们挑出最能拖慢算法的划分点 $q$，最坏情况就是这场博弈的估值。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 递归式 (7.1) 里的 $\max$ 是"内建对手"的记号：我们不预设任何具体输入，而是想象一个 adversary（对手）在每一层递归替我们挑出最能拖慢算法的划分点 $q$，最坏情况就是这场博弈的估值。
 >
 > 把量词摆清楚是理解一切的关键。最坏情况时间可以写成对输入的取上确界：$T(n) = \sup_{x} T(x)$；而划分点 $q$ 完全由输入决定，能取到 $0$ 到 $n-1$ 的任何值，所以对输入的 $\sup$ 就化成对 $q$ 的 $\max$，于是有 $T(n) = \max_{0 \le q \le n-1}(T(q) + T(n-q-1)) + \Theta(n)$。
 >
@@ -1039,7 +1039,7 @@ T(n) &\le cn^2 - c(2n - 1) + \Theta(n) \\
 
 因为我们可以把常数 $c$ 选得足够大，使得 $c(2n-1)$ 项支配 $\Theta(n)$ 项。于是，$T(n) = O(n^2)$。我们在 Section 7.2 中看到过 quicksort 耗费 $\Omega(n^2)$ 时间的一个具体情况：划分不平衡的时候。另外，Exercise 7.4-1 要求你证明递归式 (7.1) 有一个解 $T(n) = \Omega(n^2)$。因此，quicksort 的（最坏情况）运行时间为 $\Theta(n^2)$。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页藏着一个值得命名的论证模板，可称为「凸性端点极大化」：在"两端之和固定"的约束下，平方和这类凸函数在端点取最大、在等分点取最小。以后凡是遇到"总和固定、比较平方和"的场合，先把这个恒等式写出来。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页藏着一个值得命名的论证模板，可称为「凸性端点极大化」：在"两端之和固定"的约束下，平方和这类凸函数在端点取最大、在等分点取最小。以后凡是遇到"总和固定、比较平方和"的场合，先把这个恒等式写出来。
 >
 > 代数一眼看穿。令两端为 $a$ 与 $b$，则 $a^{2} + b^{2} = (a+b)^{2} - 2ab$。固定和 $a+b = s$ 时，$a^{2} + b^{2}$ 随 $ab$ 反向变化；而 $ab$ 在 $a = b$ 处取最大、在端点处趋零。于是平方和在 $a = b$ 处最小、在端点处最大。在本节的约束里 $a+b = n-1$，所以最大值是 $(n-1)^{2}$，最小值是 $(n-1)^{2}/2$。
 >
@@ -1061,11 +1061,11 @@ T(n) &\le cn^2 - c(2n - 1) + \Theta(n) \\
 >
 > 收束：看到"固定总和、比较平方和"，先写 $(a+b)^{2} - 2ab$，极值立刻现形；这条模板在分析最坏情况、估计方差、设计损失函数时都会反复出现。
 
-#### 7.4.2 Expected running time（期望运行时间） <span style="color:#2471a3;">**[section]**</span>
+#### 7.4.2 Expected running time（期望运行时间） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们已经见过 RANDOMIZED-QUICKSORT 的 expected running time（期望运行时间）为 $O(n \lg n)$ 背后的直观理由：如果在递归的每一层中，RANDOMIZED-PARTITION 所诱导的分割都把某个 constant fraction（常数比例）的元素放到分割的某一侧，那么 recursion tree（递归树）的深度就是 $\Theta(\lg n)$，且每一层上执行 $O(n)$ 的工作量。即便我们在这些层之间再加上若干新的层，且其分割是可能的最不平衡分割，总时间仍保持为 $O(n \lg n)$。我们可以精确地分析 RANDOMIZED-QUICKSORT 的期望运行时间：首先理解划分过程是如何运作的，然后利用这一理解推导出期望运行时间的 $O(n \lg n)$ 界。这一期望运行时间的 upper bound（上界），与我们在 Section 7.2 中见到的 $\Theta(n \lg n)$ 的最好情况界相结合，给出 $\Theta(n \lg n)$ 的期望运行时间。我们在全节中都假定被排序的各元素的值是 distinct（互异的）。
 
-#### Running time and comparisons（运行时间与比较） <span style="color:#2471a3;">**[section]**</span>
+#### Running time and comparisons（运行时间与比较） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 QUICKSORT 与 RANDOMIZED-QUICKSORT 这两个过程只在如何选取 pivot element（主元元素）上有所不同；在所有其他方面它们都是一样的。因此，我们可以这样来组织对 RANDOMIZED-QUICKSORT 的分析：讨论 QUICKSORT 与 PARTITION 这两个过程，但附带一个假设——主元元素是从传给 RANDOMIZED-PARTITION 的子数组中随机选取的。
 
@@ -1080,11 +1080,11 @@ QUICKSORT 的运行时间由花费在 PARTITION 过程中的时间所支配。�
 
 （接上页）如果我们能够统计出第 4 行被执行的总次数，我们就能够界定在 QUICKSORT 的整个执行期间花费在该 for 循环中的总时间。
 
-#### Lemma 7.1（引理 7.1） <span style="color:#2471a3;">**[lemma]**</span>
+#### Lemma 7.1（引理 7.1） <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 令 $X$ 是在 QUICKSORT 对一个含 $n$ 个元素的数组的整个执行过程中，PARTITION 的第 4 行所执行的 comparisons（比较）次数。那么 QUICKSORT 的 running time（运行时间）为 $O(n + X)$。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  根据上面的讨论，该算法对 PARTITION 的调用至多有 $n$ 次，其中每一次调用都先做常数量的工作，然后执行 for 循环若干次。for 循环的每一次迭代都执行第 4 行。
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  根据上面的讨论，该算法对 PARTITION 的调用至多有 $n$ 次，其中每一次调用都先做常数量的工作，然后执行 for 循环若干次。for 循环的每一次迭代都执行第 4 行。
 
 因此，我们的目标是计算 $X$，即在所有对 PARTITION 的调用中执行的比较总数。我们并不试图分析每一次对 PARTITION 的调用中执行了多少次比较；相反，我们将推导出比较总数的一个总体上的界。为此，我们必须理解算法何时比较数组中的两个元素、何时不比较。为便于分析，我们把数组 $A$ 的元素重命名为 $z_1, z_2, \ldots, z_n$，其中 $z_i$ 是第 $i$ 小的元素。我们还定义集合 $Z_{ij} = \{ z_i, z_{i+1}, \ldots, z_j \}$ 为介于 $z_i$ 与 $z_j$ 之间（含端点）的元素集合。
 
@@ -1110,7 +1110,7 @@ X = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} X_{ij}.
 
 ……（接下页，期望的推导在第 183 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 全章期望分析能成立，枢纽是一句话：每一对元素至多被比较一次。这句话为什么成立，要看 `PARTITION` 的结构——某个元素要么被选为主元（一经定序、永久退场），要么与主元比较之后被分到某一侧，此后与另一侧的元素再也不会见面。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 全章期望分析能成立，枢纽是一句话：每一对元素至多被比较一次。这句话为什么成立，要看 `PARTITION` 的结构——某个元素要么被选为主元（一经定序、永久退场），要么与主元比较之后被分到某一侧，此后与另一侧的元素再也不会见面。
 >
 > 把"永不再见"说清：一次划分之后，左子数组的所有元素都不大于主元，右子数组的所有元素都大于主元；两个不同子数组里的元素在后续递归中属于互不相交的子问题，不会再被放进同一个 `PARTITION`。所以只要一对元素被分开过一次，它们的比较历史就永久结束了。
 >
@@ -1167,7 +1167,7 @@ X = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} X_{ij}.
 
 ……（接下页，式 (7.2) 与 (7.3) 的合并及求和估计在第 184 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 式 (7.3) 是整个期望分析的点睛之笔：它把"两个元素是否被比较"这个全局事件，归结为"$Z_{ij}$ 里第一个被选为主元的是谁"这个局部事件。归约一旦成立，概率就只剩数数。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 式 (7.3) 是整个期望分析的点睛之笔：它把"两个元素是否被比较"这个全局事件，归结为"$Z_{ij}$ 里第一个被选为主元的是谁"这个局部事件。归约一旦成立，概率就只剩数数。
 >
 > 先看归约为什么合法。在 $Z_{ij}$ 中的任何元素被选为主元之前，整个集合 $Z_{ij}$ 都还处在同一个划分里——因为它们之间没有别的主元把它们切开。所以"第一个从 $Z_{ij}$ 里被选出的主元"这个概念有定义，而且此时 $Z_{ij}$ 的每个元素都等可能地成为那个第一名。
 >
@@ -1218,7 +1218,7 @@ X = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} X_{ij}.
 
 于是我们得出结论：使用 RANDOMIZED-PARTITION 时，当元素值互不相同，quicksort 的 expected running time（期望运行时间）为 $O(n \lg n)$。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **7.4-1**
 
@@ -1244,7 +1244,7 @@ Show that RANDOMIZED-QUICKSORT's expected running time is $\Omega(n \lg n)$.
 
 ……（接下页，习题 7.4-5~6 与 Problems 在第 185 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 式 (7.4) 的三步变换值得逐步拆开，因为它是一个可以复用的"求和标准化"模板：先换元对齐下标，再放宽被加项，最后利用内层和与外层变量无关。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 式 (7.4) 的三步变换值得逐步拆开，因为它是一个可以复用的"求和标准化"模板：先换元对齐下标，再放宽被加项，最后利用内层和与外层变量无关。
 >
 > 第一步是变量替换。原式是双重和，内层起点随 $i$ 变化，直接估计很别扭；令 $k = j-i$，$j$ 从 $i+1$ 走到 $n$ 对应 $k$ 从 $1$ 走到 $n-i$，内层变成 $\sum_{k=1}^{n-i} 2/(k+1)$。下标对齐之后，被加项里不再出现 $i$。
 >
@@ -1287,9 +1287,9 @@ We can improve the running time of quicksort in practice by taking advantage of 
 
 Consider modifying the PARTITION procedure by randomly picking three elements from array $A$ and partitioning about their median (the middle value of the three elements). Approximate the probability of getting at worst an $\alpha$-to-$(1-\alpha)$ split, as a function of $\alpha$ in the range $0 < \alpha < 1$.
 
-## Problems for Chapter 7（第 7 章的问题） <span style="color:#2471a3;">**[problem]**</span>
+## Problems for Chapter 7（第 7 章的问题） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
-### Problem 7-1 · Hoare partition correctness（Hoare 划分的正确性） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 7-1 · Hoare partition correctness（Hoare 划分的正确性） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 The version of PARTITION given in this chapter is not the original partitioning algorithm. Here is the original partition algorithm, which is due to C. A. R. Hoare:
 
@@ -1314,7 +1314,7 @@ a. Demonstrate the operation of HOARE-PARTITION on the array $A = \langle 13, 19
 
 ……（接下页，Problem 7-1 的 b–e 小问在第 186 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 先说这条注要解决的设计问题：HOARE-PARTITION 与本章 Lomuto 版 PARTITION 的差别不在谁更快，而在分区不变式的形状——Lomuto 版有一个主元的最终位置，Hoare 版没有。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 先说这条注要解决的设计问题：HOARE-PARTITION 与本章 Lomuto 版 PARTITION 的差别不在谁更快，而在分区不变式的形状——Lomuto 版有一个主元的最终位置，Hoare 版没有。
 >
 > Lomuto 版维护三段不变式：A[p..i] 中每个元素都 ≤ 主元值、A[i+1..j-1] 中每个元素都 > 主元值、A[r] 恰好是主元本身；循环结束时把 A[i+1] 与 A[r] 交换，主元便落到最终位置 q，于是 q 既不属于左子问题也不属于右子问题，递归必须在 A[p..q-1] 与 A[q+1..r] 上各做一次。Hoare 版把主元只当一把标尺：令 x = A[p]，i 从 p-1 出发向右、j 从 r+1 出发向左，两个 repeat 循环各自先移动一步再判断，直到 A[j] ≤ x 与 A[i] ≥ x 才停下；当 i < j 就交换这两个站错边的元素，当 i ≥ j 就返回 j。返回值 j 只是左右两块的分界线，主元值本身可能早已被换到右半区，因此它不需要、也无法归位。
 >
@@ -1351,7 +1351,7 @@ The PARTITION procedure in Section 7.1 separates the pivot value (originally in 
 
 e. Rewrite the QUICKSORT procedure to use HOARE-PARTITION.
 
-### Problem 7-2 · Quicksort with equal element values（元素取值相等时的快速排序） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 7-2 · Quicksort with equal element values（元素取值相等时的快速排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 The analysis of the expected running time of randomized quicksort in Section 7.4.2 assumes that all element values are distinct. In this problem, we examine what happens when they are not.
 
@@ -1367,7 +1367,7 @@ Like PARTITION, your PARTITION′ procedure should take $\Theta(r - p)$ time.
 
 c. Modify the RANDOMIZED-PARTITION procedure to call PARTITION′, and name the new procedure RANDOMIZED-PARTITION′. Then modify the QUICKSORT procedure to produce a procedure QUICKSORT′(A, p, r) that calls ……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 本题要回答的是一个假设的边界：7.4.2 节的期望分析为什么必须先假定元素互不相同，去掉这条假设后分析要怎么改。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 本题要回答的是一个假设的边界：7.4.2 节的期望分析为什么必须先假定元素互不相同，去掉这条假设后分析要怎么改。
 >
 > 机制上，退化来自 Lomuto 版 PARTITION 的比较方向。它把 A[j] ≤ x 的元素都往左边搬，而所有元素都等于 x 时这个条件永远成立，于是 i 每一步都自增、每次都在交换，循环结束时 q = r，切出的子问题规模是 0 与 n-1。递推变成 T(n) = T(n-1) + (n-1)，解出 T(n) = n(n-1)/2。更关键的是随机化救不了：随机选主元仍会选到某个等于全部元素的值，划分依旧是 0 与 n-1，期望与最坏同为 Θ(n²)。随机化能打散的是元素互异时的极端次序，打不散值本身的重复。
 >
@@ -1394,7 +1394,7 @@ c. Modify the RANDOMIZED-PARTITION procedure to call PARTITION′, and name the 
 
 d. Using QUICKSORT′, how would you adjust the analysis in Section 7.4.2 to avoid the assumption that all elements are distinct?
 
-### Problem 7-3 · Alternative quicksort analysis（快速排序的另一种分析） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 7-3 · Alternative quicksort analysis（快速排序的另一种分析） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 An alternative analysis of the running time of randomized quicksort focuses on the expected running time of each individual recursive call to RANDOMIZED-QUICKSORT, rather than on the number of comparisons performed.
 
@@ -1426,7 +1426,7 @@ e. Using the bound from equation (7.7), show that the recurrence in equation (7.
 
 ……（接下页，Problem 7-4 在第 188 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 本题的价值在于换一种记账单位：7.4.2 节数的是哪些元素对发生了比较，这里数的是每次递归调用的期望代价，两条路线殊途同归。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 本题的价值在于换一种记账单位：7.4.2 节数的是哪些元素对发生了比较，这里数的是每次递归调用的期望代价，两条路线殊途同归。
 >
 > 先看 (7.5) 怎么变成 (7.6)。由 a 问，第 q 小的元素被选为主元的概率是 1/n，指示器 X_q 的期望也是 1/n。把求和的每一项展开：$\sum_{q=1}^{n}$ (T(q-1) + T(n-q)) 中，每个 T(k) 恰好出现两次——一次在 q = k+1 处作为 T(q-1)，一次在 q = n-k 处作为 T(n-q)；k = 0 与 k = 1 的项为 0，于是这一和等于 2·$\sum_{q=2}^{n-1}$ T(q)。再除以 n 得 (2/n)·$\sum_{q=2}^{n-1}$ E[T(q)]，而两个边界 q = 1、q = n 只贡献空子问题，与 Θ(n) 的划分代价合并进 Θ(n) 项，这就是 (7.6)。
 >
@@ -1453,7 +1453,7 @@ e. Using the bound from equation (7.7), show that the recurrence in equation (7.
 
 （接上页）
 
-### Problem 7-4 · Stack depth for quicksort（快速排序的栈深） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 7-4 · Stack depth for quicksort（快速排序的栈深） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 The QUICKSORT algorithm of Section 7.1 contains two recursive calls to itself. After QUICKSORT calls PARTITION, it recursively sorts the left subarray and then it recursively sorts the right subarray. The second recursive call in QUICKSORT is not really necessary; we can avoid it by using an iterative control structure. This technique, called tail recursion, is provided automatically by good compilers. Consider the following version of quicksort, which simulates tail recursion:
 
@@ -1474,11 +1474,11 @@ b. Describe a scenario in which TAIL-RECURSIVE-QUICKSORT's stack depth is $\Thet
 
 c. Modify the code for TAIL-RECURSIVE-QUICKSORT so that the worst-case stack depth is $\Theta(\lg n)$. Maintain the $O(n \lg n)$ expected running time of the algorithm.
 
-### Problem 7-5 · Median-of-3 partition（三者取中划分） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 7-5 · Median-of-3 partition（三者取中划分） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 One way to improve the RANDOMIZED-QUICKSORT procedure is to partition around a pivot that is chosen more carefully than by picking a random element from the subarray. One common approach is the median-of-3 method: choose the pivot as the median (middle element) of a set of 3 elements randomly selected from the subarray. (See Exercise 7.4-6.) For this problem, let us assume that the elements in the input array $A[1..n]$ are distinct and that $n \ge 3$. We denote the ……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Problem 7-4 的问题是：递归版 quicksort 的栈深由什么决定，尾递归能把最坏栈深改到多少。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Problem 7-4 的问题是：递归版 quicksort 的栈深由什么决定，尾递归能把最坏栈深改到多少。
 >
 > 先算清楚一次调用占多少栈空间。按书里的假设，数组参数以指针传递，所以每层栈帧只占常量空间：返回地址、两三个参数、被调用者保存的寄存器与局部变量。栈帧在调用时压入、返回时弹出，栈深就是任意时刻同时活着的帧数。原始 QUICKSORT 有两次递归调用，先排左半再排右半；第二次调用返回之后函数立刻返回、什么都不做，这就是 tail call（尾调用）。把它的参数改写成 p = q+1 并放回 while 循环，就省掉一层帧，这正是 TAIL-RECURSIVE-QUICKSORT 第 4、5 行的来历。
 >
@@ -1509,7 +1509,7 @@ c. If we define a "good" split to mean choosing the pivot as $x = A'[i]$, where 
 
 d. Argue that in the $\Omega(n \lg n)$ running time of quicksort, the median-of-3 method affects only the constant factor.
 
-### Problem 7-6 · Fuzzy sorting of intervals（区间的模糊排序） <span style="color:#2471a3;">**[problem]**</span>
+### Problem 7-6 · Fuzzy sorting of intervals（区间的模糊排序） <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 Consider a sorting problem in which we do not know the numbers exactly. Instead, for each number, we know an interval on the real line to which it belongs. That is, we are given $n$ closed intervals of the form $[a_i, b_i]$, where $a_i \le b_i$. We wish to fuzzy-sort these intervals, i.e., to produce a permutation $\langle i_1, i_2, \ldots, i_n \rangle$ of the intervals such that for $j = 1, 2, \ldots, n$, there exist $c_j \in [a_{i_j}, b_{i_j}]$ satisfying
 
@@ -1523,7 +1523,7 @@ b. Argue that your algorithm runs in expected time $\Theta(n \lg n)$ in general,
 
 ……（接下页，Chapter notes 在第 190 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> Problem 7-5 与 Problem 7-6 是两条不同的改进路线：一条改主元的选择方式，一条改问题的划分方式。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> Problem 7-5 与 Problem 7-6 是两条不同的改进路线：一条改主元的选择方式，一条改问题的划分方式。
 >
 > 先看 median-of-3（三者取中）的概率分布。从 n 个元素里随机取三个不同下标，按值排序后取中间那个作主元。若要主元恰好是第 i 小的元素 A′[i]，另两个元素必须一个取自比它小的 i-1 个、一个取自比它大的 n-i 个，共 (i-1)(n-i) 种搭配。三元组的总数是 C(n,3) = n(n-1)(n-2)/6，于是 p_i = 6(i-1)(n-i) / [n(n-1)(n-2)]，且 p_1 = p_n = 0：三元组的中位数不可能取到最小或最大元素。
 >
@@ -1546,7 +1546,7 @@ b. Argue that your algorithm runs in expected time $\Theta(n \lg n)$ in general,
 
 > <span style="color:#7f8c8d;">CLRS Notes for Chapter 7, p.190</span>
 
-## Chapter notes（第 7 章注释） <span style="color:#2471a3;">**[reference]**</span>
+## Chapter notes（第 7 章注释） <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
 > <span style="color:#7f8c8d;">[note] 按规范，本章 notes（注释/参考文献）保留英文原文，不作翻译；文中受损的数学记号已按原书恢复。</span>
 
@@ -1554,7 +1554,7 @@ The quicksort procedure was invented by Hoare [170]; Hoare's version appears in 
 
 McIlroy [248] showed how to engineer a "killer adversary" that produces an array on which virtually any implementation of quicksort takes $\Theta(n^2)$ time. If the implementation is randomized, the adversary produces the array after seeing the random choices of the quicksort algorithm.
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这两段 notes 是第 7 章的史实与工程索引，值得把每一句还原成当时要解决的具体问题。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这两段 notes 是第 7 章的史实与工程索引，值得把每一句还原成当时要解决的具体问题。
 >
 > Hoare 的原始论文是 Quicksort，发表在 The Computer Journal 5(1):10–16，1962 年，DOI 10.1093/comjnl/5.1.10；本章的 PARTITION 不是他的版本，而是 Lomuto 的。Lomuto 版进教材的通行说法是 Bentley 在 Programming Pearls 里介绍了它、并归功于 Nico Lomuto，CLRS 只写姓氏；Lomuto 本人的原始文献我在公开检索里没有找到，这一条只能标为未能一手核实。7.4 节的期望分析 CLRS 明确归给 Avrim Blum。Sedgewick 的 Implementing Quicksort Programs 发表在 Communications of the ACM 21(10):847–857，1978 年 10 月，主题正是实现细节如何影响性能。
 >
@@ -1572,7 +1572,7 @@ McIlroy [248] showed how to engineer a "killer adversary" that produces an array
 >
 > 收束：这段 notes 真正想说的是，quicksort 的性能由算法、实现、输入分布三者共同决定，任何一环的假设被打破，结论都会变。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注做两件事：把第 7 章的骨架收拢，并说清下一章要接什么。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注做两件事：把第 7 章的骨架收拢，并说清下一章要接什么。
 >
 > 三大要点。第一是 PARTITION 的循环不变式：Lomuto 版维护 A[p..i] 全部 ≤ 主元、A[i+1..j-1] 全部 > 主元，整段正确性由三段式证明撑起。第二是划分比例决定递推：最好情况 T(n) = 2T(n/2) + Θ(n) 得 Θ(n lg n)，最坏情况 T(n) = T(n-1) + Θ(n) 得 Θ(n²)，而总是 1/10 与 9/10 这种常比例划分仍然是 Θ(n lg n)——递归树每层代价 Θ(n)、深度 Θ(lg n)，比例常数只进入系数。第三是期望分析：随机主元下第 i 小与第 j 小的元素发生比较的概率是 2/(j-i+1)，求和得 2(n+1)H_n - 4n。
 >
@@ -1595,7 +1595,7 @@ McIlroy [248] showed how to engineer a "killer adversary" that produces an array
 
 > <span style="color:#7f8c8d;">CLRS Chapter 8 + §8.1, p.191</span>
 
-## Chapter 8（第 8 章）· Sorting in Linear Time（线性时间排序） <span style="color:#2471a3;">**[section]**</span>
+## Chapter 8（第 8 章）· Sorting in Linear Time（线性时间排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 至此，我们已经介绍了好几种能够在 $O(n \lg n)$ 时间内对 $n$ 个数进行排序的 algorithm（算法）。merge sort（归并排序）与 heapsort（堆排序）在最坏情况下达到这一 upper bound（上界）；quicksort（快速排序）则在平均意义上达到它。此外，对其中每一种算法，我们都能构造出一个由 $n$ 个输入数组成的 sequence（序列），使得该算法的 running time（运行时间）达到 $\Omega(n \lg n)$。
 
@@ -1605,7 +1605,7 @@ McIlroy [248] showed how to engineer a "killer adversary" that produces an array
 
 Section 8.2、Section 8.3 与 Section 8.4 将考察三种能够在 linear time（线性时间）内运行的排序算法——counting sort（计数排序）、radix sort（基数排序）与 bucket sort（桶排序）。当然，这些算法之所以能突破，是因为它们使用比较之外的操作来确定排序顺序。因此，$\Omega(n \lg n)$ 的 lower bound（下界）对它们并不适用。
 
-### Section 8.1 · Lower bounds for sorting（排序的下界） <span style="color:#2471a3;">**[section]**</span>
+### Section 8.1 · Lower bounds for sorting（排序的下界） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 在一个 comparison sort 中，我们仅使用元素之间的比较来获取输入序列 $\langle a_1, a_2, \ldots, a_n \rangle$ 中元素之间的 order information（顺序信息）。也就是说，给定两个元素 $a_i$ 与 $a_j$，我们执行下列测试之一：
 
@@ -1617,7 +1617,7 @@ a_i < a_j, \quad a_i \le a_j, \quad a_i = a_j, \quad a_i \ge a_j, \quad a_i > a_
 
 在本节中，我们 without loss of generality（不失一般性地）假定所有输入元素 distinct（互不相同）。有了这一假设，形如 $a_i = a_j$ 的比较便毫无用处，于是我们可以假定不做这类比较。我们还注意到，比较 $a_i \le a_j$、$a_i \ge a_j$、$a_i > a_j$ 与 $a_i < a_j$ 全都是等价的，因为它们 ……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 本章的论证结构是先立靶子再射箭：先把 comparison sort（比较排序）的能力边界算清楚，再给三条绕开它的路线。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 本章的论证结构是先立靶子再射箭：先把 comparison sort（比较排序）的能力边界算清楚，再给三条绕开它的路线。
 >
 > 比较排序的定义要点是信息通道的宽度：给定两个元素，你只能问一个是非问题。书里列的五种测试 $a_i < a_j$、$a_i \le a_j$、$a_i = a_j$、$a_i \ge a_j$、$a_i > a_j$ 看起来是五种操作，实际只携带两档信息——$a_i \le a_j$ 与 $a_i > a_j$。
 >
@@ -1665,13 +1665,13 @@ a_i < a_j, \quad a_i \le a_j, \quad a_i = a_j, \quad a_i \ge a_j, \quad a_i > a_
 
 （接上页）……它们给出关于 $a_i$ 与 $a_j$ 的相对顺序的完全相同的信息。因此，我们假定所有比较都具有 $a_i \le a_j$ 的形式。
 
-#### The decision-tree model（决策树模型） <span style="color:#2471a3;">**[section]**</span>
+#### The decision-tree model（决策树模型） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 我们可以抽象地用 decision trees（决策树）来审视 comparison sorts（比较排序）。一个 decision tree（决策树）是一棵 full binary tree（满二叉树），它表示某个特定排序算法在处理给定规模的输入时，所执行的元素之间的比较。控制、数据移动以及算法的其他方面一律忽略。图 8.1 展示了 Section 2.1 的 insertion sort（插入排序）算法作用于三元素输入序列时对应的决策树。
 
 在一棵决策树中，我们把每个 internal node（内部结点）标注为 $i{:}j$，其中 $i$、$j$ 满足 $1 \le i, j \le n$，而 $n$ 是输入序列中的元素个数。我们还把每个 leaf（叶结点）标注为一个 permutation（排列）$\langle \pi(1), \pi(2), \ldots, \pi(n) \rangle$。（排列的背景知识见 Section C.1。）排序算法的执行对应于沿着一条 simple path（简单路径）从决策树的 root（根）走向某个叶结点。每个内部结点表示一次比较 $a_i \le a_j$：一旦知道 $a_i \le a_j$，left subtree（左子树）便决定后续的比较；而知道 $a_i > a_j$ 后，right subtree（右子树）决定后续的比较。当我们到达一个叶结点时，排序算法已经确立了顺序 $a_{\pi(1)} \le a_{\pi(2)} \le \cdots \le a_{\pi(n)}$。因为任何一个正确的排序算法都必须能够产生其输入的每一种排列，所以 $n$ 个元素上的 $n!$ 种排列中的每一种，都必须作为该 comparison sort 的决策树的某个叶子出现，排序算法才是正确的。此外，这些叶子中的每一个都必须可以从根出发、经由一条对应于某次真实执行的下向路径到达。……（接下页，定理 8.1 的证明在第 193 页继续）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这条注处理两个容易踩的坑：full binary tree 的译名，以及决策树为什么必须忠实复刻算法的动态。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这条注处理两个容易踩的坑：full binary tree 的译名，以及决策树为什么必须忠实复刻算法的动态。
 >
 > 书里的 full binary tree 指每个结点有 0 个或 2 个孩子的二叉树，没有独生子结点；中文教材常把每层都填满的树叫满二叉树，那是 perfect binary tree（完美二叉树），两者不是一回事。区别在计数上很关键：perfect 树的叶子数被高度唯一确定为 $2^h$；full 树只保证内部结点数等于叶子数减一，叶子数可以在 1 到 $2^h$ 之间任意取值。
 >
@@ -1700,15 +1700,15 @@ a_i < a_j, \quad a_i \le a_j, \quad a_i = a_j, \quad a_i \ge a_j, \quad a_i > a_
 
 （接上页）……这次 comparison sort（比较排序）的 execution（执行）。（我们把这样的叶子称为 "reachable"（可达的）。）因此，我们只考虑每一种 permutation（排列）都作为一个可达叶结点出现的 decision trees（决策树）。
 
-#### A lower bound for the worst case（最坏情况下的下界） <span style="color:#2471a3;">**[section]**</span>
+#### A lower bound for the worst case（最坏情况下的下界） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 从一棵 decision tree（决策树）的 root（根）到它的任一可达叶结点的最长 simple path（简单路径）的 length（长度），代表对应的 sorting algorithm（排序算法）在最坏情况下执行的比较次数。因此，对一个给定的 comparison sort algorithm（比较排序算法）而言，其 worst-case number of comparisons（最坏情况比较次数）就等于它的决策树的 height（高度）。于是，对"每一种排列都作为可达叶结点出现"的所有决策树的高度取一个 lower bound（下界），就是对任何 comparison sort algorithm 运行时间的下界。下面的定理给出了这样一个下界。
 
-#### Theorem 8.1（定理 8.1） <span style="color:#2471a3;">**[theorem]**</span>
+#### Theorem 8.1（定理 8.1） <span style="color:#2471a3;font-weight:bold;">[theorem]</span>
 
 任何 comparison sort algorithm 都需要 $\Omega(n \lg n)$ 次比较。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  由前面的讨论可知，只需确定一棵"每一种排列都作为可达叶结点出现"的决策树的高度。考虑一棵高度为 $h$、有 $l$ 个可达叶结点的决策树，它对应于对 $n$ 个元素的一个 comparison sort。因为输入的 $n!$ 种 permutation 中的每一种都作为某个叶结点出现，所以有 $n! \le l$。又因为一棵高度为 $h$ 的 binary tree（二叉树）的叶结点不超过 $2^h$ 个，故有
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  由前面的讨论可知，只需确定一棵"每一种排列都作为可达叶结点出现"的决策树的高度。考虑一棵高度为 $h$、有 $l$ 个可达叶结点的决策树，它对应于对 $n$ 个元素的一个 comparison sort。因为输入的 $n!$ 种 permutation 中的每一种都作为某个叶结点出现，所以有 $n! \le l$。又因为一棵高度为 $h$ 的 binary tree（二叉树）的叶结点不超过 $2^h$ 个，故有
 
 ```math
 n! \le l \le 2^h,
@@ -1723,19 +1723,19 @@ h &\ge \lg(n!) \quad &\text{(since the $\lg$ function is monotonically increasin
 \end{aligned}
 ```
 
-#### Corollary 8.2（推论 8.2） <span style="color:#2471a3;">**[corollary]**</span>
+#### Corollary 8.2（推论 8.2） <span style="color:#2471a3;font-weight:bold;">[corollary]</span>
 
 Heapsort（堆排序）与 merge sort（归并排序）是 asymptotically optimal（渐近最优的）comparison sorts（比较排序）。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  Heapsort 与 merge sort 运行时间的 $O(n \lg n)$ upper bound（上界），与 Theorem 8.1 给出的 $\Omega(n \lg n)$ worst-case（最坏情况）lower bound（下界）恰好吻合。
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  Heapsort 与 merge sort 运行时间的 $O(n \lg n)$ upper bound（上界），与 Theorem 8.1 给出的 $\Omega(n \lg n)$ worst-case（最坏情况）lower bound（下界）恰好吻合。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **8.1-1**
 
 What is the smallest possible depth of a leaf in a decision tree for a comparison sort?……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 定理 8.1 的证明只有三行，但每一步都值得追问一句凭什么。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 定理 8.1 的证明只有三行，但每一步都值得追问一句凭什么。
 >
 > 第一个不等式 $n! \le l$ 来自正确性要求。若某个排列没有对应的可达叶子，就存在一种输入，算法走到不了任何叶子或者走到别人的叶子，输出必然错；所以可达叶子数 $l$ 至少是 $n!$。这一步把算法语义翻译成了计数。
 >
@@ -1776,7 +1776,7 @@ Show that there is no comparison sort whose running time is linear for at least 
 
 Suppose that you are given a sequence of $n$ elements to sort. The input sequence consists of $n/k$ subsequences, each containing $k$ elements. The elements in a given subsequence are all smaller than the elements in the succeeding subsequence and larger than the elements in the preceding subsequence. Thus, all that is needed to sort the whole sequence of length $n$ is to sort the $k$ elements in each of the $n/k$ subsequences. Show an $\Omega(n \lg k)$ lower bound on the number of comparisons needed to solve this variant of the sorting problem. (Hint: It is not rigorous to simply combine the lower bounds for the individual subsequences.)
 
-### Section 8.2 · Counting sort（计数排序） <span style="color:#2471a3;">**[section]**</span>
+### Section 8.2 · Counting sort（计数排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 Counting sort（计数排序）假定 $n$ 个 input elements（输入元素）中的每一个都是 $0$ 到 $k$ 区间内的一个 integer（整数），其中 $k$ 为某个整数。当 $k = O(n)$ 时，该排序的运行时间为 $\Theta(n)$。
 
@@ -1784,7 +1784,7 @@ Counting sort 对每个输入元素 $x$，确定小于 $x$ 的元素个数。它
 
 在 counting sort 的代码中，我们假定输入是一个数组 $A[1..n]$，因此 $A.\text{length} = n$。我们还需要另外两个数组：数组 $B[1..n]$ 存放排序后的 output（输出），数组 $C[0..k]$ 提供 temporary working storage（临时工作存储）。……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 三道练习是把定理 8.1 当工具用的三种方式：换估计法、换比例、换问题。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 三道练习是把定理 8.1 当工具用的三种方式：换估计法、换比例、换问题。
 >
 > 8.1-2 要求不用 Stirling 而直接估 $\sum_{k=1}^{n}\lg k$。手法是 Appendix A.2 的积分比较：$\lg x$ 单调增，故 $\int_1^n \lg x\,dx \le \sum_{k=1}^n \lg k \le \int_1^{n+1}\lg x\,dx$。下界算出 $n\lg n - 1.4427n + 1.44$，与 Stirling 的主项只差常数项。
 >
@@ -1862,7 +1862,7 @@ COUNTING-SORT(A, B, k)
 
 图 8.2 展示了 counting sort 的运行过程。第 2–3 行的 for 循环把数组 $C$ 初始化为全零之后，第 4–5 行的 for 循环检查每个 input element（输入元素）：如果某个输入元素的值为 $i$，我们就把 $C[i]$ 加 1。因此，在第 5 行之后，对每个整数 $i = 0, 1, \ldots, k$，$C[i]$ 中保存的正是值等于 $i$ 的输入元素的个数。第 7–8 行通过对数组 $C$ 求 running sum（前缀和），对每个 $i = 0, 1, \ldots, k$ 确定有多少输入元素小于或等于 $i$。……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 图 8.2 值得逐格跟踪一遍：counting sort 只有四个循环，每个循环的职责与代价都不同，而稳定性藏在最后一个循环的遍历方向里。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 图 8.2 值得逐格跟踪一遍：counting sort 只有四个循环，每个循环的职责与代价都不同，而稳定性藏在最后一个循环的遍历方向里。
 >
 > 第一个循环（第 2–3 行）把 C 清零，代价 $\Theta(k)$；第二个（第 4–5 行）扫描 A，对每个 A[j] 把 C[A[j]] 加一，代价 $\Theta(n)$，结束后 C[i] 是值为 i 的元素个数；第三个（第 7–8 行）求前缀和，代价 $\Theta(k)$，结束后 C[i] 是值不超过 i 的元素个数；第四个（第 10–12 行）从后往前扫描 A，把 A[j] 写进 B[C[A[j]]] 再把 C[A[j]] 减一，代价 $\Theta(n)$。合计 $\Theta(n+k)$，全程没有比较两个元素。
 >
@@ -1899,7 +1899,7 @@ Counting sort 之所以能够胜过 Section 8.1 中证明的 $\Omega(n \lg n)$ l
 
 Counting sort 的一个重要性质是它是 stable（稳定的）：具有相同值的数在输出数组中的先后次序，与它们在输入数组中的先后次序相同。也就是说，对于值相同的两个数，它按"输入数组中先出现的数在输出数组中也先出现"的规则来 breaks ties（打破平局）。通常，只有当被排序的元素还携带着 satellite data（卫星数据）时，稳定性这一性质才显得重要。Counting sort 的稳定性之所以重要，还有另一个原因：counting sort 常被用作 radix sort（基数排序）的 subroutine（子过程）。正如下一节我们将看到的，为使 radix sort 正确工作，counting sort 必须是稳定的。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **8.2-1**
 
@@ -1919,7 +1919,7 @@ Suppose that we were to rewrite the for loop header in line 10 of the COUNTING-S
 
 Show that the algorithm still works properly. Is the modified algorithm stable?……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页有三个考点：时间 $\Theta(n+k)$、为什么逃得过下界、稳定性到底有什么用。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页有三个考点：时间 $\Theta(n+k)$、为什么逃得过下界、稳定性到底有什么用。
 >
 > 时间：四个循环分别是 $\Theta(k)$、$\Theta(n)$、$\Theta(k)$、$\Theta(n)$，合起来 $\Theta(n+k)$。注意这是精确的界而不是最坏情况的界——counting sort 没有基于数据的分支，任何输入都走同样的路径，所以最坏等于平均，这在线性时间算法里是难得的性质。
 >
@@ -1954,11 +1954,11 @@ Show that the algorithm still works properly. Is the modified algorithm stable?�
 
 Describe an algorithm that, given $n$ integers in the range $0$ to $k$, preprocesses its input and then answers any query about how many of the $n$ integers fall into a range $[a..b]$ in $O(1)$ time. Your algorithm should use $\Theta(n + k)$ preprocessing time.
 
-### Section 8.3 · Radix sort（基数排序） <span style="color:#2471a3;">**[section]**</span>
+### Section 8.3 · Radix sort（基数排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 Radix sort（基数排序）是一种如今只能在计算机博物馆里见到的 card-sorting machine（卡片排序机）所使用的算法。这种卡片有 80 columns（列），机器可以在每列的 12 个位置之一打一个孔。sorter（分拣机）可以被机械地"编程"（"programmed"），以检查一副 deck（卡片）中每张卡片的给定列，并根据打孔的位置把卡片分到 12 个 bins（箱）之一。操作员随后可以逐箱收集卡片，使得第 1 个位置打孔的卡片叠放在第 2 个位置打孔的卡片之上，依此类推。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 原书这段博物馆式的描述背后有真实的历史人物和一套可以核算的数字。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 原书这段博物馆式的描述背后有真实的历史人物和一套可以核算的数字。
 >
 > 卡片制表机出自 Herman Hollerith（1860–1929）。据 Britannica 与常见教学资料，1880 年美国普查的完整制表拖了七年（1887 年才收尾），而 1890 年的人口已达 62,979,766，比 1880 年的 50,189,209 增长 25.5%；当时有人估计按人工办法，1890 年的数据要拖到 1900 年前后才能算完。Hollerith 在 1884 年取得打孔卡制表机专利，1890 年投入使用；他创办的公司 1911 年并入 Computing-Tabulating-Recording Company，1924 年改名 IBM。
 >
@@ -1986,7 +1986,7 @@ Radix sort 解决卡片排序问题的方法——counterintuitively（与直觉
 
 为使 radix sort 正确工作，各位数字上的排序必须是 stable（稳定的）。卡片分拣机所执行的排序是稳定的，但操作员必须小心，不要改变卡片从箱中取出时的顺序——即使箱中的所有卡片在所选列上的数字都相同。……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> LSD 为什么必须先低位、每一趟为什么必须稳定，这两件事是同一个归纳的两面。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> LSD 为什么必须先低位、每一趟为什么必须稳定，这两件事是同一个归纳的两面。
 >
 > 不变式：做完第 t 趟（按第 t 低位）之后，序列按最低 t 位有序，且最低 t 位相同的元素保持输入中的相对次序。基线 t = 0 是输入本身；归纳步是：第 t+1 趟按第 t+1 位稳定排序——若两个数第 t+1 位不同，本趟直接把它们排对；若相同，本趟不改变它们的相对次序，而由归纳假设它们已按低 t 位有序，于是整体按低 t+1 位有序。
 >
@@ -2041,15 +2041,15 @@ RADIX-SORT(A, d)
  2      use a stable sort to sort array A on digit i
 ```
 
-#### Lemma 8.3（引理 8.3） <span style="color:#2471a3;">**[lemma]**</span>
+#### Lemma 8.3（引理 8.3） <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 给定 $n$ 个 $d$ 位数，其中每个数字位可以取 $k$ 个可能的值，如果 RADIX-SORT 所用的 stable sort（稳定排序）耗时 $\Theta(n + k)$，则 RADIX-SORT 能在 $\Theta(d(n + k))$ 时间内正确排好这些数。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  Radix sort 的 correctness（正确性）通过对当前所排序的数字列做 induction（归纳）来证明（见 Exercise 8.3-3）。运行时间的分析则取决于用哪一个稳定排序作为 intermediate sorting algorithm（中间排序算法）。当每个数字位都在 $0$ 到 $k-1$ 区间内（即它可以取 $k$ 个可能的值），且 $k$ 不太大时，counting sort（计数排序）是显然的选择。这样，对 $n$ 个 $d$ 位数的每一趟处理耗时 $\Theta(n + k)$；共有 $d$ 趟，故 radix sort 的总时间为 $\Theta(d(n + k))$。
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  Radix sort 的 correctness（正确性）通过对当前所排序的数字列做 induction（归纳）来证明（见 Exercise 8.3-3）。运行时间的分析则取决于用哪一个稳定排序作为 intermediate sorting algorithm（中间排序算法）。当每个数字位都在 $0$ 到 $k-1$ 区间内（即它可以取 $k$ 个可能的值），且 $k$ 不太大时，counting sort（计数排序）是显然的选择。这样，对 $n$ 个 $d$ 位数的每一趟处理耗时 $\Theta(n + k)$；共有 $d$ 趟，故 radix sort 的总时间为 $\Theta(d(n + k))$。
 
 当 $d$ 为常数且 $k = O(n)$ 时，我们可以让 radix sort 以 linear time（线性时间）运行。更一般地，在如何把每个关键字分解成若干数字位这一点上，我们有一定的灵活性。……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 图 8.3 用七个数把 radix sort 讲透了，而引理 8.3 给它配了一个可以拆开算的时间式子。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 图 8.3 用七个数把 radix sort 讲透了，而引理 8.3 给它配了一个可以拆开算的时间式子。
 >
 > 先逐趟走一遍。输入是 $\langle 329,457,657,839,436,720,355 \rangle$。按个位稳定排序，键依次是 9、7、7、9、6、0、5，稳定排完得 $\langle 720,355,436,457,657,329,839 \rangle$。再按十位稳定排序，键是 2、5、3、5、5、2、3，排完得 $\langle 720,329,436,839,355,457,657 \rangle$。最后按百位稳定排序，键是 7、3、4、8、3、4、6，得 $\langle 329,355,436,457,657,720,839 \rangle$，完全有序。
 >
@@ -2078,23 +2078,23 @@ RADIX-SORT(A, d)
 
 > <span style="color:#7f8c8d;">CLRS §8.3, p.199</span>
 
-#### Lemma 8.4（引理 8.4） <span style="color:#2471a3;">**[lemma]**</span>
+#### Lemma 8.4（引理 8.4） <span style="color:#2471a3;font-weight:bold;">[lemma]</span>
 
 给定 $n$ 个 $b$ 位数以及任何正整数 $r \le b$，如果 RADIX-SORT 所用的稳定排序对处于 $0$ 到 $k$ 区间内的输入耗时 $\Theta(n + k)$，则 RADIX-SORT 能在 $\Theta((b/r)(n + 2^r))$ 时间内正确排好这些数。
 
-> **Proof（证明）** <span style="color:#2471a3;">**[proof]**</span>  对于一个值 $r \le b$，我们把每个关键字看作具有 $d = \lceil b/r \rceil$ 位数字，每位数字有 $r$ 个比特。每位数字都是 $0$ 到 $2^r - 1$ 区间内的整数，于是我们可以使用 $k = 2^r - 1$ 的 counting sort。（例如，我们可以把一个 32 比特的字看作有 4 个 8 比特的数字位，于是 $b = 32$，$r = 8$，$k = 2^r - 1 = 255$，$d = b/r = 4$。）counting sort 的每一趟耗时 $\Theta(n + k) = \Theta(n + 2^r)$，共 $d$ 趟，故总运行时间为 $\Theta(d(n + 2^r)) = \Theta((b/r)(n + 2^r))$。
+> **Proof（证明）** <span style="color:#2471a3;font-weight:bold;">[proof]</span>  对于一个值 $r \le b$，我们把每个关键字看作具有 $d = \lceil b/r \rceil$ 位数字，每位数字有 $r$ 个比特。每位数字都是 $0$ 到 $2^r - 1$ 区间内的整数，于是我们可以使用 $k = 2^r - 1$ 的 counting sort。（例如，我们可以把一个 32 比特的字看作有 4 个 8 比特的数字位，于是 $b = 32$，$r = 8$，$k = 2^r - 1 = 255$，$d = b/r = 4$。）counting sort 的每一趟耗时 $\Theta(n + k) = \Theta(n + 2^r)$，共 $d$ 趟，故总运行时间为 $\Theta(d(n + 2^r)) = \Theta((b/r)(n + 2^r))$。
 
 对于给定的 $n$ 和 $b$ 的值，我们希望在 $r \le b$ 的条件下选取使表达式 $(b/r)(n + 2^r)$ 最小的 $r$ 值。如果 $b < \lfloor \lg n \rfloor$，那么对任何 $r \le b$，都有 $(n + 2^r) = \Theta(n)$。因此，选 $r = b$ 给出运行时间 $(b/b)(n + 2^b) = \Theta(n)$，这在渐近意义上是最优的。如果 $b \ge \lfloor \lg n \rfloor$，那么选 $r = \lfloor \lg n \rfloor$ 就给出了在常数因子意义下最好的时间，这可以如下看出。选 $r = \lfloor \lg n \rfloor$ 给出的运行时间为 $\Theta(bn / \lg n)$。当把 $r$ 增大到 $\lfloor \lg n \rfloor$ 以上时，分子中的 $2^r$ 项比分母中的 $r$ 项增长得更快，因此把 $r$ 增大到 $\lfloor \lg n \rfloor$ 以上将给出 $\Omega(bn / \lg n)$ 的运行时间。反之，如果把 $r$ 减小到 $\lfloor \lg n \rfloor$ 以下，那么 $b/r$ 项增大，而 $n + 2^r$ 项仍保持在 $\Theta(n)$。
 
 Radix sort 是否优于以比较为基础的 sorting algorithm（排序算法），例如 quicksort（快速排序）？如果 $b = O(\lg n)$（这常常是实际情况），且我们选 $r \approx \lg n$，那么 radix sort 的运行时间是 $\Theta(n)$，看起来比 quicksort 的期望运行时间 $\Theta(n \lg n)$ 要好。然而，隐藏在 Θ-notation（Θ 记号）中的 constant factors（常数因子）是不同的。虽然 radix sort 对 $n$ 个关键字的处理趟数可能比 quicksort 少，但 radix sort 的每一趟可能显著耗时更长。我们偏爱哪种排序算法，取决于 implementations（实现）的特性、underlying machine（底层机器）的特性（例如，quicksort 通常比 radix sort 更有效地利用 hardware caches（硬件缓存）），以及 input data（输入数据）的特性。此外，以 counting sort 作为中间稳定排序的这个 radix sort 版本并非 in place（原地的），而许多耗时 $\Theta(n \lg n)$ 的 comparison sorts 都是原地的。因此，当主存空间非常宝贵时，我们可能更偏爱像 quicksort 这样的 in-place algorithm（原地算法）。
 
-#### Exercises（习题） <span style="color:#2471a3;">**[exercise]**</span>
+#### Exercises（习题） <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **8.3-1**
 
 Using Figure 8.3 as a model, illustrate the operation of RADIX-SORT on the following list of English words: COW, DOG, SEA, RUG, ROW, MOB, BOX, TAB, BAR, EAR, TAR, DIG, BIG, TEA, NOW, FOX.……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 引理 8.4 的全部内容是一个自由度的选择：把一个 b 位的字切成每段几位。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 引理 8.4 的全部内容是一个自由度的选择：把一个 b 位的字切成每段几位。
 >
 > 设每段 r 位，则段数 $d = \lceil b/r \rceil$，每段取值范围是 $0$ 到 $2^r - 1$，正好交给计数排序处理，$k = 2^r$。于是总时间 $\Theta(d(n+2^r))$，也就是 $\Theta((b/r)(n+2^r))$。
 >
@@ -2145,7 +2145,7 @@ Show how to sort $n$ integers in the range $0$ to $n^3 - 1$ in $O(n)$ time.
 
 In the first card-sorting algorithm in this section, exactly how many sorting passes are needed to sort $d$-digit decimal numbers in the worst case? How many piles of cards would an operator need to keep track of in the worst case?
 
-### Section 8.4 · Bucket sort（桶排序） <span style="color:#2471a3;">**[section]**</span>
+### Section 8.4 · Bucket sort（桶排序） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
 Bucket sort（桶排序）假定输入是由一个 uniform distribution（均匀分布）中 drawn（抽取）出来的，并且具有 $O(n)$ 的 average-case running time（平均情况运行时间）。与 counting sort 一样，bucket sort 之所以快，是因为它对输入做出了某种假定：counting sort 假定输入由一个小范围内的整数组成，而 bucket sort 则假定输入是由一个随机过程生成的，该过程将元素 uniformly and independently distributed（均匀、独立地分布）在区间 $[0, 1)$ 上。（uniform distribution 的定义见 Section C.2。）
 
@@ -2153,7 +2153,7 @@ Bucket sort 把区间 $[0, 1)$ 划分成 $n$ 个 equal-sized subintervals（相�
 
 我们的 bucket sort 代码假定输入是一个含 $n$ 个元素的数组 $A$，且数组中的每个元素 $A[i]$ 都满足 $0 \le A[i] < 1$。代码需要一个由 linked lists（链表）（即各桶）组成的辅助数组 $B[0..n-1]$，并假定存在某种维护这类链表的机制。（Section 10.2 描述了如何实现链表上的基本操作。）……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 8.3-5 的星标不是随便标的：它要求把 MSD 递归的代价算成具体数字，而这个数字会大到让人放弃这条路线。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 8.3-5 的星标不是随便标的：它要求把 MSD 递归的代价算成具体数字，而这个数字会大到让人放弃这条路线。
 >
 > 最坏情形是输入在每一位上都扎堆：所有 d 位数的第一位相同，于是第一趟只分出一个非空箱，剩下的工作递归到低一位；依次类推，每层都只有一个箱要处理，但分箱的趟数按十的幂次累积。
 >
@@ -2218,7 +2218,7 @@ BUCKET-SORT(A)
 
 要分析运行时间，请注意除第 8 行之外的所有行在最坏情况下都耗时 $O(n)$。我们还需要分析第 8 行中 $n$ 次调用 insertion sort（插入排序）所耗费的总时间。……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 第 6 行的 $\lfloor nA[i] \rfloor$ 是全算法的灵魂：它把一个连续值域映射成离散的桶号，而且映射本身保序。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 第 6 行的 $\lfloor nA[i] \rfloor$ 是全算法的灵魂：它把一个连续值域映射成离散的桶号，而且映射本身保序。
 >
 > 先验证映射：若 x 落在 $[k/n, (k+1)/n)$ 内，则 $nx$ 落在 $[k, k+1)$ 内，取整恰为 k；反过来 $\lfloor nx \rfloor = k$ 也意味着 x 落在同一区间。所以值与桶号是一一对应的划分，中间没有任何近似。
 >
@@ -2274,7 +2274,7 @@ T(n) = \Theta(n) + \sum_{i=0}^{n-1} O(n_i^2).
 
 对 $i = 0, 1, \ldots, n-1$ 成立。每个桶 $i$ 的 $\mathrm{E}[n_i^2]$ 都取相同的值并不令人意外，因为输入数组 $A$ 中的每个值落入任何桶的可能性都是 equally likely（相同的）。
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 式 (8.2) 是整个 bucket sort 分析的核心，它的骨架是 5.4.2 节的 balls and bins（球与箱）。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 式 (8.2) 是整个 bucket sort 分析的核心，它的骨架是 5.4.2 节的 balls and bins（球与箱）。
 >
 > 把 n 个元素看成 n 个球、n 个桶看成 n 个箱子，每个球独立均匀地落进某个箱子，概率是 $1/n$。要算的是 $\mathrm{E}[n_i^2]$，也就是某个指定箱子里球数的平方的期望。
 >
@@ -2316,7 +2316,7 @@ n_i = \sum_{j=1}^{n} X_{ij}.
 
 为了计算 $\mathrm{E}[n_i^2]$，我们展开平方并重新组合各项：……（接下页）
 
-> <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一页是期望分析三步曲的舞台：分解、取期望、展开平方。
+> <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这一页是期望分析三步曲的舞台：分解、取期望、展开平方。
 >
 > 第一步分解：总时间等于固定开销加上各桶内部排序代价之和，即 $T(n) = \Theta(n) + \sum_{i=0}^{n-1} O(n_i^2)$。固定开销包括建桶、投放、拼接，都是 $\Theta(n)$。
 >
